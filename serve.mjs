@@ -18,7 +18,7 @@ const types = { html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8'
 // Explicit local asset allowlist. Menu contours are embedded SVG.
 types.ico = 'image/x-icon';types.xml='application/xml; charset=utf-8';
 const allowed = new Set(['index.html', 'library.css', 'library.js', 'component.html', 'category.html', 'catalog.css', 'catalog.js', 'catalog-data.js', 'assets/instrument-sans-variable.woff2']);
-for (const file of ['favicon.svg','favicon-32.png','favicon.ico','apple-touch-icon.png']) allowed.add(file);
+for (const file of ['favicon.svg','favicon-32.png','favicon.ico','apple-touch-icon.png','robots.txt']) allowed.add(file);
 for (const file of [
   'intro.html', 'catalog.html', 'docs.html', 'assets/home-catalog-preview.webp', 'home-page.mjs', 'catalog-page.mjs', 'docs-page.mjs',
   'site-catalog-data.js', 'site-preview-data.js', 'site-preview-runtime.js', 'media/studio-motion.mp4', 'media/studio-motion.webm',
