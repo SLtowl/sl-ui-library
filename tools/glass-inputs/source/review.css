@@ -1,0 +1,29 @@
+/* Owner-approved replacements share the same glass and measured motion. */
+.link-shell,.amount-shell,.password-shell,.attachment-shell{max-width:440px}
+.field-icon{display:grid;place-items:center;margin-left:10px;flex:0 0 18px;color:var(--mute)}
+.typography-row{padding-left:8px}
+.family-select{display:flex;align-items:center;justify-content:space-between;gap:8px;height:36px;flex:1;min-width:0;border-radius:18px;padding-left:8px;padding-right:8px;text-align:left;outline:none}
+.family-select>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.family-select>svg,.currency-select>svg{width:14px;height:14px;flex-shrink:0;transition:transform .3s var(--ease)}
+.family-select[aria-expanded=true]>svg,.currency-select[aria-expanded=true]>svg{transform:rotate(180deg)}
+.family-select:focus-visible,.currency-select:focus-visible,.attach-trigger:focus-visible{outline:2px solid var(--ink);outline-offset:-3px}
+.select-option[data-active=true]{background:var(--bead)}.select-option[aria-selected=true]:not([data-active=true]){background:transparent}
+.link-input{padding-left:4px!important}
+.link-details{padding:0 16px 14px;display:grid;gap:4px;min-width:0}
+.link-details>strong{font-size:15px;font-weight:500;overflow-wrap:anywhere}
+.link-details>span{font-size:12px;color:var(--mute);overflow-wrap:anywhere}
+.currency-select{display:flex;align-items:center;gap:5px;flex:0 0 auto;min-height:36px;padding:0 10px;border-radius:18px;background:var(--bead);font-size:13px}
+.amount-input{width:100%;flex:1;font-variant-numeric:tabular-nums}
+.amount-row{gap:5px}.amount-preview{display:grid;place-items:center;min-height:56px;font-size:28px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.password-rules{display:grid;gap:8px;padding:4px 16px 14px}
+.password-rule{display:flex;align-items:center;gap:9px;color:var(--mute);font-size:12px;transition:color .25s var(--ease)}
+.password-rule>span:first-child{display:grid;place-items:center;flex-shrink:0;width:18px;height:18px;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);border-radius:9px;transition:background .25s var(--ease)}
+.password-rule svg{width:11px;height:11px;opacity:0;transition:opacity .25s var(--ease)}
+.password-rule[data-met=true]{color:var(--ink)}.password-rule[data-met=true]>span:first-child{background:var(--bead)}.password-rule[data-met=true] svg{opacity:1}
+.attach-trigger{display:flex;gap:10px;align-items:center;min-width:0;flex:1;height:36px;padding:0 10px;border-radius:18px;text-align:left}
+.attach-trigger>svg{color:var(--mute);flex-shrink:0}.attachment-count{font-size:12px;color:var(--mute);white-space:nowrap}
+.attachment-files{position:relative;display:grid;gap:5px;padding:0 10px 10px}
+.attachment-file{display:flex;align-items:center;gap:9px;min-width:0;padding:7px 4px 7px 8px;border-radius:16px;background:var(--bead)}
+.file-mark{flex-shrink:0;color:var(--mute)}.file-label{display:grid;gap:1px;flex:1;min-width:0;font-size:13px}.file-label>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.file-label>small{font-size:10px;color:var(--mute)}
+@media(max-width:380px){.family-select{gap:4px;font-size:14px;padding-right:3px}.amount-row{gap:3px}.currency-select{padding:0 7px;gap:2px}.currency-select svg{width:11px}.amount-preview{font-size:25px}.attachment-count{font-size:11px}.attach-trigger{padding-left:7px}}
+@media(prefers-reduced-motion:reduce){.family-select>svg,.currency-select>svg,.password-rule,.password-rule>span:first-child,.password-rule svg{transition:none!important}}

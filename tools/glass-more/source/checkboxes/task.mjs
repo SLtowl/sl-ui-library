@@ -1,0 +1,2 @@
+import {frame,row,finish} from './shared.mjs';
+export function mount(root,options={}){const ui=frame(root,'gc-task',options),label=String(options.text??'Review the prototype');let checked=false;const option=row(ui,{id:'task',label,onChange:value=>{checked=value;paint();ui.emit({checked,text:label});}});ui.body.append(option.element);function paint(){option.set(checked);ui.status(checked?'Task complete · local preview':'Ready to review');}const reset=()=>{checked=!!options.initial;paint();};reset();return finish(ui,reset,()=>({checked,text:label}));}

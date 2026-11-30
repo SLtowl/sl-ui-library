@@ -1,0 +1,2 @@
+import {scalar,preview,text} from './shared.mjs';
+export function mount(root,options={}){return scalar(root,'blur',options,{label:'Blur',min:0,max:12,step:.5,initial:0,unit:'px',format:v=>v+' px',status:'Only this small sample is blurred',preview(ui){const element=preview(ui),window=text(ui,'div','gs-blur-window',''),art=text(ui,'div','gs-blur-art','');art.append(text(ui,'i','',''),text(ui,'i','',''),text(ui,'span','','Focus'));window.append(art);element.append(window);return{element,art};},paint(ui,p,value){p.art.style.setProperty('--blur',value+'px');}});}

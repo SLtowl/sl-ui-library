@@ -1,0 +1,4 @@
+export function snap(value,min,max,step=1){const n=Number(value);const bounded=Math.min(max,Math.max(min,Number.isFinite(n)?n:min));return Math.min(max,Math.max(min,Number((min+Math.round((bounded-min)/step)*step).toFixed(6))));}
+export function priceRange(lower=100,upper=800){let lo=snap(lower,0,1000,10),hi=snap(upper,0,1000,10);if(lo>hi)[lo,hi]=[hi,lo];return{set(handle,value){if(handle==='lower')lo=Math.min(hi,snap(value,0,1000,10));else if(handle==='upper')hi=Math.max(lo,snap(value,0,1000,10));else throw TypeError('Unknown range handle');},get state(){return{lower:lo,upper:hi};}};}
+export const timeLabel=value=>{const n=Math.max(0,Math.floor(Number(value)||0));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0');};
+export const priceLabel=value=>'$'+Number(value).toLocaleString('en-US');

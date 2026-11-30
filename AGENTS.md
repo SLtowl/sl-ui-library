@@ -9,3 +9,7 @@ The version 1.1 review is complete, including Feedback and Data display. Future 
 Demo actions only change preview state. Do not claim a server operation succeeded merely because a demo confirmation appeared. Integration work must connect the real operation explicitly.
 
 The repository is public. Deploy only the static public/ directory through the approved Pages workflow. Do not change repository visibility, publish packages, install plugins into personal configuration or grant a code license unless the owner requests it.
+
+## Glass review acceptance
+
+For all future Glass batches read docs/development/glass-review-contract.md. Before owner review, test every element in the actual local catalogue and Open code, all five source formats/ZIP and real React/Next client wrappers. Include all visual/interaction states, different backgrounds, keyboard, rapid reversal, reduced motion and both browsers at narrow/medium/wide widths. Match category card sizes, upper-right palette, full preview background, gray selection and no unwanted inner preview scrollbar. Record actual results and limits; a lab-only check is insufficient.

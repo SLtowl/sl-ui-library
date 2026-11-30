@@ -1,0 +1,2 @@
+import {scalar,preview,text} from './shared.mjs';
+export function mount(root,options={}){return scalar(root,'opacity',options,{label:'Opacity',min:0,max:100,initial:80,unit:'%',format:v=>v+'%',status:'The shape fades over a transparency grid',preview(ui){const element=preview(ui),checker=text(ui,'div','gs-checker',''),shape=text(ui,'div','gs-alpha-shape','');shape.setAttribute('aria-label','Opacity example');checker.append(shape);element.append(checker);return{element,shape};},paint(ui,p,value){p.shape.style.setProperty('--alpha',value/100);}});}

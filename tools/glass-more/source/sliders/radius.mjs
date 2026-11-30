@@ -1,0 +1,2 @@
+import {scalar,preview,text} from './shared.mjs';
+export function mount(root,options={}){return scalar(root,'radius',options,{label:'Corner radius',min:0,max:32,initial:14,unit:'px',format:v=>v+' px',status:'Corners change on the sample card only',preview(ui){const element=preview(ui),card=text(ui,'div','gs-radius-card','');card.setAttribute('aria-label','Corner radius example');for(let i=0;i<3;i++)card.append(text(ui,'i','',''));element.append(card);return{element,card};},paint(ui,p,value){p.card.style.setProperty('--radius',value+'px');}});}

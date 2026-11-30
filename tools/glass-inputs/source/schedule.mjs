@@ -1,0 +1,11 @@
+import {icon} from './shared.mjs';import {setup,menu} from './ui.mjs';import {parseSchedule} from './models.mjs';
+export function mount(root,{onChange,timeZone='Europe/Moscow',now=()=>new Date()}={}){
+ const ui=setup(root,`<div class="gi-row"><input class="value-input" aria-label="Schedule time" placeholder="Tomorrow, 09:00" autocomplete="off" spellcheck="false"><button type="button" class="bead" data-presets aria-label="Choose schedule preset">${icon('calendar')}</button></div><div class="gi-choices" data-times hidden></div><div class="schedule-result" hidden><span class="result-label">Selected time</span><strong></strong><span class="time-zone"></span></div>`,'schedule-shell'),{life,motion}=ui;
+ const input=root.querySelector('input'),list=root.querySelector('[data-times]'),result=root.querySelector('.schedule-result'),details=motion.panel(result),choices=menu(root,root.querySelector('[data-presets]'),list,life,motion);let value=null;
+ const zoneLabel=timeZone==='Europe/Moscow'?'Moscow · UTC+3':timeZone;
+ const state=()=>({text:input.value,selection:value?{...value}:null,timeZone});
+ function update(showError=false){const parsed=parseSchedule(input.value,{now:now(),timeZone});value=parsed.ok?parsed:null;input.setAttribute('aria-invalid',String(showError&&!!input.value&&!parsed.ok));if(parsed.ok){result.querySelector('strong').textContent=parsed.display;result.querySelector('.time-zone').textContent=zoneLabel;}details.set(parsed.ok);ui.emit(state(),onChange,showError&&input.value&&!parsed.ok?parsed.error:zoneLabel+' · no message scheduled',showError&&!!input.value&&!parsed.ok);}
+ for(const text of ['Tomorrow 09:00','Tomorrow 18:00','Next Monday 10:00']){const b=document.createElement('button');b.type='button';b.className='gi-option';b.textContent=text;life.on(b,'click',()=>{input.value=text;update(true);choices.close();input.focus();});list.append(b);}
+ life.on(input,'input',()=>update());life.on(input,'blur',()=>update(true));life.on(input,'keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();update(true);}});
+ const reset=()=>{input.value='';value=null;input.removeAttribute('aria-invalid');choices.close(true);details.set(false,true);ui.emit(state(),onChange,zoneLabel+' · no message scheduled');};reset();return ui.api(state,reset);
+}

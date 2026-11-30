@@ -9,7 +9,11 @@ function leaveFor(to, e) {
   document.documentElement.classList.add('going');
   setTimeout(() => { location.href = to; }, 400);
 }
-export const goCatalog = e => leaveFor(CATALOG + '?enter', e);
+export const goCatalog = e => {
+  const destination = new URL(e.currentTarget?.href || CATALOG);
+  destination.searchParams.set('enter', '');
+  return leaveFor(destination.href, e);
+};
 export const goDocs = e => leaveFor(DOCS + '?enter', e);
 export function mountHeader(current) {
   const header=mountReviewHeader({current,onComponents:goCatalog,onDocs:current==='Docs'?null:goDocs});

@@ -1,0 +1,11 @@
+.shelf[data-collection=glass] .track{grid-auto-rows:auto;align-items:start;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.card[data-id^="glass-toggle-"]{min-height:394px;height:auto!important;align-self:start}
+.card[data-id^="glass-toggle-"] .stage{flex:none;min-height:340px;aspect-ratio:auto;width:100%;min-width:0}
+sl-glass-toggle{display:block;min-width:0;width:100%;height:auto}
+.big:has(>sl-glass-toggle){display:block!important;overflow:auto!important;min-height:340px;align-content:safe center;background:#fafbfd}
+.glass-toggle-cover>span>i{width:44px;height:28px;border-radius:14px;background:#242733;position:relative}.glass-toggle-cover>span>i::after{content:"";position:absolute;right:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff}
+.glass-modal-toolbar{display:none}
+@media(max-width:860px){.sheet[data-id^="glass-toggle-"][open]{display:block;overflow:auto}.sheet[data-id^="glass-toggle-"] .view{display:block;min-height:0}.sheet[data-id^="glass-toggle-"] .big{height:auto;min-height:340px}.sheet[data-id^="glass-toggle-"] .side{height:400px;min-height:400px;margin-top:10px}.sheet[data-id^="glass-toggle-"] #sheet-close{display:none}.glass-modal-toolbar{display:flex;justify-content:flex-end;align-items:center;min-height:36px;margin-bottom:8px}}
+@media(max-width:600px){.shelf[data-collection=glass] .track{grid-template-columns:minmax(0,1fr)}.big:has(>sl-glass-toggle){min-height:340px}.card[data-id^="glass-toggle-"]{min-height:390px}}
+
+.track:has(>.card[data-id^="glass-toggle-"]){grid-auto-rows:auto;align-items:start;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}.track:has(>.card[data-id^="glass-toggle-"])>.card:not([data-id^="glass-toggle-"]){min-height:300px}

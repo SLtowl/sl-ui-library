@@ -1,0 +1,74 @@
+import {mkdir,readFile,writeFile,copyFile,rm} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import path from 'node:path';
+import {articles} from './content.mjs';
+import {createHash} from 'node:crypto';
+const own=fileURLToPath(new URL('./',import.meta.url));
+const root=path.resolve(own,'../..'),pub=path.join(root,'public');
+export const escapeHTML=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const e=escapeHTML;
+const route=(lang,slug='')=>`${lang==='ru'?'/ru':''}/docs/${slug?`articles/${slug}/`:''}`;
+const indexRoute=lang=>`${lang==='ru'?'/ru':''}/docs/articles/`;
+const shortTitles={en:['Button states','Animated buttons','UI components in an AI project','Customize a UI component','Toggle, checkbox, or button?'],ru:['Состояния кнопки','Анимированные кнопки','UI-компоненты в AI-проекте','Настройка UI-компонента','Переключатель, чекбокс или кнопка?']};
+const words={en:{back:'Back to Docs',outline:'On this page',articles:'Articles',all:'All articles',preview:'Preview',code:'Code',reset:'Reset',demo:'Interactive demo. No data is sent.',copy:'Copy',sources:'Reference documentation',sourceNote:'Technical documentation behind these examples. You can use the article without opening these links.',related:'More practical guides',try:'Try the interaction',language:'Article language',intro:'Practical guides to UI details, with examples you can try and code you can inspect.'},ru:{back:'Назад к Docs',outline:'На этой странице',articles:'Статьи',all:'Все статьи',preview:'Пример',code:'Код',reset:'Сбросить',demo:'Интерактивное демо. Данные никуда не отправляются.',copy:'Копировать',sources:'Документация к примерам',sourceNote:'Здесь можно проверить технические детали. Для работы с примерами переходить по ссылкам необязательно.',related:'Другие практические разборы',try:'Попробуйте взаимодействие',language:'Язык статьи',intro:'Практические разборы деталей интерфейса с интерактивными примерами и кодом.'}};
+function languages(lang,en,ru){return `<nav class="language" aria-label="${words[lang].language}"><span class="language-plate" aria-hidden="true"></span>${[['en','EN',en],['ru','RU',ru]].map(([l,label,href])=>`<a href="${href}" lang="${l}" hreflang="${l}" data-language="${l}" aria-label="${l==='en'?'Read in English':'Читать по-русски'}"${l===lang?' aria-current="page"':''}>${label}</a>`).join('')}</nav>`;}
+function page({lang,title,description,url,en,ru,body,article=false}){
+return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${e(title)} · SL UI Library</title><meta name="description" content="${e(description)}"><link rel="canonical" href="https://sltowl.com${url}"><link rel="alternate" hreflang="en" href="https://sltowl.com${en}"><link rel="alternate" hreflang="ru" href="https://sltowl.com${ru}"><link rel="alternate" hreflang="x-default" href="https://sltowl.com${en}"><link rel="icon" href="/favicon.svg?v=20261125" type="image/svg+xml"><meta property="og:type" content="${article?'article':'website'}"><meta property="og:title" content="${e(title)}"><meta property="og:description" content="${e(description)}"><meta property="og:url" content="https://sltowl.com${url}"><meta property="og:site_name" content="SL UI Library"><link rel="stylesheet" href="/site-shell/site.css"><link rel="stylesheet" href="/site-shell/tokens.css"><link rel="stylesheet" href="/articles/docs.css"><link rel="stylesheet" href="/articles/articles.css"><link rel="stylesheet" href="/site-shell/review-header.css" data-review-header><script src="/articles/entry.js" data-article-entry></script><script type="module" src="/articles/runtime.mjs"></script></head><body data-article-page><a class="skip-link" href="#reading">${lang==='ru'?'К содержимому':'Skip to content'}</a><canvas id="field" aria-hidden="true"></canvas>${body}<div class="sr-only" id="announcement" role="status" aria-live="polite"></div></body></html>`;
+}
+const shell=(lang,toc,content)=>`<div class="docs"><nav class="toc" aria-label="${words[lang].outline}"><b>${words[lang].outline}</b>${toc}</nav><main id="reading" tabindex="-1">${content}</main></div>`;
+// Reuse the exact utility Copy markup from the current Docs, not the Matte demo component.
+const docsCopyMarkup=(await readFile(path.join(pub,'docs.html'),'utf8')).match(/<button class="term-action copy"[^>]*>[\s\S]*?<\/button>/)[0]
+ .replace(/ id="copy"/,'').replace('id="copyText"','data-copy-label');
+const copyButton=(lang,attribute)=>docsCopyMarkup.replace('class="term-action copy"','class="term-action copy docs-copy"').replace('type="button"',`type="button" ${attribute} data-docs-copy`).replace('>Copy</span>',`>${words[lang].copy}</span>`);
+
+const checkbox=(attribute,label)=>`<label class="article-checkbox"><input type="checkbox" ${attribute}><span class="checkbox-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="m5 12 4.5 4.5L19 7"/></svg></span><span>${label}</span></label>`;
+function codePanel(code,lang,label='JavaScript'){return `<div class="code-example"><div class="code-bar"><span>${e(label)}</span>${copyButton(lang,'data-copy')}</div><pre tabindex="0"><code>${e(code)}</code></pre></div>`;}
+const aiPrompt='Use a button from SL UI Library for this form. Inspect the complete source and usage notes first. Match our existing color tokens. Keep its keyboard interaction and reduced-motion behavior. Connect the action to our existing save handler; show success only when that handler resolves. List the files you changed and how I can test the result.';
+const glassExamples=(await Promise.all(['glass-generate','glass-share'].map(async id=>`// ${id} · original package example\n{\n${await readFile(path.join(pub,'packages',id,'example.js'),'utf8')}\n}`))).join('\n\n');
+const glassChoiceExamples=(await Promise.all(['glass-toggle-wifi','glass-checkbox-task'].map(async id=>`// ${id} · original package example\n{\n${await readFile(path.join(pub,'packages',id,'example.js'),'utf8')}\n}`))).join('\n\n');
+function glassDemo(type,lang){
+ const ru=lang==='ru',items=type==='choice'?[['glass-toggle-wifi','Wi-Fi','selection'],['glass-checkbox-task','Task checkbox','checkboxes']]:[['glass-generate','Generate','buttons'],['glass-share','Share','buttons']];
+ return `<div class="glass-article-demo"><div class="glass-demo-tools"><div class="swatches" role="group" aria-label="${ru?'Фон примера':'Demo background'}">${[['pastel','Pastel'],['blue','Blue'],['plum','Plum'],['night','Night'],['mono','Mono']].map(([id,title],i)=>`<button type="button" data-glass-scene="${id}" aria-pressed="${i===0}">${title}</button>`).join('')}</div>${type==='motion'?checkbox('data-calm',ru?'Уменьшить движение':'Reduce motion'):''}</div><div class="glass-demo-pair">${items.map(([id,name,category])=>`<div class="glass-demo-cell"><div class="article-glass" data-glass-component="${id}" data-library-component="${id}" aria-label="${name} interactive preview"></div><a class="glass-demo-label" href="/catalog/?cat=${category}&coll=glass">${name} <span>↗</span></a></div>`).join('')}</div><p data-status role="status">${type==='choice'?(ru?'Wi-Fi меняет настройку, Task checkbox отмечает выбранную задачу.':'Wi-Fi changes a setting. Task checkbox selects a task.'):(ru?'Generate показывает ход действия, Share раскрывает варианты.':'Generate shows progress. Share reveals its actions.')}</p></div>`;
+}
+function demo(type,lang){
+ const w=words[lang],ru=lang==='ru';let stage='',code='';
+ if(['states','motion','palette'].includes(type)){code='';stage=glassDemo(type,lang);}
+ if(type==='ai'){code=aiPrompt;stage=`<div class="prompt-demo"><p>${ru?'Пример запроса агенту':'Example request to your agent'}</p><blockquote>${e(aiPrompt)}</blockquote>${copyButton(lang,'data-copy-prompt',ru?'Скопировать запрос':'Copy prompt')}</div>`;}
+ if(type==='choice'){code=glassChoiceExamples;stage=glassDemo(type,lang);}
+
+ if(['states','motion','palette'].includes(type))code=glassExamples;
+ return `<div class="article-demo" data-demo="${type}"><div class="demo-bar"><span class="window-dots" aria-hidden="true">● ● ●</span><div class="demo-tabs" role="tablist" aria-label="${ru?'Режим примера':'Example view'}"><button type="button" role="tab" id="preview-tab" aria-controls="preview-panel" aria-selected="true" tabindex="0" data-tab="preview">${w.preview}</button><button type="button" role="tab" id="code-tab" aria-controls="code-panel" aria-selected="false" tabindex="-1" data-tab="code">${w.code}</button></div><button type="button" class="reset-action" data-reset>${w.reset}</button></div><div id="preview-panel" role="tabpanel" aria-labelledby="preview-tab">${stage}</div><div id="code-panel" role="tabpanel" aria-labelledby="code-tab" hidden>${codePanel(code,lang,type==='ai'?'Prompt':'JavaScript')}</div><p class="demo-note">${w.demo}</p></div>`;
+}
+function articlePage(a,lang){const c=a[lang],w=words[lang],url=route(lang,a.slug);const toc=`<a class="toc-return" href="${route(lang)}">${w.back}</a><a href="#demo" aria-current="true">${w.try}</a>${c.sections.map(s=>`<a href="#${s.id}">${e(s.title)}</a>`).join('')}<a class="toc-back" href="${indexRoute(lang)}">${w.all}</a>`;
+ const content=`<div class="reading-tools">${languages(lang,route('en',a.slug),route('ru',a.slug))}</div><article><h1>${e(shortTitles[lang][articles.indexOf(a)])}</h1><p class="lead">${e(c.lead)}</p><section class="first-demo" id="demo" aria-label="${w.try}">${demo(a.demo,lang)}</section>${c.sections.map(s=>`<section id="${s.id}"><h2>${e(s.title)}</h2>${s.paragraphs.map(p=>`<p>${e(p)}</p>`).join('')}${s.code?codePanel(s.code,lang,s.codeLanguage||'Code'):''}</section>`).join('')}<section id="sources" class="sources"><h2>${w.sources}</h2><p class="sources-note">${w.sourceNote}</p><ul>${c.sources.map(s=>`<li><a href="${e(s.url)}"><span class="source-publisher">${s.url.includes('mozilla.org')?'MDN Web Docs':s.url.includes('w3.org')?'W3C · WAI':'Documentation'}</span><strong>${e(s.label.replace(/^(MDN|WAI):\s*/,''))}</strong></a></li>`).join('')}</ul></section><section class="article-list"><h2>${w.related}</h2>${articles.filter(b=>b!==a).slice(0,2).map(b=>`<a href="${route(lang,b.slug)}"><strong>${e(b[lang].title)}</strong><span>${e(b[lang].description)}</span></a>`).join('')}</section></article>`;
+ return page({lang,title:c.title,description:c.description,url,en:route('en',a.slug),ru:route('ru',a.slug),body:shell(lang,toc,content),article:true});}
+function articleLinks(lang){return articles.map(a=>`<a href="${route(lang,a.slug)}"><strong>${e(a[lang].title)}</strong><span>${e(a[lang].description)}</span></a>`).join('');}
+async function save(url,html){const dest=path.join(pub,url,'index.html');await mkdir(path.dirname(dest),{recursive:true});await writeFile(dest,html);}
+await mkdir(path.join(pub,'articles'),{recursive:true});
+for(const [src,dst] of [['assets/docs.css','articles/docs.css'],['articles.css','articles/articles.css'],['runtime.mjs','articles/runtime.mjs'],['entry.js','articles/entry.js'],['language.mjs','articles/language.mjs'],['library-components.mjs','articles/library-components.mjs'],['docs-enhancement.mjs','articles/docs-enhancement.mjs']])await copyFile(path.join(own,src),path.join(pub,dst));
+// Verify original package bytes via library reads or pinned Glass bundles; retain source receipts.
+const receipts=[];
+for(const variant of ['glass-generate','glass-share','glass-toggle-wifi','glass-checkbox-task']){
+ for(const name of ['index.html','buttons.css','buttons.js','example.js']){
+  const actual=await readFile(path.join(pub,'packages',variant,name));
+  const sha256=createHash('sha256').update(actual).digest('hex');
+  if(name==='buttons.js'){
+   const pinned=JSON.parse(await readFile(path.join(root,variant==='glass-toggle-wifi'?'tools/glass-toggles/compiled-receipts.json':'tools/glass-more/compiled-receipts.json'),'utf8'));
+   if(sha256!==pinned.bundles[variant])throw Error('Glass controller differs from compiled source: '+variant);
+  }
+  receipts.push({componentId:variant,variant,file:name,sha256});
+ }
+}
+await rm(path.join(pub,'articles/library-sources.mjs'),{force:true});
+await writeFile(path.join(pub,'articles/source-receipts.json'),JSON.stringify(receipts,null,2)+'\n');
+for(const lang of ['en','ru']){
+
+ await save(indexRoute(lang),page({lang,title:words[lang].articles,description:words[lang].intro,url:indexRoute(lang),en:indexRoute('en'),ru:indexRoute('ru'),body:shell(lang,`<a class="toc-return" href="${route(lang)}">${words[lang].back}</a>`,`<div class="reading-tools">${languages(lang,indexRoute('en'),indexRoute('ru'))}</div><h1>${words[lang].articles}</h1><p class="lead">${words[lang].intro}</p><div class="article-list index-list">${articleLinks(lang)}</div>`)}));
+ for(const a of articles)await save(route(lang,a.slug),articlePage(a,lang));
+}
+// A local fragment for the release coordinator; it is deliberately not the site's root sitemap.
+const urls=['en','ru'].flatMap(l=>[route(l),indexRoute(l),...articles.map(a=>route(l,a.slug))]);
+await writeFile(path.join(pub,'articles/sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(url=>`<url><loc>https://sltowl.com${url}</loc></url>`).join('')}</urlset>`);
+console.log(`Built bilingual Docs, article indexes and ${articles.length*2} article pages.`);
+
+await (await import('./enhance-docs.mjs')).enhanceDocs({pub,articles,languages,articleLinks});

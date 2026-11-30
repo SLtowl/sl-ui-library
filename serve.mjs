@@ -7,13 +7,18 @@ import {libraryShellFiles} from './public/experiments/library-shell/release-asse
 import {names as previewNames} from './public/previews/index.js';
 import {names as productNames} from './public/previews-product/index.js';
 import {configurationReady} from './plugins/sl-ui-library/scripts/analytics-core.mjs';
+import {components as glassInputs,assets as glassAssets,packageFiles as glassPackageFiles} from './public/glass-inputs/data.mjs';
+import {components as glassToggles,assets as glassToggleAssets,packageFiles as glassTogglePackageFiles} from './public/glass-toggles/data.mjs';
+import {components as glassMore,assets as glassMoreAssets,packageFiles as glassMorePackageFiles} from './public/glass-more/data.mjs';
 const port = Number(process.env.PORT || 4321);
 const root = new URL('./public/', import.meta.url);
 let analyticsOrigin='';
 try{const config=JSON.parse(await readFile(new URL('analytics/config.json',root),'utf8'));if(configurationReady(config))analyticsOrigin=' '+config.apiHost;}catch{}
 const types = { html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', js: 'text/javascript; charset=utf-8', mjs: 'text/javascript; charset=utf-8', jsx: 'text/plain; charset=utf-8', json: 'application/json; charset=utf-8', md: 'text/plain; charset=utf-8', png: 'image/png', webp: 'image/webp', svg: 'image/svg+xml', mp4: 'video/mp4', webm: 'video/webm', woff2: 'font/woff2', txt: 'text/plain; charset=utf-8', zip: 'application/zip' };
 // Explicit local asset allowlist. Menu contours are embedded SVG.
+types.ico = 'image/x-icon';types.xml='application/xml; charset=utf-8';
 const allowed = new Set(['index.html', 'library.css', 'library.js', 'component.html', 'category.html', 'catalog.css', 'catalog.js', 'catalog-data.js', 'assets/instrument-sans-variable.woff2']);
+for (const file of ['favicon.svg','favicon-32.png','favicon.ico','apple-touch-icon.png']) allowed.add(file);
 for (const file of [
   'intro.html', 'catalog.html', 'docs.html', 'assets/home-catalog-preview.webp', 'home-page.mjs', 'catalog-page.mjs', 'docs-page.mjs',
   'site-catalog-data.js', 'site-preview-data.js', 'site-preview-runtime.js', 'media/studio-motion.mp4', 'media/studio-motion.webm',
@@ -61,8 +66,18 @@ for (const variant of components.flatMap(component => component.variants)) {
   allowed.add(`downloads/matte-${variant}.zip`);
   for (const file of ['index.html', 'buttons.css', 'buttons.js', 'example.js', 'Component.jsx', 'NextClient.jsx', 'react-controller.mjs', 'react-font.mjs', 'react-example.jsx', 'next-page.jsx', 'framework-usage.md', 'framework.json', 'preview.js', 'overlays.js', 'genie.js', 'next.js', 'pin.js', 'menu-icons-v1.png', 'instrument-sans-variable.woff2', 'OFL.txt', 'LICENSE']) allowed.add(`packages/${variant}/${file}`);
 }
+for(const file of ['articles.css','docs.css','runtime.mjs','library-components.mjs','docs-enhancement.mjs','entry.js','language.mjs','source-receipts.json','sitemap.xml'])allowed.add('articles/'+file);
+const articleSlugs=['button-states','animated-buttons','ai-ui-components','customize-ui-components','toggle-checkbox-button'];
+const articleDirectories=['docs/articles','ru/docs','ru/docs/articles',...articleSlugs.flatMap(slug=>['docs/articles/'+slug,'ru/docs/articles/'+slug])];
 const directories = new Set(['catalog', 'docs', 'showcase', 'studio-motion', 'analytics/privacy']);
+for(const directory of articleDirectories)directories.add(directory);
 for (const directory of directories) allowed.add(directory+'/index.html');
+for(const file of glassAssets)allowed.add('glass-inputs/'+file);
+for(const component of glassInputs){for(const file of glassPackageFiles)allowed.add('packages/'+component.id+'/'+file);allowed.add('downloads/'+component.id+'.zip');}
+for(const file of glassToggleAssets)allowed.add('glass-toggles/'+file);
+for(const component of glassToggles){for(const file of glassTogglePackageFiles)allowed.add('packages/'+component.id+'/'+file);allowed.add('downloads/'+component.id+'.zip');}
+for(const file of glassMoreAssets)allowed.add('glass-more/'+file);
+for(const component of glassMore){for(const file of glassMorePackageFiles)allowed.add('packages/'+component.id+'/'+file);allowed.add('downloads/'+component.id+'.zip');}
 const cache = new Map();
 createServer(async (req, res) => {
   if (![`127.0.0.1:${port}`, `localhost:${port}`].includes(req.headers.host)) { res.writeHead(403).end(); return; }

@@ -1,0 +1,15 @@
+import {components} from './data.mjs';import {readZip,writeZip} from '../experiments/library-shell/catalog-zip.mjs';
+export {components};export const isGlass=id=>id.startsWith('glass-toggle-');
+const byId=new Map(components.map(c=>[c.id,c])),modules=new Map(),scenes=new Map(),live=new Set();const base=new URL('../',import.meta.url);
+const scene=id=>scenes.get(id)||'pastel';
+const apiFor=id=>{if(!modules.has(id))modules.set(id,import(new URL('packages/'+id+'/buttons.js',base)).then(()=>globalThis.SLGlassToggles[id]));return modules.get(id);};
+class GlassTogglePreview extends HTMLElement{
+ connectedCallback(){this._version=(this._version||0)+1;const version=this._version,id=this.getAttribute('variant');if(!byId.has(id))return;live.add(this);apiFor(id).then(api=>{if(!this.isConnected||version!==this._version)return;this._api=api.mountPreview(this,{catalog:true,assetBase:new URL('packages/'+id+'/',base),scene:scene(id),onSceneChange:value=>{scenes.set(id,value);for(const other of live)if(other!==this&&other.getAttribute('variant')===id)other._api?.setScene(value,false);this.dispatchEvent(new CustomEvent('glassscenechange',{bubbles:true,detail:{id}}));}});this.dataset.loaded='true';this.dispatchEvent(new Event('previewloaded'));}).catch(()=>{if(version===this._version){this.textContent='Preview could not load. Try again.';this.dataset.error='true';}});}
+ disconnectedCallback(){this._version++;live.delete(this);this._api?.destroy();this._api=undefined;delete this.dataset.loaded;}
+}
+if(!customElements.get('sl-glass-toggle'))customElements.define('sl-glass-toggle',GlassTogglePreview);
+export function createPreview(component){const host=document.createElement('sl-glass-toggle');host.setAttribute('variant',component.id);host.setAttribute('aria-label',component.name+' interactive preview');return host;}
+const formats=new Set(['index.html','buttons.css','example.js','Component.jsx','NextClient.jsx']);
+function applyScene(text,id,file){return ['example.js','Component.jsx','NextClient.jsx'].includes(file)?text.replace('const initialScene = "pastel";',()=>`const initialScene = ${JSON.stringify(scene(id))};`):text;}
+export async function loadSource(component,file,{signal}={}){if(!byId.has(component.id)||!formats.has(file))throw Error('Unknown Glass source');const response=await fetch(new URL('packages/'+component.id+'/'+file,base),{signal});if(!response.ok)throw Error('Glass source unavailable');return applyScene(await response.text(),component.id,file);}
+export async function loadPackage(component,{signal}={}){if(!byId.has(component.id))throw Error('Unknown Glass package');const response=await fetch(new URL('downloads/'+component.id+'.zip',base),{signal});if(!response.ok)throw Error('Glass ZIP unavailable');const files=await readZip(new Uint8Array(await response.arrayBuffer()),{signal}),decode=new TextDecoder(),encode=new TextEncoder();for(const file of ['example.js','Component.jsx','NextClient.jsx'])files.set(file,encode.encode(applyScene(decode.decode(files.get(file)),component.id,file)));return{files,blob:writeZip(files),filename:component.id+'.zip'};}

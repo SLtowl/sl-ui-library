@@ -1,0 +1,2 @@
+import {scalar,preview,text} from './shared.mjs';
+export function mount(root,options={}){return scalar(root,'fontsize',options,{label:'Font size',min:12,max:32,initial:20,unit:'px',format:v=>v+' px',status:'Actual text size · local example',preview(ui){const element=preview(ui,'gs-type-preview'),sample=text(ui,'p','gs-type-sample',String(options.text??'Good things take shape.'));element.append(sample);return{element,sample};},paint(ui,p,value){p.sample.style.setProperty('--size',value+'px');},snapshot:p=>({text:p.sample.textContent})});}

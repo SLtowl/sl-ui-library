@@ -1,0 +1,25 @@
+{
+  "origin": "site-local/tools/glass/toggles-lab",
+  "ownerReviewedCheckpoint": "f070e0d",
+  "approved": "2026-11-28: owner confirmed all ten and requested current local website transfer",
+  "files": {
+    "source/wifi.mjs": "f95db32259163e6ce89b416ebc8d10aad828a11f57edf6ac18706fda44f1f3bc",
+    "source/notifications.mjs": "2bf2d2afad0eff0460c1780fef609e0fa79001b41b36b2234dacd663e27ccd9a",
+    "source/theme.mjs": "46bdb74c446984aca67e1a989ddb51fc67ac3fe9bc59f66b70f36d2127c1093e",
+    "source/microphone.mjs": "9c60872cb6ac736e084b92486b63eec7e7a2f439b4b883e16bc47c46f6ccb322",
+    "source/camera.mjs": "24eb943d74677a6e3a68a09a55b30bf894ac5b30ba7f28d0ce3dab296e62a069",
+    "source/focus.mjs": "0a79b60738ec57e906a1b27b4ce916edf190deb2067e002e40b162276b86430a",
+    "source/visibility.mjs": "365370dd4107fe2c15de3f28857d61f47746dc95bca4627bf4149befcacffd2e",
+    "source/autosave.mjs": "0f4fee19bd08307d43f2448536f6ce5dc5a70b0d0b1d09447b13caace00d3ba1",
+    "source/captions.mjs": "62ac8af43251768ac7bb0923b5019021996e74c29184842f194899f20b5234bc",
+    "source/motion.mjs": "9ab08dd192a5bc5ac7278cbd923f07d1aa7ceb9da8edab7b58cb0320ac71ae4d",
+    "source/shared.mjs": "4580c59f068ff8d96e7887e614360592636c58d195bb5f4e5dc7ab584543b750",
+    "source/models.mjs": "ee6d3217b3491f0f1241e81c50cb2a3dcaeb27bcc4f7f595ca6920b387fa7cc8",
+    "source/toggles.css": "f91e22e94704076672a30587ec6e6ef36fb4ad005c2dda39611f8c08ae42b369",
+    "source/shared.css": "ebb8eab950216a1aed4530e8bb7031ecaff226c32369223aa1f18ab5e34e1f30",
+    "source/scene.mjs": "4977d0b5ecfb887d4b9e00ef1617b26a9bf6004a658d3b042ac09fa88bcc506d",
+    "source/palette.mjs": "799a7e73be8a3dfb7fb1c18194e30b8532c036227babf7e6ad24d669b1f3cba8",
+    "fonts/instrument-sans-variable.woff2": "aa72922aafcc0dc18f36ec1d805b0212057dabe8b9d5b8b57f67035aea1b826d",
+    "fonts/OFL.txt": "bc29b497c4e8316b2d248322a9cea670c2f0afc24ae0eb7bbaa54e02e00eebab"
+  }
+}

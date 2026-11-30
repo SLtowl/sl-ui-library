@@ -5,6 +5,13 @@ import {goDocs} from './site-shell/shell.mjs';
 mountReviewHeader({current:'Components',onDocs:goDocs,catalogSearch:true});
 import './packages/search-input/buttons.js';
 import {components,categories} from './site-catalog-data.js';
+import {components as glassInputs,isGlass as isGlassInput,createPreview as createInputPreview} from './glass-inputs/runtime.mjs';
+import {components as glassToggles,isGlass as isGlassToggle,createPreview as createTogglePreview} from './glass-toggles/runtime.mjs';
+import {collectionArt as glassCollectionArt} from './glass-more/collection-art.mjs';
+import {components as glassMore,isGlass as isGlassMore,createPreview as createMorePreview} from './glass-more/runtime.mjs';
+const isGlass=id=>isGlassInput(id)||isGlassToggle(id)||isGlassMore(id);
+const createPreview=c=>isGlassMore(c.id)?createMorePreview(c):isGlassToggle(c.id)?createTogglePreview(c):createInputPreview(c);
+components.push(...glassInputs,...glassToggles,...glassMore);
 import {loadPalettePackage,loadPaletteSource} from './experiments/library-shell/site-catalog-export.mjs';
 import SIZES from './site-shell/sizes.mjs';
 const PEEK=new URLSearchParams(location.search).has('peek');if(PEEK)document.documentElement.classList.add('peek');
@@ -43,10 +50,11 @@ const previewsInView = new IntersectionObserver(entries => {
 }, {rootMargin: '200px 0px'});
 
 function wakeCard(card) {
-  if (!card.isConnected || card.querySelector('sl-preview')) return;
+  if (!card.isConnected || card.querySelector('sl-preview,sl-glass-input,sl-glass-toggle,sl-glass-extra')) return;
   previewsInView.unobserve(card);
   const component = byId.get(card.dataset.id);
   const stage = card.querySelector('.stage');
+  if(isGlass(component.id)){stage.append(createPreview(component));return;}
   const frame = document.createElement('sl-preview');
   frame.setAttribute('variant', variantOf(component));
   frame.setAttribute('aria-label', component.name + ' interactive preview');
@@ -73,9 +81,11 @@ const COMP_COLLECTIONS={buttons:[
 COMP_COLLECTIONS.inputs=[
   {id:'product',name:'Product',desc:'Fields that check, format and fix as you type',art:'<span class="pa"><span class="pi"><i class="pi-at">@</i><span class="pa-type">anna.studio</span><b class="pi-ok">Available</b></span><span class="pi-cells"><i>4</i><i>2</i><i>7</i><i class="pi-on"></i><i></i><i></i></span></span>'},
   {id:'matte',name:'Matte',desc:'Everyday fields with clear states',art:'<span class="pa pa-mi"><span class="mi"><small>Email</small><span>anna@studio.co</span></span><span class="mi"><small>Search</small><span class="mi-ph">Find a component</span></span></span>'}];
+COMP_COLLECTIONS.inputs.push({id:'glass',name:'Glass',desc:'Translucent fields with smooth, reversible motion',art:glassCollectionArt.inputs});
 COMP_COLLECTIONS.selection=[
   {id:'product',name:'Product',desc:'Switches you can feel change things',art:'<span class="pa"><span class="pa-field pt-field"><span>Do not disturb</span><i class="pt-sw"></i></span><span class="pa-bar pt-bar"><i></i><b>Monthly</b><b>Yearly</b></span></span>'},
   {id:'matte',name:'Matte',desc:'Everyday switches and segmented controls',art:'<span class="pa pa-row"><span class="mt on"></span><span class="mt"></span></span>'}];
+COMP_COLLECTIONS.selection.push({id:'glass',name:'Glass',desc:'Translucent switches with smooth, reversible motion',art:glassCollectionArt.selection});
 const coverCheck = '<svg viewBox="0 0 20 20"><path d="M5 10l3.25 3.25L15 6.5"/></svg>';
 COMP_COLLECTIONS.checkboxes=[
   {id:'product',name:'Product',desc:'Checkboxes that do what the choice needs',art:`<span class="pa"><span class="pa-field ct-field"><i class="ct-box">${coverCheck}</i><span class="ct-text">Review the contract</span></span><span class="pa-bar ct-progress"><b>2 of 3 done</b></span></span>`},
@@ -83,6 +93,13 @@ COMP_COLLECTIONS.checkboxes=[
 COMP_COLLECTIONS.sliders=[
   {id:'product',name:'Product',desc:'Sliders that show what they change',art:'<span class="pa"><span class="pa-field st-field"><span>Volume</span><i class="st-rail"><u></u></i></span><span class="pa-bar"><b>$1,200</b></span></span>'},
   {id:'matte',name:'Matte',desc:'Everyday sliders and ranges',art:'<span class="pa"><i class="st-rail"><u></u></i></span>'}];
+COMP_COLLECTIONS.buttons.push({id:'glass',name:'Glass',desc:'Translucent actions with soft, reversible motion',art:glassCollectionArt.buttons});
+COMP_COLLECTIONS.checkboxes.push({id:'glass',name:'Glass',desc:'Translucent choices with clear local feedback',art:glassCollectionArt.checkboxes});
+COMP_COLLECTIONS.sliders.push({id:'glass',name:'Glass',desc:'Smooth sliders and a living Playback Scrubber',art:glassCollectionArt.sliders});
+COMP_COLLECTIONS.menus=[{id:'matte',name:'Matte',desc:'Everyday menus and pickers',art:'<span class="pa"><span class="pa-field">Sort by name</span><span class="pa-bar"><b>Quick actions</b></span></span>'},{id:'glass',name:'Glass',desc:'Translucent menus with soft selection and disclosure',art:glassCollectionArt.menus}];
+COMP_COLLECTIONS.navigation=[{id:'matte',name:'Matte',desc:'Everyday navigation for pages and projects',art:'<span class="pa"><span class="pa-bar"><b>Overview</b><b>Activity</b><b>Files</b></span><span class="pa-field">Projects › Website</span></span>'},{id:'glass',name:'Glass',desc:'Ten ways to navigate, with soft reversible motion',art:glassCollectionArt.navigation}];
+COMP_COLLECTIONS.feedback=[{id:'matte',name:'Matte',desc:'Notifications, statuses and progress indicators',art:'<span class="pa"><span class="pa-bar"><b>Changes saved</b></span><span class="pa-field">Ready to continue</span></span>'},{id:'glass',name:'Glass',desc:'Translucent feedback for local actions',art:glassCollectionArt.feedback}];
+COMP_COLLECTIONS.overlays=[{id:'matte',name:'Matte',desc:'Everyday overlays and local dialogs',art:'<span class="pa"><span class="pa-bar"><b>Project details</b></span><span class="pa-field">Open a little more</span></span>'},{id:'glass',name:'Glass',desc:'Ten local overlays with soft, reversible motion',art:glassCollectionArt.overlays}];
 const collectionOf=c=>c.collection||'matte';
 let groupIds=[],dockSig='';state.cat=params.get('cat')||'buttons';
 function buildComponents(enter){
@@ -95,6 +112,7 @@ function buildComponents(enter){
     updateDock(groups);return}
   const list=set?items.filter(c=>collectionOf(c)===set.id):items;
   const s=document.createElement('section');s.className='shelf';s.toggleAttribute('data-enter',enter);s.style.setProperty('--min',state.q?300:MIN_CARD_WIDTH[g.id]||300);s.innerHTML=`<div class="shelf-head">${set?'<button class="back" type="button" data-back aria-label="All collections"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6.5-5.5 5.5 5.5 5.5"/></svg></button>':''}<h2>${state.q?'Results':set?set.name:g.label}</h2><span>${list.length}</span></div><div class="track"></div>`;s.querySelector('.track').append(...list.map(makeCard));
+  if(set)s.dataset.collection=set.id;
   const cards=s.querySelectorAll('.card');
   if(enter)cards.forEach((card,i)=>card.style.setProperty('--i',Math.min(i,12)));
   main.append(s);
@@ -178,7 +196,7 @@ addEventListener('resize',refreshDock,{passive:true});
 // Code sheet
 const sheet=$('#sheet'),big=$('#sheet-big'),tabsEl=$('#sheet-tabs'),code=$('#sheet-code'),copyBtn=$('#sheet-copy'),zipBtn=$('#sheet-zip');
 const sourceNote=$('#sheet-source-note');
-let sheetSource=null,shown=0,opened=0;
+let sheetSource=null,shown=0,opened=0,stopGlassFit=()=>{};
 function updateExport(component) {
   const source=exportComponent(component);
   sheetSource.component=source;
@@ -186,7 +204,7 @@ function updateExport(component) {
 }
 function showDialog(d){document.documentElement.classList.add('modal');d.showModal();if(calm.matches)return;const timing={duration:460,easing:'cubic-bezier(.2,.8,.2,1)'};d.animate([{opacity:0,transform:'translateY(14px) scale(.985)'},{opacity:1,transform:'none'}],timing);d.animate([{opacity:0},{opacity:1}],{...timing,pseudoElement:'::backdrop'})}
 function hideDialog(d){if(d._closing||!d.open)return;if(calm.matches){d.close();return}d._closing=true;const timing={duration:240,easing:'ease-in',fill:'forwards'};const a=d.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(8px) scale(.99)'}],timing),b=d.animate([{opacity:1},{opacity:0}],{...timing,pseudoElement:'::backdrop'});// A tab that is not drawing never finishes its animation, so a timer closes the dialog as well.
-  const done=()=>{if(!d._closing)return;d._closing=false;d.close();a.cancel();b.cancel()};a.finished.finally(done);setTimeout(done,320)}
+  const done=()=>{if(!d._closing)return;d._closing=false;d.close();a.cancel();b.cancel()};a.finished.then(done,done);setTimeout(done,320)}
 function moveKnob(instant){const knob=tabsEl.querySelector('.tabs-knob'),b=tabsEl.querySelector('[aria-selected=true]');if(!knob||!b)return;if(instant)knob.style.transition='none';knob.style.width=b.offsetWidth+'px';knob.style.transform=`translateX(${b.offsetLeft}px)`;if(instant){knob.offsetWidth;knob.style.transition=''}}
 function drawTabs(list,current){const knob=document.createElement('span');knob.className='tabs-knob';tabsEl.replaceChildren(knob,...list.map(([label,file])=>{const b=document.createElement('button');b.type='button';b.role='tab';b.textContent=label;b.dataset.file=file;b.setAttribute('aria-selected',String(file===current));return b}))}
 // A small colouring pass, one expression for all five formats. The text itself is unchanged, so Copy gives the exact source.
@@ -195,7 +213,7 @@ const esc=t=>t.replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[m]);
 function paintCode(text){if(text.length>240000){code.textContent=text;return}let html='',at=0;for(const m of text.matchAll(TOKENS)){const kind=m.slice(1).findIndex(Boolean);if(kind<0)continue;html+=esc(text.slice(at,m.index))+`<span class="${TOKEN_CLASS[kind]}">${esc(m[0])}</span>`;at=m.index+m[0].length}code.innerHTML=html+esc(text.slice(at))}
 function showSource(file,instant){const mine=++shown;for(const b of tabsEl.querySelectorAll('button'))b.setAttribute('aria-selected',String(b.dataset.file===file));moveKnob(instant);copyBtn.disabled=true;const slow=setTimeout(()=>{if(mine===shown)code.textContent='Preparing source…'},200);Promise.resolve(sheetSource.load(file)).then(text=>{clearTimeout(slow);if(mine!==shown)return;paintCode(text);code.scrollTop=0;copyBtn.disabled=false;if(!calm.matches)code.animate([{opacity:0},{opacity:1}],{duration:260,easing:'ease-out'})}).catch(()=>{clearTimeout(slow);if(mine===shown)code.textContent='Could not load this file. Please try again.'})}
 function openComponent(c){
-  setFx(copyBtn);setFx(zipBtn);const mine=++opened;sheet.dataset.id=c.id;$('#sheet-title').textContent=c.name;$('#sheet-desc').textContent=c.description||'';big.className='big';big.replaceChildren();code.textContent='';
+  setFx(copyBtn);setFx(zipBtn);const mine=++opened;sheet.dataset.id=c.id;$('#sheet-title').textContent=c.name;$('#sheet-desc').textContent=c.description||'';stopGlassFit();big.className='big';big.replaceChildren();code.textContent='';
   sheetSource={load:file=>loadPaletteSource(sheetSource.component,palettes.get(c.id)||'white',file),current:state.file};
   updateExport(c);
   drawTabs(FORMATS,state.file);showDialog(sheet);showSource(state.file,true);saveUrl();
@@ -204,7 +222,9 @@ function openComponent(c){
 }
 // The live preview in the window, with palette dots and, when the component has them, its versions.
 function mountBig(c,first){
-  big.replaceChildren();
+  stopGlassFit();big.replaceChildren();
+  big.parentElement.querySelector('.glass-modal-toolbar')?.remove();
+  if(isGlass(c.id)){const toolbar=document.createElement('div'),close=document.createElement('button');toolbar.className='glass-modal-toolbar';close.type='button';close.className='x';close.setAttribute('aria-label','Close');close.innerHTML=$('#sheet-close').innerHTML;close.addEventListener('click',()=>hideDialog(sheet));toolbar.append(close);big.before(toolbar);const preview=createPreview(c);preview.dataset.fillPreview='';big.append(preview);const fit=()=>{const height=Math.round(big.clientHeight);if(preview.isConnected&&height>0)preview.style.setProperty('--sl-glass-preview-height',height+'px');};const observer=new ResizeObserver(fit);observer.observe(big);preview.addEventListener('previewloaded',fit);fit();stopGlassFit=()=>{observer.disconnect();preview.removeEventListener('previewloaded',fit);};return;}
   const f=document.createElement('sl-preview');f.setAttribute('variant',variantOf(c));f.setAttribute('aria-label',`${c.name} interactive preview`);f.addEventListener('previewloaded',()=>fitPreview(f,big,c.id));big.append(f);const p=palettes.get(c.id)||'white';setPreviewPalette(f,p);fitPreview(f,big,c.id);if(!calm.matches)f.animate([{opacity:0},{opacity:1}],{duration:first?380:260,easing:'ease-out'});
   const ctl=paletteControls(f,c.name,v=>{palettes.set(c.id,v);const small=document.querySelector(`.card[data-id="${c.id}"] sl-preview`);if(small)setPreviewPalette(small,v);showSource(sheetSource.current)});for(const b of ctl.children)if(b.dataset.palette)b.setAttribute('aria-pressed',String(b.dataset.palette===p));big.append(ctl);
   const list=versionsOf(c);if(list.length<2)return;
@@ -216,7 +236,8 @@ function mountBig(c,first){
     const card=document.querySelector(`.card[data-id="${c.id}"]`),old=card?.querySelector('sl-preview');if(old){old.remove();card.querySelector('.palette-controls')?.remove();wakeCard(card)}});
   big.append(group);
 }
-sheet.addEventListener('close',()=>{document.documentElement.classList.remove('modal');big.replaceChildren();sheet.dataset.id='';saveUrl()});
+sheet.addEventListener('close',()=>{stopGlassFit();document.documentElement.classList.remove('modal');big.replaceChildren();sheet.dataset.id='';saveUrl()});
+document.addEventListener('glassscenechange',event=>{if(sheet.open&&sheetSource?.component?.id===event.detail.id)showSource(sheetSource.current);});
 $('#help').addEventListener('close',()=>document.documentElement.classList.remove('modal'));
 // A click on the backdrop closes the dialog, and Escape leaves as softly as a click.
 for(const d of [sheet,$('#help')]){d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)hideDialog(d)});d.addEventListener('cancel',e=>{e.preventDefault();hideDialog(d)})}

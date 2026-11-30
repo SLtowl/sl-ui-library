@@ -1,0 +1,13 @@
+.shelf[data-collection=glass] .track{grid-auto-rows:auto;align-items:start;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.card[data-id^="glass-input-"]{min-height:394px;height:auto!important;align-self:start}
+.card[data-id^="glass-input-"] .stage{flex:none;min-height:340px;aspect-ratio:auto;width:100%;min-width:0}
+sl-glass-input{display:block;min-width:0;width:100%;height:auto}
+.big:has(>sl-glass-input){display:block!important;overflow:auto!important;min-height:340px;align-content:safe center;background:#fafbfd}
+.glass-cover{position:relative;display:grid;place-items:center;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 25% 45%,#8daaff,transparent 60%),radial-gradient(ellipse at 78% 70%,#ffc3aa,transparent 65%),#e9e5f5}
+.glass-cover>span{display:flex;align-items:center;justify-content:space-between;gap:22px;min-width:160px;padding:12px 16px;border-radius:24px;color:#22242b;font-size:14px;font-style:normal;background:#ffffff55;border:1px solid #ffffffb0;backdrop-filter:blur(14px)}
+.glass-cover i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#ffffffbb;font-style:normal}
+.glass-modal-toolbar{display:none}
+@media(max-width:860px){.sheet[data-id^="glass-input-"][open]{display:block;overflow:auto}.sheet[data-id^="glass-input-"] .view{display:block;min-height:0}.sheet[data-id^="glass-input-"] .big{height:auto;min-height:340px}.sheet[data-id^="glass-input-"] .side{height:400px;min-height:400px;margin-top:10px}.sheet[data-id^="glass-input-"] #sheet-close{display:none}.glass-modal-toolbar{display:flex;justify-content:flex-end;align-items:center;min-height:36px;margin-bottom:8px}}
+@media(max-width:600px){.shelf[data-collection=glass] .track{grid-template-columns:minmax(0,1fr)}.big:has(>sl-glass-input){min-height:340px}.card[data-id^="glass-input-"]{min-height:390px}}
+
+.track:has(>.card[data-id^="glass-input-"]){grid-auto-rows:auto;align-items:start;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}.track:has(>.card[data-id^="glass-input-"])>.card:not([data-id^="glass-input-"]){min-height:300px}

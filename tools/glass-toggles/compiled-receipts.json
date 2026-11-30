@@ -1,0 +1,19 @@
+{
+  "presentation": "0fe5f1ae2f2553828a18578d55ed03a5f09021ca5371b9bce52118d40e85e129",
+  "sourceReceipts": "f54a00e68b51888728748c4cfe40ca409299386cc42630b51d5413c6e693757b",
+  "host": "83d9d18a5aca2ac8d487a5f20e59793a0f9b70521929b14caeec6cb7f1baed5e",
+  "inventory": "ae4b953081bf5ecc9969104606d58c1e5bace6b2808fcd25bd1fbeb5d683b2f7",
+  "compiler": "977c8388baf763ee181c9f71169924cf72d1e94a141bd4dd4b62827390cdbffc",
+  "bundles": {
+    "glass-toggle-wifi": "faef59acfe587bc46c8feb7dbd8b897c3020f35a8c35406e5099954c6476c9b3",
+    "glass-toggle-notifications": "a1f88fb10c253b7a116f3d2a990dc8b5d24392f4c4ab808bca172d734cae0b72",
+    "glass-toggle-theme": "bc2f44b3be5c188b1fcb3550f6081c708dbaa8e8197fe16baf33daf033b2de23",
+    "glass-toggle-microphone": "41a923d9e970330703aeec3e354b1f3fef694cc8d9552db7e00ab9babb8bf3bf",
+    "glass-toggle-camera": "51c97d47f3e52b74736801772b52f9b3e988c9ecba808d36eb77d0b67d299124",
+    "glass-toggle-focus": "e0f694d6ab6c38567d69475c8a204f11bed4969222ff2137787c354ac321be4b",
+    "glass-toggle-visibility": "d0f6f65aca70a2b6d8e25b79a3239ebce9b31ca4bfb27a0ad60592a0fc7fe667",
+    "glass-toggle-autosave": "08b4b4d3d8d8c42cfdc66eba3e70b3f168753aa1408adc3215e45daf373fd438",
+    "glass-toggle-captions": "3ba8da48ac431b09b9aa2ce422b974096dd5e5d1c2a62b96ac87c44e57b6e0ec",
+    "glass-toggle-motion": "2127694df8a7727cf099f98e679eb941e50fb4b98ba23da88859cc954eef44fe"
+  }
+}

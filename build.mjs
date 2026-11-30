@@ -2,13 +2,18 @@ import {readFile,writeFile,readdir,mkdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {zip} from './zip.mjs';
 await import('./tools/product-buttons/build.mjs');
+await import('./tools/glass-inputs/build.mjs');
+await import('./tools/glass-toggles/build.mjs');
+await import('./tools/glass-more/build.mjs');
 const {components,categories}=await import('./public/catalog-data.js');
 await import('./build-previews.mjs');
 await import('./tools/split-previews.mjs');
 await import('./build-views.mjs');
 await import('./build-site-pages.mjs');
+await import('./tools/articles/build.mjs');
 const {buildAnalytics}=await import('./build-analytics.mjs');
 await buildAnalytics();
+await import('./build-site-icons.mjs');
 const publicRoot=new URL('./public/',import.meta.url);
 const {choices}=await import('./public/experiments/library-shell/batch-presentations.mjs');
 const siteEntries=components.map(({id,name,category,collection,description,keywords,motions,variants,downloads})=>

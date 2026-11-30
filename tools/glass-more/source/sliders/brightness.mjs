@@ -1,0 +1,2 @@
+import {scalar,preview,text} from './shared.mjs';
+export function mount(root,options={}){return scalar(root,'brightness',options,{label:'Brightness',min:20,max:100,initial:75,unit:'%',format:v=>v+'%',status:'Sample brightness · system settings stay unchanged',preview(ui){const element=preview(ui),card=text(ui,'div','gs-light-card','');card.setAttribute('aria-label','Brightness example');for(let i=0;i<3;i++)card.append(text(ui,'i','',''));element.append(card);return{element,card};},paint(ui,p,value){p.card.style.setProperty('--brightness',value/100);}});}
