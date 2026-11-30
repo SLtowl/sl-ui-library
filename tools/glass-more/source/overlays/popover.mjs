@@ -1,0 +1,2 @@
+import{frame,header,row,finish}from'./shared.mjs';
+export function mount(root,options={}){const ui=frame(root,'popover',options,{label:'Project info',title:'Project information',graphic:'info',modal:false,anchored:true,panelClass:'go-popover go-info'});header(ui,'Website launch');const meta=ui.node('div','go-meta');row(ui,meta,'Owner','Design team');row(ui,meta,'Updated','Today');ui.inner.append(meta);return finish(ui,{read:()=>({project:'Website launch'}),paint(){ui.status('Project context · open beside its trigger')},reset(){}});}

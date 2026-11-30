@@ -1,0 +1,33 @@
+// Reuse the same compiled controllers/material as the actual catalog and standalone packages.
+export async function mountLibraryComponents(){
+ const stage=document.querySelector('[data-demo]'),hosts=[...document.querySelectorAll('[data-glass-component]')],instances=new Map();
+ await Promise.all(hosts.map(async host=>{
+  const id=host.dataset.glassComponent;
+  await import('/packages/'+id+'/buttons.js');
+  const registry=id.startsWith('glass-toggle-')?globalThis.SLGlassToggles:globalThis.SLGlassMore;
+  const controller=registry[id].mountPreview(host,{assetBase:new URL('/packages/'+id+'/',location.href),controls:false});
+  const layout=new CSSStyleSheet();layout.replaceSync('.tile{height:260px!important;min-height:0!important;border-radius:0}.gt-stage,.gc-stage{height:100%!important;min-height:0!important;padding:32px 16px!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}');
+  host.shadowRoot.adoptedStyleSheets=[...host.shadowRoot.adoptedStyleSheets,layout];instances.set(host,controller);
+ }));
+ const scenes={blue:{stops:['#6f96ff','#a5c9ff','#809af0']},plum:{stops:['#bd8de8','#ecd1ff','#cf9bbf']}};
+ function setScene(value){for(const controller of instances.values())controller.setScene(scenes[value]||value);}
+ function selectScene(value){
+  setScene(value);
+  for(const button of stage?.querySelectorAll('[data-glass-scene]')||[])button.setAttribute('aria-pressed',String(button.dataset.glassScene===value));
+ }
+ for(const button of stage?.querySelectorAll('[data-glass-scene]')||[])button.addEventListener('click',()=>selectScene(button.dataset.glassScene));
+ function setCalm(calm){
+  for(const host of hosts){
+   let style=host.shadowRoot.querySelector('[data-calm-style]');
+   if(!style){style=document.createElement('style');style.dataset.calmStyle='';host.shadowRoot.append(style);}
+   style.textContent=calm?'*,*::before,*::after{animation:none!important;transition:none!important}':'';
+  }
+ }
+ function resetDemo(){
+  for(const controller of instances.values())controller.reset();
+  selectScene('pastel');setCalm(false);
+  for(const preview of stage?.querySelectorAll('sl-preview')||[])preview.reset();
+ }
+ addEventListener('pagehide',event=>{if(!event.persisted)for(const controller of instances.values())controller.destroy();});
+ return {resetDemo,setCalm};
+}

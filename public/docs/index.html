@@ -20,7 +20,7 @@ body{background:var(--page)}
 /* Docs: a sticky outline on the left, one reading column on the right. */
 .docs{display:grid;grid-template-columns:200px minmax(0,720px);justify-content:center;gap:clamp(32px,6vw,88px);width:min(1120px,calc(100vw - 40px));margin:auto;padding:clamp(108px,14vh,136px) 0 120px}
 .toc{position:sticky;top:104px;align-self:start;display:grid;gap:2px}
-.toc b{margin:0 0 8px 12px;font-size:12.5px;font-weight:600;color:var(--faint)}
+.toc b{margin:0 0 8px 12px;font-size:12.5px;font-weight:600;color:var(--muted)}
 .toc a{position:relative;padding:7px 12px;border-radius:var(--radius-pill,999px);font-size:14.5px;color:var(--muted);transition:color .2s var(--out),background .2s var(--out)}
 .toc a:hover{color:var(--ink);background:var(--chip)}
 .toc a[aria-current]{color:var(--accent-text);background:var(--accent-soft)}
@@ -68,7 +68,7 @@ section>p{margin:8px 0 22px;font-size:16px;line-height:1.6;color:var(--muted)}
 .msg{max-width:84%;padding:13px 16px;border-radius:var(--radius-card,22px);font-size:15.5px;line-height:1.5}
 .msg.you{justify-self:end;border-bottom-right-radius:6px;color:var(--b12);background:var(--accent-soft)}
 .msg.agent{justify-self:start;border-bottom-left-radius:6px;color:var(--ink);background:var(--surface);box-shadow:0 0 0 1px var(--line)}
-.msg small{display:block;margin-bottom:4px;font-size:12.5px;font-weight:600;color:var(--faint)}
+.msg small{display:block;margin-bottom:4px;font-size:12.5px;font-weight:600;color:var(--muted)}
 /* Taking a component by hand: numbered steps joined by a thin line. */
 .steps{position:relative;display:grid;gap:4px;margin:0;padding:0;list-style:none;counter-reset:step}
 .steps li{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;padding:0 0 26px;counter-increment:step}
@@ -111,7 +111,7 @@ section>p{margin:8px 0 22px;font-size:16px;line-height:1.6;color:var(--muted)}
 .ways a:hover .w-front{translate:2px 2px}
 @keyframes hop{40%{translate:0 -2px}}
 .ways i svg *{transform-box:fill-box;transform-origin:center}
-@media(prefers-reduced-motion:reduce){.chat .msg,.steps li::before,.steps li>div,.formats div{opacity:1;translate:0 0;scale:1}.steps li:not(:last-child)::after{scale:1 1}.caret{animation:none}}
+@media(prefers-reduced-motion:reduce){.chat .msg,.steps li::before,.steps li>div,.formats div{opacity:1;translate:0 0;scale:1;animation:none!important;transition:none!important}.chat .typing{display:none}.steps li:not(:last-child)::after{scale:1 1;animation:none!important;transition:none!important}.caret{animation:none}}
 @media(max-width:900px){.docs{grid-template-columns:minmax(0,1fr)}.toc{display:none}.ways{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.tabs{margin-left:0}.dots{display:none}.term-body,.zip{padding:16px}}
 @media(max-width:420px){.term-bar{gap:6px;padding:8px}.tabs button{padding-inline:7px;font-size:12px}.term-action{width:102px;font-size:12px}}
@@ -137,12 +137,12 @@ html.enter main>.lead{animation:in-rise .75s var(--in) .22s both}
 html.enter .ways a{animation:in-rise .75s var(--in) calc(.3s + var(--w) * 80ms) both}
 html.enter .ways a:nth-child(1){--w:0}html.enter .ways a:nth-child(2){--w:1}html.enter .ways a:nth-child(3){--w:2}
 html.enter main>section:first-of-type{animation:in-rise .8s var(--in) .56s both}
-</style><script src="../site-shell/docs-entry.js"></script><script type="module" src="../analytics/site-analytics.mjs"></script><link rel="stylesheet" href="../site-shell/review-header.css" data-review-header></head><body data-journey="docs">
+</style><script src="../site-shell/docs-entry.js"></script><script type="module" src="../analytics/site-analytics.mjs"></script><link rel="stylesheet" href="../site-shell/review-header.css" data-review-header><!-- article-assets:start --><link rel="stylesheet" href="/articles/articles.css"><link rel="alternate" hreflang="en" href="https://sltowl.com/docs/"><link rel="alternate" hreflang="ru" href="https://sltowl.com/ru/docs/"><link rel="alternate" hreflang="x-default" href="https://sltowl.com/docs/"><!-- article-assets:end --><link rel="icon" href="/favicon.ico?v=20261125" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261125"><link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=20261125"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261125"></head><body data-journey="docs" data-enhance-docs>
 <canvas id="field" aria-hidden="true"></canvas>
 <div class="docs push">
   <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#agent">Connect your agent</a><a href="#ask">Ask for a component</a><a href="#hand">Take one by hand</a><a href="#formats">What you get</a></nav>
   <main>
-    <h1>Docs</h1>
+    <!-- article-language:start --><div class="reading-tools docs-tools"><span></span><nav class="language" aria-label="Article language"><span class="language-plate" aria-hidden="true"></span><a href="/docs/" lang="en" hreflang="en" data-language="en" aria-label="Read in English" aria-current="page">EN</a><a href="/ru/docs/" lang="ru" hreflang="ru" data-language="ru" aria-label="Читать по-русски">RU</a></nav></div><!-- article-language:end --><h1>Docs</h1>
     <p class="lead">Use the 439 components through your AI agent, or copy them into any project by hand</p>
     <div class="ways">
       <a href="#agent"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17.5 9.5 12 4 6.5"/><path class="w-caret" d="M12 18h8"/></svg></i><b>Connect your agent</b><span>One command for Claude Code or Codex</span></a>
@@ -190,6 +190,6 @@ html.enter main>section:first-of-type{animation:in-rise .8s var(--in) .56s both}
         <div><b>Next.js</b><span>A page example for the App Router. <code>next-page.jsx</code></span></div>
       </div>
     </section>
-  </main>
+  <!-- article-links:start --><section id="articles" class="article-list"><h2>Articles</h2><p>Practical guides with original library components.</p><a href="/docs/articles/button-states/"><strong>Button states: hover, focus, loading, success, and error</strong><span>Design clear button states with an interactive example, keyboard focus, loading feedback, and practical HTML, CSS, and JavaScript guidance.</span></a><a href="/docs/articles/animated-buttons/"><strong>Animated buttons with HTML, CSS, and JavaScript</strong><span>Build purposeful button animation with CSS transitions, clear interaction states, reversible motion, and a reduced-motion alternative.</span></a><a href="/docs/articles/ai-ui-components/"><strong>How to add UI components to an AI coding project</strong><span>Give an AI coding agent a clear UI task, select a real component, preserve its source files, and verify the result in your application.</span></a><a href="/docs/articles/customize-ui-components/"><strong>How to customize a UI component to match your design</strong><span>Adapt a ready-made UI component with color tokens, typography, spacing, and state checks while preserving its interaction and accessibility.</span></a><a href="/docs/articles/toggle-checkbox-button/"><strong>Toggle, checkbox, or button: which should you use?</strong><span>Choose between a switch, checkbox, toggle button, and action button by the task, state, label, and expected behavior.</span></a><a class="all-articles" href="/docs/articles/">All articles</a></section><!-- article-links:end --></main>
 </div>
-<script type="module" src="../docs-page.mjs"></script></body></html>
+<script type="module" src="/articles/docs-enhancement.mjs"></script></body></html>

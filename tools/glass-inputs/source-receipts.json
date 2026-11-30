@@ -1,0 +1,39 @@
+{
+  "origin": "site-local/tools/glass/inputs-lab at 1854b33",
+  "scope": "Ten owner-reviewed local site samples; no publication",
+  "files": {
+    "source/amount.mjs": "45969eae7e4d75a72172bb8d7291b67042c7b37e1e4426d5a863a035f48e35e9",
+    "source/attachments.mjs": "f0bba15a71376cdd54a15eb71d5b0c7a08c130668e6abf70ac5d5cfd54db294e",
+    "source/dimensions.mjs": "b7ed6d17ee17bdaaafaccfb09709c924bbcea4f2c72054522a95cfed303c8b8f",
+    "source/filters.mjs": "399c12105cbec8a5b65bc12f88c97a27ca72c4aaaedd6fb714b233cd40b8f352",
+    "source/inputs.css": "7b4a46f38eb44633051b4b96998c57666b36222e1412ec3ffb789c2d43fa936e",
+    "source/link.mjs": "ec2160bb5f595727e7d5d5ce25becb4eeeb3167bc10584d522e791b42e93645e",
+    "source/models.mjs": "c7975583b9296fc6e9b9b44dd262359c81f32b9610885aabbe4027f909c366f5",
+    "source/motion.mjs": "582dfb871366cecbca90fbbdac9b8560cce0bda35bf3de919dce19ac8a6ad2d8",
+    "source/palette.mjs": "b4b2b6aca3e7f8a2802afdbbc0de58fbde84d8d4678c0526bbb72ecb5cf9fe48",
+    "source/password.mjs": "af851247519488ba7e43ed98f556ec8b3951f63cb5b6f36c3cb66d647e3b0b83",
+    "source/prompt.mjs": "e7940b2f2398d41bcb5619c550e1e54461e7a90250dc277fbd4d1d061f534e82",
+    "source/recipients.mjs": "ff967413e68da4bc98d01f37b9027bde717ae2d55a0d90bdc51a2a371ae06412",
+    "source/review-models.mjs": "0af2828205702b846c1d439c44f5bde70ef9c18bc9ecede61cfbcf6d7a008b8c",
+    "source/review.css": "6530e7dc35bdca49d99ca5863675f905640b6b27de527ddc5f08b9dece98825a",
+    "source/scene.mjs": "4977d0b5ecfb887d4b9e00ef1617b26a9bf6004a658d3b042ac09fa88bcc506d",
+    "source/schedule.mjs": "34ebb87a2f96bdbd0fa5258cf4a21612597981daba2a59dac2ab894d4bcfe074",
+    "source/select-only.mjs": "940cbfd6bc05a0171901caab8d6f7ea81a39f8140b7672f855fa3fd729a303a1",
+    "source/seven.css": "c46127c43743cdc7aed52640c940811d7a092f8f8dbe01c2c182836c0afcc1ee",
+    "source/shared.css": "ebb8eab950216a1aed4530e8bb7031ecaff226c32369223aa1f18ab5e34e1f30",
+    "source/shared.mjs": "4def2dca7f39c45f41e6052f007e80476c75855f384fb974d52055f65140d0a6",
+    "source/typography.mjs": "46f49ab97e5814eb1c13ef438a9ad00eaa8c7d0ed1452293f21ac821b6c60621",
+    "source/ui.mjs": "d1b1efafc377f1b31b4138e9ddbcce639ec1982bf6feee8602e9a926b83e8126",
+    "fonts/instrument-sans-variable.woff2": "aa72922aafcc0dc18f36ec1d805b0212057dabe8b9d5b8b57f67035aea1b826d",
+    "fonts/jetbrainsmono-cyrillic.woff2": "e17cfd15fb96909d64095015f958207063a0c07191da3512df7d560a781aebdf",
+    "fonts/jetbrainsmono-latin.woff2": "83c005d49d8a6a50474c73a5a36ac0468076e9c4a29da7bdb14995d80560a5be",
+    "fonts/jetbrainsmono-OFL.txt": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d",
+    "fonts/notoserif-cyrillic.woff2": "54e3bd0c4a002b0f76bf9c758507fe9bb170f9e364ea4ecc85fc8b22819bca7e",
+    "fonts/notoserif-latin.woff2": "46281456234014ceb2a79bff447245de0f76b8d803be0738972ed374c3206c5b",
+    "fonts/notoserif-OFL.txt": "cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a",
+    "fonts/OFL.txt": "bc29b497c4e8316b2d248322a9cea670c2f0afc24ae0eb7bbaa54e02e00eebab"
+  },
+  "localRevisions": [
+    "2026-11-28: redraw only the Link glyph after owner feedback; original remaining controls preserved"
+  ]
+}

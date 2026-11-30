@@ -1,0 +1,98 @@
+[
+  {
+    "componentId": "glass-generate",
+    "variant": "glass-generate",
+    "file": "index.html",
+    "sha256": "d410e5c50f7cd31ed1371834bcce1ee7b8b552003bbd8e537680890b56e0599a"
+  },
+  {
+    "componentId": "glass-generate",
+    "variant": "glass-generate",
+    "file": "buttons.css",
+    "sha256": "52ddf0a820bda5c664f7ac59094bc11ed2a26c0f39eac5b863a1f60db27cdb8d"
+  },
+  {
+    "componentId": "glass-generate",
+    "variant": "glass-generate",
+    "file": "buttons.js",
+    "sha256": "4f31cfb22c551b1781a3e4a8effb959ec3afdaf711a7e7d5bdcd734f33bccce2"
+  },
+  {
+    "componentId": "glass-generate",
+    "variant": "glass-generate",
+    "file": "example.js",
+    "sha256": "0672f15e6a97eede7d1fcc91758efced6b92e3769e2a4a7884de8c753ef574a6"
+  },
+  {
+    "componentId": "glass-share",
+    "variant": "glass-share",
+    "file": "index.html",
+    "sha256": "55c3cd38ead5bf38dfa09a3a4da2430c0e0159ba95b4d8d383d084f3bc7b9484"
+  },
+  {
+    "componentId": "glass-share",
+    "variant": "glass-share",
+    "file": "buttons.css",
+    "sha256": "52ddf0a820bda5c664f7ac59094bc11ed2a26c0f39eac5b863a1f60db27cdb8d"
+  },
+  {
+    "componentId": "glass-share",
+    "variant": "glass-share",
+    "file": "buttons.js",
+    "sha256": "8b3e14d794bbe03da1793c827f05a688b429024f658c8518d443c27539febbed"
+  },
+  {
+    "componentId": "glass-share",
+    "variant": "glass-share",
+    "file": "example.js",
+    "sha256": "b6e0d649877b9a6543ba020ac8e3f7de190f6c22c246514d39d1aa2fbf42b18d"
+  },
+  {
+    "componentId": "glass-toggle-wifi",
+    "variant": "glass-toggle-wifi",
+    "file": "index.html",
+    "sha256": "5defdcdeaa53ca96520f19967debd17a20347e6d5ea29d293571f1ea22674722"
+  },
+  {
+    "componentId": "glass-toggle-wifi",
+    "variant": "glass-toggle-wifi",
+    "file": "buttons.css",
+    "sha256": "5e03d62d5740d8f8d9ac224f8f40a3c6d15b837672951f5306dc3680bfcf80c4"
+  },
+  {
+    "componentId": "glass-toggle-wifi",
+    "variant": "glass-toggle-wifi",
+    "file": "buttons.js",
+    "sha256": "faef59acfe587bc46c8feb7dbd8b897c3020f35a8c35406e5099954c6476c9b3"
+  },
+  {
+    "componentId": "glass-toggle-wifi",
+    "variant": "glass-toggle-wifi",
+    "file": "example.js",
+    "sha256": "030f4f0618bcd2af423ba322b2227cda8c8cb649b900acc078a17c5e51593037"
+  },
+  {
+    "componentId": "glass-checkbox-task",
+    "variant": "glass-checkbox-task",
+    "file": "index.html",
+    "sha256": "3491b1c4e6043a811e5c768aea9d9a496bdce6b5fc8b82e0d198e970984ba2ba"
+  },
+  {
+    "componentId": "glass-checkbox-task",
+    "variant": "glass-checkbox-task",
+    "file": "buttons.css",
+    "sha256": "f7b419c7cbbb0e2a97ca391f74b6507a954340e13408615ff4f3308ffbb3a0e4"
+  },
+  {
+    "componentId": "glass-checkbox-task",
+    "variant": "glass-checkbox-task",
+    "file": "buttons.js",
+    "sha256": "055cdcf4ad38e56f9ba865899a3ec290133bcb2594d06533761989b4b8de13fc"
+  },
+  {
+    "componentId": "glass-checkbox-task",
+    "variant": "glass-checkbox-task",
+    "file": "example.js",
+    "sha256": "766f1e58b944072afe16658c4ce7f4a49ecc06e456611d99b5138b15d8b5e51f"
+  }
+]

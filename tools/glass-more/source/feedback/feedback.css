@@ -1,0 +1,3 @@
+.gfb-workspace{position:relative;width:min(296px,100%);height:232px;color:var(--ink)}
+.gfb-workspace svg{display:block;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.gfb-copy{display:grid;min-width:0;flex:1;gap:1px}

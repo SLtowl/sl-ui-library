@@ -5,6 +5,7 @@ const sourceFiles=new Set(['index.html','buttons.css','example.js','Component.js
 // Show one small source file without downloading fonts and framework support
 // files first. Cache only completed public source, bounded across components.
 export async function loadPaletteSource(component,palette,file,{signal}={}){
+ if(component?.collection==='glass')return(await import(component.id.startsWith('glass-toggle-')?'../../glass-toggles/runtime.mjs':component.id.startsWith('glass-input-')?'../../glass-inputs/runtime.mjs':'../../glass-more/runtime.mjs')).loadSource(component,file,{signal});
  if(!validPalette(palette))throw Error('Unknown palette');
  const variant=component?.variants?.[0];
  if(typeof variant!=='string'||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(variant)||!sourceFiles.has(file))throw Error('Source file unavailable');
@@ -24,6 +25,7 @@ export async function loadPaletteSource(component,palette,file,{signal}={}){
  return paletteExportSource(text,{type,variant,palette});
 }
 export async function loadPalettePackage(component,palette,{signal}={}){
+ if(component?.collection==='glass')return(await import(component.id.startsWith('glass-toggle-')?'../../glass-toggles/runtime.mjs':component.id.startsWith('glass-input-')?'../../glass-inputs/runtime.mjs':'../../glass-more/runtime.mjs')).loadPackage(component,{signal});
  if(!validPalette(palette))throw Error('Unknown palette');
  const variant=component?.variants?.[0],rawDownload=component?.downloads?.[variant],download=typeof rawDownload==='string'?rawDownload.replace(/^\.\//,''):rawDownload;
  if(typeof download!=='string'||!/^downloads\/[\w.-]+\.zip$/.test(download))throw Error('Component archive unavailable');

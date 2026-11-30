@@ -1,0 +1,20 @@
+{
+  "presentation": "0fe5f1ae2f2553828a18578d55ed03a5f09021ca5371b9bce52118d40e85e129",
+  "sourceReceipts": "8aabca66edf71926fc8d3be1ac7cebd5b47ae56226b5531445bdc629bb4554e7",
+  "host": "c69d9697ac650735111964d166043eec8aa3fff95aeffd500268300ad68797b4",
+  "inventory": "8c0eac6617e8ec7ffc735812c30e5f01103616cf6f5bb174b0d453b7c22e86c6",
+  "compiler": "8a57a8004de8cf4f4c111e143a0d908cab7fa85313c16c9e0cd3968df66f4da7",
+  "paletteAdapter": "799a7e73be8a3dfb7fb1c18194e30b8532c036227babf7e6ad24d669b1f3cba8",
+  "bundles": {
+    "glass-input-prompt": "476150fdb4a59449a2da63fddd409ccdbffbe93844e8f56f734a3e3aa9a06231",
+    "glass-input-filters": "1e70ceef61165114d96ddbb8c604c52207ea49a6fbb21f3d1ea49956226b5525",
+    "glass-input-dimensions": "9fc037ee162bca527af5434b490f8eeaf34aab6df8dc588753654b9cf482237d",
+    "glass-input-recipients": "a82d38e19e84cf930ecf87657455c0e847f9ace91659afd7eb3c2023e962343a",
+    "glass-input-link": "b883468643074c4d14165fac6093bc30d229015d7ab5c211fcc723ea468deb8d",
+    "glass-input-schedule": "9657e45557bca3d89d4cc6fae0be09f8e7bb0e1c24a62f47afa4fead46648fe4",
+    "glass-input-typography": "ed9f71a92b321a7913da391bdf01ddf30a9df672289506590ef5fad2fec219bf",
+    "glass-input-amount": "c19f7274e8102838e6bc0b72815ef06acac1bcc852bf5f7a8cd1bb95115df9de",
+    "glass-input-password": "35c6328681852f188f46b28ce53030b34488b0ab8826934a1f4da4571f71d9d8",
+    "glass-input-attachments": "878423375716876daad7dc6fee02de91cc6d24e4c4cd58b5f45706dc0c929ab1"
+  }
+}

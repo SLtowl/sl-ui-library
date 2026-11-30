@@ -7,3 +7,12 @@
 *.mp4 binary
 *.webm binary
 *.zip binary
+# Preserve reviewed byte hashes and original font notices in this source snapshot.
+tools/glass-inputs/source/** -text
+tools/glass-inputs/fonts/** -text
+
+tools/glass-toggles/source/** -text
+tools/glass-toggles/fonts/** -text
+
+tools/glass-more/source/** -text
+tools/glass-more/fonts/** -text

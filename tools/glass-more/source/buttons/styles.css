@@ -1,0 +1,141 @@
+@font-face{font-family:'Instrument Sans';src:url('../../assets/instrument-sans-variable.woff2') format('woff2');font-weight:400 700;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f5f7;color:#1a1c23;font:500 15px/1.4 'Instrument Sans',sans-serif;-webkit-font-smoothing:antialiased;}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+svg{display:block;overflow:visible}
+:root{--ease:cubic-bezier(.3,.7,.2,1);--spring:cubic-bezier(.34,1.3,.5,1)}
+/* scenes live on each tile, picked from its own palette control like on the site */
+.tile{--g:rgb(255 255 255/.4);--ink:#1a1c23;--mute:#62657a;--edge:inset 0 1px 0 rgb(255 255 255/.85),inset 0 0 0 1px rgb(255 255 255/.3);--drop:0 10px 30px rgb(50 35 90/.14);
+  --bead:rgb(255 255 255/.62);--bead-h:rgb(255 255 255/.95);--bead-edge:inset 0 1px 0 #fff,0 2px 6px rgb(40 30 80/.1);
+  --inv:#1a1c23;--inv-ink:#fff;--inv-h:#353845;--lit:rgb(255 255 255/.5);--hi:rgb(255 255 255/.95);--tile:#ece7f4;
+  --c1:#7ea4ff;--c2:#ffa678;--c3:#c09cff;--blob:1}
+.tile[data-scene=vivid]{--tile:#ffe3cf;--c1:#2f5bff;--c2:#ff2d6f;--c3:#ffb000}
+.tile[data-scene=night]{--tile:#0f111b;--c1:#3b5bff;--c2:#ff5c35;--c3:#8a46ff}
+/* Mono: nothing colourful behind, so the glass shows itself by its edge and faint grey shapes */
+.tile[data-scene=mono]{--tile:#f1f2f5;--c1:#cdd2dc;--c2:#d9dde5;--c3:#c4c9d4;--g:rgb(255 255 255/.5);
+  --edge:inset 0 1px 0 #fff,inset 0 -1px 0 rgb(20 25 40/.06),inset 0 0 0 1px rgb(20 25 40/.07);--drop:0 1px 2px rgb(20 25 40/.06),0 12px 28px rgb(20 25 40/.12);
+  --bead:rgb(255 255 255/.75);--bead-edge:inset 0 1px 0 #fff,inset 0 0 0 1px rgb(20 25 40/.06),0 2px 6px rgb(20 25 40/.08)}
+/* dark glass for dark scenes (Night, and a dark custom colour) */
+.tile[data-tone=dark]{--g:rgb(18 20 30/.45);--ink:#f3f4f8;--mute:#a7abbd;--edge:inset 0 1px 0 rgb(255 255 255/.16),inset 0 0 0 1px rgb(255 255 255/.08);--drop:0 10px 30px rgb(0 0 0/.4);
+  --bead:rgb(255 255 255/.1);--bead-h:rgb(255 255 255/.22);--bead-edge:inset 0 1px 0 rgb(255 255 255/.14);
+  --inv:#f3f4f8;--inv-ink:#14161c;--inv-h:#fff;--lit:rgb(255 255 255/.16);--hi:#9fb6ff}
+
+.tile{position:relative;height:250px;border-radius:22px;overflow:clip;isolation:isolate;contain:strict;display:grid;place-items:center;background:var(--tile);color:var(--ink);transition:background .4s}
+.blobs{position:absolute;inset:0;z-index:-1}
+.blobs i{position:absolute;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;background:radial-gradient(circle,var(--c),transparent 62%);transition:--c .5s;animation:drift var(--d) ease-in-out infinite alternate}
+.blobs i:nth-child(1){left:var(--x1,32%);top:var(--y1,38%);--c:var(--c1);--d:15s;--tx:50px;--ty:30px}
+.blobs i:nth-child(2){left:var(--x2,70%);top:var(--y2,66%);--c:var(--c2);--d:18s;--tx:-45px;--ty:-30px}
+.blobs i:nth-child(3){left:var(--x3,62%);top:var(--y3,26%);--c:var(--c3);--d:21s;--tx:-40px;--ty:40px}
+.tile.alt1{--x1:66%;--y1:34%;--x2:30%;--y2:70%;--x3:40%;--y3:24%}
+.tile.alt2{--x1:50%;--y1:72%;--x2:76%;--y2:30%;--x3:24%;--y3:36%}
+@keyframes drift{to{translate:var(--tx) var(--ty)}}
+/* the backdrop stands still while a shell morphs or when the tile is off screen, so the glass does not re-blur every frame */
+.tile.busy .blobs i,.tile.away .blobs i{animation-play-state:paused}
+
+/* glass + pointer light */
+.gl{background:var(--g);box-shadow:var(--edge),var(--drop);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5)}
+.lit{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;z-index:2;background:radial-gradient(110px circle at var(--mx,50%) var(--my,50%),var(--lit),transparent 70%)}
+.mx:hover>.lit{opacity:1}
+
+/* morphing shell: width springs to the active layer, layers crossfade with blur (base motion of Subscribe) */
+.mx{position:relative;height:48px;border-radius:24px;overflow:clip;transition:width .62s var(--spring),scale .16s}
+.mx:not(.ready){transition:none}
+.mx.press{scale:.97}
+.ly{position:absolute;top:0;left:50%;z-index:1;height:100%;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 6px;white-space:nowrap;translate:-50% 0;
+  opacity:0;filter:blur(4px);scale:.95;pointer-events:none;transition:opacity .24s,filter .26s,scale .42s var(--ease)}
+.ly.on{opacity:1;filter:none;scale:1;pointer-events:auto;transition-delay:.05s}
+.tx{height:48px;padding:0 18px;border-radius:24px;display:flex;align-items:center;gap:8px}
+.mute{color:var(--mute)}
+.pane{position:absolute;inset:0;z-index:0;pointer-events:none}
+
+/* beads and chips that split out of the shell */
+.bead{position:relative;width:36px;height:36px;border-radius:18px;display:grid;place-items:center;background:var(--bead);box-shadow:var(--bead-edge);transition:background .25s,scale .16s,color .25s}
+.bead:hover{background:var(--bead-h)}.bead:active{scale:.92}
+.bead svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bead svg{transition:translate .32s var(--ease)}
+/* small icons move without overshoot: a spring that passes its target reads as jitter at 18px */
+.bead svg *{transform-box:fill-box;transform-origin:center;transition:translate .32s var(--ease),scale .32s var(--ease),rotate .42s var(--ease),opacity .22s}
+.chip{height:36px;padding:0 14px;border-radius:18px;background:var(--bead);box-shadow:var(--bead-edge);font-size:14px;transition:background .25s,color .25s,scale .16s}
+.chip:hover{background:var(--bead-h)}.chip:active{scale:.94}
+.ly.on .bead,.ly.on .chip{animation:split .5s var(--spring) both;animation-delay:calc(var(--i,0) * 40ms + 60ms)}
+@keyframes split{from{opacity:0;scale:.4;translate:calc(var(--fx,0px) * .6) 0}}
+
+/* inverted pieces: dark on light glass, light on dark glass; hover stays readable */
+.dark,.chip.dark,.chip.sel{background:var(--inv);color:var(--inv-ink);box-shadow:0 6px 16px rgb(10 12 20/.25)}
+.chip.dark:hover,.chip.sel:hover{background:var(--inv-h);color:var(--inv-ink)}
+.bead.red{background:#ff4d4d;color:#fff;box-shadow:0 4px 12px rgb(255 77 77/.35)}.bead.red:hover{background:#ff3838}
+
+/* icons that move with their meaning */
+.bead:hover .i-link .a{translate:1.2px -1.2px}.bead:hover .i-link .b{translate:-1.2px 1.2px}
+.bead:hover .i-mail{translate:0 -1px}
+.i-mail .flap{stroke-dasharray:22;stroke-dashoffset:0}
+.bead:hover .i-mail .flap{animation:draw .5s var(--ease) both}
+@keyframes draw{from{stroke-dashoffset:22;opacity:0}12%{opacity:1}to{stroke-dashoffset:0;opacity:1}}
+.bead:hover .i-chat .bubble{translate:0 -1.2px}
+.i-chat .dot3{fill:currentColor;stroke:none;opacity:0;translate:0 1px}
+.bead:hover .i-chat .dot3{opacity:1;translate:0 0}
+.bead:hover .i-chat .dot3:nth-of-type(2){transition-delay:.06s}.bead:hover .i-chat .dot3:nth-of-type(3){transition-delay:.12s}
+.i-qr .scan{opacity:0}
+.bead:hover .i-qr .scan{animation:scan 1s var(--ease) infinite}
+@keyframes scan{0%{translate:0 -7px;opacity:0}20%{opacity:1}80%{opacity:1}100%{translate:0 7px;opacity:0}}
+/* mute: the slash draws in; going back it retracts and only then disappears, so no round cap is left behind */
+.bead .slash{stroke-dasharray:24;stroke-dashoffset:24;opacity:0;transition:stroke-dashoffset .34s var(--ease),opacity 0s .34s}
+.off .slash{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset .34s var(--ease),opacity 0s}
+.off .i-mic .body{scale:.82;opacity:.5}.off .i-mic .stand{opacity:.5}
+.off .i-cam .lens{translate:-2px 0;opacity:.35}.off .i-cam .box{opacity:.6}
+.bead.off{background:var(--inv);color:var(--inv-ink)}.bead.off:hover{background:var(--inv-h)}
+.bead:not(.off):hover .i-mic .body{translate:0 -1px}
+.bead:not(.off):hover .i-cam .lens{translate:1.5px 0}
+.bead svg .i-phone{transition:rotate .45s var(--ease)}
+.bead.red:hover .i-phone{rotate:-135deg}
+
+/* liquid fill used by progress and hold */
+.fill{position:absolute;inset:0;transform-origin:left;scale:var(--p,0) 1;background:linear-gradient(90deg,color-mix(in srgb,var(--c1) 32%,transparent),color-mix(in srgb,var(--c3) 50%,transparent))}
+.fill::after{content:'';position:absolute;top:0;bottom:0;right:0;width:40px;background:linear-gradient(90deg,transparent,rgb(255 255 255/.5));filter:blur(4px)}
+
+/* Generate: colour flows inside the glass while it works */
+.flow{position:absolute;inset:-20px;opacity:0;transition:opacity .5s;filter:blur(10px)}
+.flow i{position:absolute;width:90px;height:90px;border-radius:50%;animation:swim 2.4s ease-in-out infinite alternate;animation-play-state:paused}
+.working .flow i{animation-play-state:running}
+.flow i:nth-child(1){left:0;top:0;background:var(--c1)}
+.flow i:nth-child(2){left:40%;top:20px;background:var(--c2);animation-duration:1.9s;animation-direction:alternate-reverse}
+.flow i:nth-child(3){right:0;top:-10px;background:var(--c3);animation-duration:2.8s}
+@keyframes swim{to{translate:60px 10px}}
+.working .flow{opacity:.55}
+.sheen{background:linear-gradient(100deg,var(--ink) 44%,var(--hi) 50%,var(--ink) 56%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 1.4s linear infinite}
+@keyframes sheen{from{background-position:120% 0}to{background-position:-120% 0}}
+
+/* Record */
+.dot{width:10px;height:10px;border-radius:5px;background:#ff4d4d;animation:pulse 1.1s ease-in-out infinite alternate}
+@keyframes pulse{to{opacity:.35}}
+.wave{display:flex;align-items:center;gap:3px;height:24px;margin:0 4px}
+.wave i{width:3px;height:24px;border-radius:2px;background:currentColor;scale:1 .25;animation:bar var(--d) ease-in-out infinite alternate;animation-play-state:paused}
+.ly.on .wave i{animation-play-state:running}
+@keyframes bar{to{scale:1 var(--h)}}
+.num{font-variant-numeric:tabular-nums}
+
+/* Undo: the glass drains while you can still undo */
+.drain{position:absolute;left:0;right:0;bottom:0;height:3px;transform-origin:left;background:currentColor;opacity:0;transition:opacity .3s}
+.undoing .drain{opacity:.45;animation:drain 5s linear forwards}
+@keyframes drain{to{scale:0 1}}
+
+/* Hold */
+.hold .fill{background:linear-gradient(90deg,rgb(255 90 90/.28),rgb(255 90 90/.48));transition:scale .45s var(--ease)}
+.hold.holding .fill{transition:scale 1.2s linear}
+.ripple{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;pointer-events:none;z-index:-1;
+  background:radial-gradient(circle,rgb(255 255 255/0) 40%,rgb(255 255 255/.6) 62%,rgb(255 255 255/0) 72%);animation:ripple 1.1s var(--ease) forwards}
+@keyframes ripple{from{scale:.2;opacity:1}to{scale:9;opacity:0}}
+
+.link{text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}
+
+@media (prefers-reduced-motion:reduce){.blobs i,.flow i,.wave i{animation:none}}
+@property --c{syntax:'<color>';inherits:true;initial-value:transparent}
+/* the package fills its frame: one tile, one control */
+html,body{height:100%;margin:0;background:transparent}
+body>.tile{position:fixed;inset:0;height:auto;border-radius:0}
+/* the backdrop drifts only under the pointer: at rest nothing re-blurs, so a page of many Glass pieces scrolls smoothly */
+.tile:not(.live) .blobs i{animation-play-state:paused}
+/* Solid custom scene: one flat colour, no drifting shapes; the glass shows itself by its edge */
+.tile[data-solid="1"] .blobs{display:none}
+.tile[data-solid="1"][data-tone=light]{--g:rgb(255 255 255/.42);--edge:inset 0 1px 0 rgb(255 255 255/.9),inset 0 -1px 0 rgb(0 0 0/.06),inset 0 0 0 1px rgb(255 255 255/.35);--drop:0 1px 2px rgb(0 0 0/.06),0 12px 28px rgb(0 0 0/.16)}
+.tile[data-solid="1"][data-tone=dark]{--edge:inset 0 1px 0 rgb(255 255 255/.22),inset 0 0 0 1px rgb(255 255 255/.1);--drop:0 1px 2px rgb(0 0 0/.3),0 12px 28px rgb(0 0 0/.45)}
