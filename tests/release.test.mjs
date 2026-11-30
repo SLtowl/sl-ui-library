@@ -2,6 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {components,categories} from '../public/catalog-data.js';
+import {components as siteCatalog} from '../public/site-catalog-data.js';
+import {components as glassInputs} from '../public/glass-inputs/data.mjs';
+import {components as glassToggles} from '../public/glass-toggles/data.mjs';
+import {components as glassMore} from '../public/glass-more/data.mjs';
 
 const root=new URL('../',import.meta.url);
 const text=path=>readFile(new URL(path,root),'utf8');
@@ -17,9 +21,18 @@ test('release versions and public component counts agree with the catalog',async
   assert.ok(readme.includes(`docs/releases/v${pkg.version}.md`),'README must link to the current release notes');
   assert.match(await text(`docs/releases/v${pkg.version}.md`),new RegExp(pkg.version.replaceAll('.', '\\.')));
   for(const command of ['codex plugin marketplace upgrade sl-ui-library','codex plugin add sl-ui-library@sl-ui-library','claude plugin marketplace update sl-ui-library','claude plugin update sl-ui-library@sl-ui-library']) assert.ok(readme.includes(command),command);
-  assert.ok(readme.includes(`**${components.length} interactive components**`));
+  const websiteCatalog = [...siteCatalog, ...glassInputs, ...glassToggles, ...glassMore];
+  const websiteCount = new Set(websiteCatalog.map(component => component.id)).size;
+  const pluginVariantCount = components.flatMap(component => component.variants).length;
+  const russianReadme = await text('README.ru.md');
+
+  assert.equal(websiteCount, websiteCatalog.length, 'website component IDs must be unique');
+  assert.ok(readme.includes(`${websiteCount} interactive components on the website`), 'README website count');
+  assert.ok(russianReadme.includes(`${websiteCount} интерактивных компонентов на сайте`), 'Russian README website count');
+  assert.ok(readme.includes(`The offline plugin includes ${components.length} components and ${pluginVariantCount} export variants`), 'README offline plugin count');
+  assert.ok(russianReadme.includes(`В офлайн-плагине ${components.length} компонентов и ${pluginVariantCount} вариант`), 'Russian README offline plugin count');
   for(const category of categories){
-    const count=components.filter(c=>c.category===category.id).length;
+    const count=websiteCatalog.filter(c=>c.category===category.id).length;
     assert.ok(readme.includes(`| ${category.label} | ${count} |`),category.id);
   }
   assert.doesNotMatch(readme,/awaiting owner review|Nothing added yet|Local development snapshot/);
