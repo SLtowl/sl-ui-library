@@ -3,7 +3,7 @@ import {resolve,dirname,basename,parse,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {selectData,updateSettings} from './updates.mjs';
-import {auditIntegration,integrationContract} from './integration.mjs';
+import {auditIntegration,glassIntegrationContract,integrationContract} from './integration.mjs';
 import {analyticsSettings} from './analytics.mjs';
 
 const fail=message=>{throw new Error(message);};
@@ -31,12 +31,12 @@ export async function run(args){
  if(command==='inspect'){
   if(rest.length!==1)fail('Usage: inspect <component-id>');
   const component=catalog.components.find(c=>c.id===rest[0])??fail('Unknown component ID');
-  return {...component,integration:integrationContract};
+  return {...component,integration:component.renderedMarkers?glassIntegrationContract:integrationContract};
  }
  if(!['read','install','palette','audit'].includes(command))fail('Unknown command. Run help.');
  if(command==='palette'?rest.length!==1:!(rest.length===2||(command==='install'&&rest.length===4&&rest[2]==='--palette')))fail(`Usage: ${command} <variant> <${command==='read'?'filename':command==='audit'?'rendered-html-file':'new-directory'}>`);
  const [variant,target]=rest;
- if(!catalog.components.some(c=>c.variants.includes(variant)))fail('Unknown variant');
+ const component=catalog.components.find(c=>c.variants.includes(variant))??fail('Unknown variant');
  const bundle=data.bundle;
  if(bundle.schemaVersion!==1||!own(bundle.packages,variant))fail('Invalid source bundle');
  const manifest=bundle.packages[variant];
@@ -51,7 +51,7 @@ export async function run(args){
  const colorPattern=/#(?:[a-f0-9]{8}|[a-f0-9]{6}|[a-f0-9]{4}|[a-f0-9]{3})(?![a-f0-9\w-])/gi;
  if(command==='audit'){
   const rendered=await readFile(target,'utf8');
-  return {variant,...auditIntegration(bytes('index.html').content.toString('utf8'),rendered)};
+  return {variant,...auditIntegration(bytes('index.html').content.toString('utf8'),rendered,component.renderedMarkers)};
  }
  if(command==='palette'){
   const colors=new Map();
@@ -90,7 +90,7 @@ export async function run(args){
  }
  await mkdir(destination); // Exclusive: EEXIST is an error, even for an empty directory.
  for(const entry of entries)await writeFile(join(destination,entry.name),entry.content,{flag:'wx'});
- return {installed:true,variant,destination,files:entries.map(e=>e.name),paletteApplied:Boolean(palette),integration:integrationContract,next:'Serve the folder over HTTP. Read example.js and Usage notes before connecting real actions. Audit the rendered subtree and verify host-app layout, focus, icons and contrast.'};
+ return {installed:true,variant,destination,files:entries.map(e=>e.name),paletteApplied:Boolean(palette),integration:component.renderedMarkers?glassIntegrationContract:integrationContract,next:'Serve the folder over HTTP. Read example.js and Usage notes before connecting real actions. Audit the rendered subtree and verify host-app layout, focus, icons and contrast.'};
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  try{const result=await run(process.argv.slice(2));console.log(JSON.stringify(result,null,2));if(result?.status==='needs-review')process.exitCode=2;}

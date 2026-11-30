@@ -93,3 +93,16 @@ test('shape dimensions matter, outer SVG sizing and attribute order do not', () 
   assert.equal(auditIntegration(original + original, original).missingIcons.length, 1);
   assert.equal(auditIntegration('<div>Unrecognized source</div>', '<div>Unrecognized source</div>').status, 'needs-review');
 });
+
+test('Glass audit requires the requested mounted variant and its stage', async () => {
+  const folder = await mkdtemp(join(tmpdir(), 'sl-ui-glass-audit-'));
+  const file = join(folder, 'rendered.html');
+  const bare = await run(['read', 'glass-input-prompt', 'index.html']);
+  await writeFile(file, bare.content);
+  assert.equal((await run(['audit', 'glass-input-prompt', file])).status, 'needs-review');
+  const mounted = '<div class="tile" data-kind="prompt"><div class="gi-stage"></div></div>';
+  await writeFile(file, mounted.replace('prompt', 'schedule'));
+  assert.equal((await run(['audit', 'glass-input-prompt', file])).status, 'needs-review');
+  await writeFile(file, mounted);
+  assert.equal((await run(['audit', 'glass-input-prompt', file])).status, 'source-markers-present');
+});

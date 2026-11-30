@@ -6,6 +6,29 @@ await import('./tools/glass-inputs/build.mjs');
 await import('./tools/glass-toggles/build.mjs');
 await import('./tools/glass-more/build.mjs');
 const {components,categories}=await import('./public/catalog-data.js');
+const {components:glassInputs}=await import('./public/glass-inputs/data.mjs');
+const {components:glassToggles}=await import('./public/glass-toggles/data.mjs');
+const {components:glassMore}=await import('./public/glass-more/data.mjs');
+const glassComponents=[
+ ...glassInputs.map(component=>({...component,stage:'gi'})),
+ ...glassToggles.map(component=>({...component,stage:'gt'})),
+ ...glassMore
+].map(({id,name,category,collection,description,keywords,motions,variants,downloads,kind,stage})=>({
+ id,name,category,collection,description,keywords,motions,variants,downloads,
+ page:'./catalog/?cat='+category+'&coll=glass&open='+id,
+ preview:'./packages/'+variants[0]+'/index.html',
+ packageRoot:'./packages/',
+ usage:[{title:'Glass integration',paragraphs:[
+  'Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.',
+  'Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets.'
+ ]}],
+ renderedMarkers:{kind,stageClass:stage==='legacy'?'mx':stage+'-stage'}
+}));
+const pluginComponents=[...components,...glassComponents];
+const coreVariants=new Set(components.flatMap(component=>component.variants));
+if(new Set(pluginComponents.map(component=>component.id)).size!==pluginComponents.length){
+ throw new Error('Duplicate component ID in the plugin catalog.');
+}
 await import('./build-previews.mjs');
 await import('./tools/split-previews.mjs');
 await import('./build-views.mjs');
@@ -35,7 +58,8 @@ for (const name of ['studio-motion.mp4', 'studio-motion.webm']) {
 }
 await mkdir(pluginRoot,{recursive:true});
 const blobs={},packages={};
-for(const variant of components.flatMap(c=>c.variants)){
+for(const variant of pluginComponents.flatMap(c=>c.variants)){
+ if(Object.hasOwn(packages,variant))throw new Error('Duplicate plugin variant: '+variant);
  const files=new Map(),manifest={};
  const folder=new URL(`packages/${variant}/`,publicRoot);
  for(const entry of (await readdir(folder,{withFileTypes:true})).sort((a,b)=>a.name.localeCompare(b.name,'en'))){
@@ -44,16 +68,16 @@ for(const variant of components.flatMap(c=>c.variants)){
   const hash=createHash('sha256').update(bytes).digest('hex');
   manifest[entry.name]=hash;
   blobs[hash]??={encoding:/\.(html|css|js|mjs|jsx|json|md|txt)$/.test(entry.name)?'utf8':'base64',content:bytes.toString(/\.(html|css|js|mjs|jsx|json|md|txt)$/.test(entry.name)?'utf8':'base64')};
-  files.set(entry.name,bytes);
+  if(coreVariants.has(variant))files.set(entry.name,bytes);
  }
  packages[variant]=manifest;
- await writeFile(new URL(`downloads/matte-${variant}.zip`,publicRoot),zip(files));
+ if(coreVariants.has(variant))await writeFile(new URL(`downloads/matte-${variant}.zip`,publicRoot),zip(files));
 }
 const {version}=JSON.parse(await readFile(new URL('./package.json',import.meta.url),'utf8'));
 if(!/^\d+\.\d+\.\d+$/.test(version))throw new Error('Catalog releases require a stable major.minor.patch package version.');
-const catalog={schemaVersion:1,version,categories,components:components.map(c=>({...c,files:Object.fromEntries(c.variants.map(v=>[v,Object.keys(packages[v])]))}))};
+const catalog={schemaVersion:1,version,categories,components:pluginComponents.map(c=>({...c,files:Object.fromEntries(c.variants.map(v=>[v,Object.keys(packages[v])]))}))};
 await writeFile(new URL('catalog.json',pluginRoot),JSON.stringify(catalog,null,2)+'\n');
 await writeFile(new URL('source-bundle.json',pluginRoot),JSON.stringify({schemaVersion:1,packages,blobs})+'\n');
 const {buildPlugin}=await import('./build-plugin.mjs');
 const plugin=await buildPlugin();
-console.log(`Built ${components.length} components, ${Object.keys(packages).length} exports, offline plugin data and ${plugin.archive}.`);
+console.log(`Built offline plugin ${version} with ${pluginComponents.length} components, ${Object.keys(packages).length} exports and ${plugin.archive}.`);

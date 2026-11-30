@@ -21,7 +21,7 @@ Radix or framework controls are replacements, not source-faithful adaptations.
 
 ## React and Next.js exports
 
-Every variant retains its vanilla HTML/CSS/JavaScript and adds source-preserving React and Next.js entry points. Export the complete package with the source tools, then read framework-usage.md and framework.json. Component.jsx imports the bundled controller and font helper; NextClient.jsx supplies the client boundary. Copying one JSX file alone is not a complete integration. These are isolated client widgets, not native React-state rewrites or meaningful widget SSR. Use callbacks/ref for application operations and form values. See [framework integration](frameworks.md) for lifecycle, examples, CSP and source-audit constraints.
+Every variant retains its vanilla HTML/CSS/JavaScript and adds source-preserving React and Next.js entry points. Export the complete package with the source tools. Glass packages use README.md to document Component.jsx, NextClient.jsx, the original controller and their adjacent styles and fonts. For the other packages, read framework-usage.md and framework.json. Use the documented callbacks and controller methods for application operations and form values. See [framework integration](frameworks.md) for lifecycle, examples, CSP and source-audit constraints.
 
 ## Claude
 

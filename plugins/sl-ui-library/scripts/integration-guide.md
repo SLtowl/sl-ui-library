@@ -54,6 +54,12 @@ Runtime-generated icons need additional snapshots of their states. The command
 prints its JSON findings and exits nonzero for `needs-review`, so automated agent
 workflows cannot silently treat a mismatch as success.
 
+For Glass, serialize the mounted host's `shadowRoot.innerHTML`. Its standalone HTML
+contains the host, while the original controller builds the control at runtime. The
+CLI checks the recorded variant identity and stage in the rendered markup. Compare
+the inline SVG geometry and interactive states with the same standalone Glass
+export in a browser.
+
 `source-markers-present` is NOT a visual, accessibility or behavior pass. Styles
 can still be missing or overridden, and a hidden copy can contain those markers.
 Compare the real app at desktop and mobile widths, empty and filled, focused and

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.3.0",
+  "version": "1.3.1",
   "categories": [
     {
       "id": "buttons",
@@ -28517,6 +28517,4895 @@
           "LICENSE",
           "NextClient.jsx",
           "OFL.txt"
+        ]
+      }
+    },
+    {
+      "id": "glass-input-prompt",
+      "name": "Prompt",
+      "category": "inputs",
+      "collection": "glass",
+      "description": "Compose a draft with context, without losing your words.",
+      "keywords": [
+        "glass",
+        "input",
+        "prompt",
+        "AI",
+        "text",
+        "context",
+        "draft"
+      ],
+      "motions": [
+        "Reversible disclosure",
+        "Soft selection",
+        "Glass surface"
+      ],
+      "variants": [
+        "glass-input-prompt"
+      ],
+      "downloads": {
+        "glass-input-prompt": "./downloads/glass-input-prompt.zip"
+      },
+      "page": "./catalog/?cat=inputs&coll=glass&open=glass-input-prompt",
+      "preview": "./packages/glass-input-prompt/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "prompt",
+        "stageClass": "gi-stage"
+      },
+      "files": {
+        "glass-input-prompt": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "jetbrainsmono-cyrillic.woff2",
+          "jetbrainsmono-latin.woff2",
+          "jetbrainsmono-OFL.txt",
+          "LICENSE",
+          "NextClient.jsx",
+          "notoserif-cyrillic.woff2",
+          "notoserif-latin.woff2",
+          "notoserif-OFL.txt",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-input-filters",
+      "name": "Filter query",
+      "category": "inputs",
+      "collection": "glass",
+      "description": "Build and edit conditions that narrow a local task list.",
+      "keywords": [
+        "glass",
+        "input",
+        "filter",
+        "query",
+        "status",
+        "assignee",
+        "priority"
+      ],
+      "motions": [
+        "Reversible disclosure",
+        "Soft selection",
+        "Glass surface"
+      ],
+      "variants": [
+        "glass-input-filters"
+      ],
+      "downloads": {
+        "glass-input-filters": "./downloads/glass-input-filters.zip"
+      },
+      "page": "./catalog/?cat=inputs&coll=glass&open=glass-input-filters",
+      "preview": "./packages/glass-input-filters/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "filters",
+        "stageClass": "gi-stage"
+      },
+      "files": {
+        "glass-input-filters": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "jetbrainsmono-cyrillic.woff2",
+          "jetbrainsmono-latin.woff2",
+          "jetbrainsmono-OFL.txt",
+          "LICENSE",
+          "NextClient.jsx",
+          "notoserif-cyrillic.woff2",
+          "notoserif-latin.woff2",
+          "notoserif-OFL.txt",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-input-dimensions",
+      "name": "Dimensions",
+      "category": "inputs",
+      "collection": "glass",
+      "description": "Edit linked dimensions and choose a ratio.",
+      "keywords": [
+        "glass",
+        "input",
+        "dimensions",
+        "width",
+        "height",
+        "ratio",
+        "size"
+      ],
+      "motions": [
+        "Reversible disclosure",
+        "Soft selection",
+        "Glass surface"
+      ],
+      "variants": [
+        "glass-input-dimensions"
+      ],
+      "downloads": {
+        "glass-input-dimensions": "./downloads/glass-input-dimensions.zip"
+      },
+      "page": "./catalog/?cat=inputs&coll=glass&open=glass-input-dimensions",
+      "preview": "./packages/glass-input-dimensions/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "dimensions",
+        "stageClass": "gi-stage"
+      },
+      "files": {
+        "glass-input-dimensions": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "jetbrainsmono-cyrillic.woff2",
+          "jetbrainsmono-latin.woff2",
+          "jetbrainsmono-OFL.txt",
+          "LICENSE",
+          "NextClient.jsx",
+          "notoserif-cyrillic.woff2",
+          "notoserif-latin.woff2",
+          "notoserif-OFL.txt",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-input-recipients",
+      "name": "Recipients",
+      "category": "inputs",
+      "collection": "glass",
+      "description": "Add people, review addresses and edit individual recipients.",
+      "keywords": [
+        "glass",
+        "input",
+        "email",
+        "recipients",
+        "people",
+        "address"
+      ],
+      "motions": [
+        "Reversible disclosure",
+        "Soft selection",
+        "Glass surface"
+      ],
+      "variants": [
+        "glass-input-recipients"
+      ],
+      "downloads": {
+        "glass-input-recipients": "./downloads/glass-input-recipients.zip"
+      },
+      "page": "./catalog/?cat=inputs&coll=glass&open=glass-input-recipients",
+      "preview": "./packages/glass-input-recipients/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "recipients",
+        "stageClass": "gi-stage"
+      },
+      "files": {
+        "glass-input-recipients": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "jetbrainsmono-cyrillic.woff2",
+          "jetbrainsmono-latin.woff2",
+          "jetbrainsmono-OFL.txt",
+          "LICENSE",
+          "NextClient.jsx",
+          "notoserif-cyrillic.woff2",
+          "notoserif-latin.woff2",
+          "notoserif-OFL.txt",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-input-link",
+      "name": "Link",
+      "category": "inputs",
+      "collection": "glass",
+      "description": "Edit a website address and inspect its local URL details.",
+      "keywords": [
+        "glass",
+        "input",
+        "link",
+        "URL",
+        "website",
+        "address"
+      ],
+      "motions": [
+        "Reversible disclosure",
+        "Soft selection",
+        "Glass surface"
+      ],
+      "variants": [
+        "glass-input-link"
+      ],
+      "downloads": {
+        "glass-input-link": "./downloads/glass-input-link.zip"
+      },
+      "page": "./catalog/?cat=inputs&coll=glass&open=glass-input-link",
+      "preview": "./packages/glass-input-link/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "link",
+        "stageClass": "gi-stage"
+      },
+      "files": {
+        "glass-input-link": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "jetbrainsmono-cyrillic.woff2",
+          "jetbrainsmono-latin.woff2",
+          "jetbrainsmono-OFL.txt",
+          "LICENSE",
+          "NextClient.jsx",
+          "notoserif-cyrillic.woff2",
+          "notoserif-latin.woff2",
+          "notoserif-OFL.txt",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-input-schedule",
+      "name": "Schedule",
+      "category": "inputs",
+      "collection": "glass",
+      "description": "Choose a future time in Moscow, UTC+3.",
+      "keywords": [
+        "glass",
+        "input",
+        "calendar",
+        "date",
+        "time",
+        "schedule",
+        "Moscow"
+      ],
+      "motions": [
+        "Reversible disclosure",
+        "Soft selection",
+        "Glass surface"
+      ],
+      "variants": [
+        "glass-input-schedule"
+      ],
+      "downloads": {
+        "glass-input-schedule": "./downloads/glass-input-schedule.zip"
+      },
+      "page": "./catalog/?cat=inputs&coll=glass&open=glass-input-schedule",
+      "preview": "./packages/glass-input-schedule/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "schedule",
+        "stageClass": "gi-stage"
+      },
+      "files": {
+        "glass-input-schedule": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "jetbrainsmono-cyrillic.woff2",
+          "jetbrainsmono-latin.woff2",
+          "jetbrainsmono-OFL.txt",
+          "LICENSE",
+          "NextClient.jsx",
+          "notoserif-cyrillic.woff2",
+          "notoserif-latin.woff2",
+          "notoserif-OFL.txt",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-input-typography",
+      "name": "Typography",
+      "category": "inputs",
+      "collection": "glass",
+      "description": "Choose a real local font and adjust its weight.",
+      "keywords": [
+        "glass",
+        "input",
+        "font",
+        "typography",
+        "weight",
+        "type"
+      ],
+      "motions": [
+        "Reversible disclosure",
+        "Soft selection",
+        "Glass surface"
+      ],
+      "variants": [
+        "glass-input-typography"
+      ],
+      "downloads": {
+        "glass-input-typography": "./downloads/glass-input-typography.zip"
+      },
+      "page": "./catalog/?cat=inputs&coll=glass&open=glass-input-typography",
+      "preview": "./packages/glass-input-typography/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "typography",
+        "stageClass": "gi-stage"
+      },
+      "files": {
+        "glass-input-typography": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "jetbrainsmono-cyrillic.woff2",
+          "jetbrainsmono-latin.woff2",
+          "jetbrainsmono-OFL.txt",
+          "LICENSE",
+          "NextClient.jsx",
+          "notoserif-cyrillic.woff2",
+          "notoserif-latin.woff2",
+          "notoserif-OFL.txt",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-input-amount",
+      "name": "Amount",
+      "category": "inputs",
+      "collection": "glass",
+      "description": "Edit an exact amount and select its currency.",
+      "keywords": [
+        "glass",
+        "input",
+        "amount",
+        "price",
+        "currency",
+        "money"
+      ],
+      "motions": [
+        "Reversible disclosure",
+        "Soft selection",
+        "Glass surface"
+      ],
+      "variants": [
+        "glass-input-amount"
+      ],
+      "downloads": {
+        "glass-input-amount": "./downloads/glass-input-amount.zip"
+      },
+      "page": "./catalog/?cat=inputs&coll=glass&open=glass-input-amount",
+      "preview": "./packages/glass-input-amount/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "amount",
+        "stageClass": "gi-stage"
+      },
+      "files": {
+        "glass-input-amount": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "jetbrainsmono-cyrillic.woff2",
+          "jetbrainsmono-latin.woff2",
+          "jetbrainsmono-OFL.txt",
+          "LICENSE",
+          "NextClient.jsx",
+          "notoserif-cyrillic.woff2",
+          "notoserif-latin.woff2",
+          "notoserif-OFL.txt",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-input-password",
+      "name": "Password",
+      "category": "inputs",
+      "collection": "glass",
+      "description": "Reveal or conceal a password and review local requirements.",
+      "keywords": [
+        "glass",
+        "input",
+        "password",
+        "show",
+        "hide",
+        "form"
+      ],
+      "motions": [
+        "Reversible disclosure",
+        "Soft selection",
+        "Glass surface"
+      ],
+      "variants": [
+        "glass-input-password"
+      ],
+      "downloads": {
+        "glass-input-password": "./downloads/glass-input-password.zip"
+      },
+      "page": "./catalog/?cat=inputs&coll=glass&open=glass-input-password",
+      "preview": "./packages/glass-input-password/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "password",
+        "stageClass": "gi-stage"
+      },
+      "files": {
+        "glass-input-password": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "jetbrainsmono-cyrillic.woff2",
+          "jetbrainsmono-latin.woff2",
+          "jetbrainsmono-OFL.txt",
+          "LICENSE",
+          "NextClient.jsx",
+          "notoserif-cyrillic.woff2",
+          "notoserif-latin.woff2",
+          "notoserif-OFL.txt",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-input-attachments",
+      "name": "Attachments",
+      "category": "inputs",
+      "collection": "glass",
+      "description": "Try attaching example files, then remove or add them again.",
+      "keywords": [
+        "glass",
+        "input",
+        "file",
+        "attachment",
+        "upload",
+        "demo"
+      ],
+      "motions": [
+        "Reversible disclosure",
+        "Soft selection",
+        "Glass surface"
+      ],
+      "variants": [
+        "glass-input-attachments"
+      ],
+      "downloads": {
+        "glass-input-attachments": "./downloads/glass-input-attachments.zip"
+      },
+      "page": "./catalog/?cat=inputs&coll=glass&open=glass-input-attachments",
+      "preview": "./packages/glass-input-attachments/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "attachments",
+        "stageClass": "gi-stage"
+      },
+      "files": {
+        "glass-input-attachments": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "jetbrainsmono-cyrillic.woff2",
+          "jetbrainsmono-latin.woff2",
+          "jetbrainsmono-OFL.txt",
+          "LICENSE",
+          "NextClient.jsx",
+          "notoserif-cyrillic.woff2",
+          "notoserif-latin.woff2",
+          "notoserif-OFL.txt",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-toggle-wifi",
+      "name": "Wi-Fi",
+      "category": "selection",
+      "collection": "glass",
+      "description": "Switch a local Wi-Fi preview on or off.",
+      "keywords": [
+        "glass",
+        "toggle",
+        "wifi",
+        "network",
+        "switch"
+      ],
+      "motions": [
+        "Reversible switch",
+        "Soft selection",
+        "Glass surface"
+      ],
+      "variants": [
+        "glass-toggle-wifi"
+      ],
+      "downloads": {
+        "glass-toggle-wifi": "./downloads/glass-toggle-wifi.zip"
+      },
+      "page": "./catalog/?cat=selection&coll=glass&open=glass-toggle-wifi",
+      "preview": "./packages/glass-toggle-wifi/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "wifi",
+        "stageClass": "gt-stage"
+      },
+      "files": {
+        "glass-toggle-wifi": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-toggle-notifications",
+      "name": "Notifications",
+      "category": "selection",
+      "collection": "glass",
+      "description": "Choose notification channels without sending messages.",
+      "keywords": [
+        "glass",
+        "toggle",
+        "notifications",
+        "channels",
+        "email"
+      ],
+      "motions": [
+        "Reversible switch",
+        "Soft selection",
+        "Glass surface"
+      ],
+      "variants": [
+        "glass-toggle-notifications"
+      ],
+      "downloads": {
+        "glass-toggle-notifications": "./downloads/glass-toggle-notifications.zip"
+      },
+      "page": "./catalog/?cat=selection&coll=glass&open=glass-toggle-notifications",
+      "preview": "./packages/glass-toggle-notifications/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "notifications",
+        "stageClass": "gt-stage"
+      },
+      "files": {
+        "glass-toggle-notifications": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-toggle-theme",
+      "name": "Theme",
+      "category": "selection",
+      "collection": "glass",
+      "description": "Choose Light, System or Dark for a local theme example.",
+      "keywords": [
+        "glass",
+        "toggle",
+        "theme",
+        "dark",
+        "light",
+        "system"
+      ],
+      "motions": [
+        "Reversible switch",
+        "Soft selection",
+        "Glass surface"
+      ],
+      "variants": [
+        "glass-toggle-theme"
+      ],
+      "downloads": {
+        "glass-toggle-theme": "./downloads/glass-toggle-theme.zip"
+      },
+      "page": "./catalog/?cat=selection&coll=glass&open=glass-toggle-theme",
+      "preview": "./packages/glass-toggle-theme/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "theme",
+        "stageClass": "gt-stage"
+      },
+      "files": {
+        "glass-toggle-theme": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-toggle-microphone",
+      "name": "Microphone",
+      "category": "selection",
+      "collection": "glass",
+      "description": "Mute and unmute a local microphone control.",
+      "keywords": [
+        "glass",
+        "toggle",
+        "microphone",
+        "mute",
+        "audio"
+      ],
+      "motions": [
+        "Reversible switch",
+        "Soft selection",
+        "Glass surface"
+      ],
+      "variants": [
+        "glass-toggle-microphone"
+      ],
+      "downloads": {
+        "glass-toggle-microphone": "./downloads/glass-toggle-microphone.zip"
+      },
+      "page": "./catalog/?cat=selection&coll=glass&open=glass-toggle-microphone",
+      "preview": "./packages/glass-toggle-microphone/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "microphone",
+        "stageClass": "gt-stage"
+      },
+      "files": {
+        "glass-toggle-microphone": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-toggle-camera",
+      "name": "Camera",
+      "category": "selection",
+      "collection": "glass",
+      "description": "Choose camera on or off without device access.",
+      "keywords": [
+        "glass",
+        "toggle",
+        "camera",
+        "video",
+        "switch"
+      ],
+      "motions": [
+        "Reversible switch",
+        "Soft selection",
+        "Glass surface"
+      ],
+      "variants": [
+        "glass-toggle-camera"
+      ],
+      "downloads": {
+        "glass-toggle-camera": "./downloads/glass-toggle-camera.zip"
+      },
+      "page": "./catalog/?cat=selection&coll=glass&open=glass-toggle-camera",
+      "preview": "./packages/glass-toggle-camera/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "camera",
+        "stageClass": "gt-stage"
+      },
+      "files": {
+        "glass-toggle-camera": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-toggle-focus",
+      "name": "Focus",
+      "category": "selection",
+      "collection": "glass",
+      "description": "Start, pause and resume a local focus timer.",
+      "keywords": [
+        "glass",
+        "toggle",
+        "focus",
+        "timer",
+        "pomodoro"
+      ],
+      "motions": [
+        "Reversible switch",
+        "Soft selection",
+        "Glass surface"
+      ],
+      "variants": [
+        "glass-toggle-focus"
+      ],
+      "downloads": {
+        "glass-toggle-focus": "./downloads/glass-toggle-focus.zip"
+      },
+      "page": "./catalog/?cat=selection&coll=glass&open=glass-toggle-focus",
+      "preview": "./packages/glass-toggle-focus/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "focus",
+        "stageClass": "gt-stage"
+      },
+      "files": {
+        "glass-toggle-focus": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-toggle-visibility",
+      "name": "Public / Private",
+      "category": "selection",
+      "collection": "glass",
+      "description": "Preview who would have access.",
+      "keywords": [
+        "glass",
+        "toggle",
+        "visibility",
+        "public",
+        "private",
+        "sharing"
+      ],
+      "motions": [
+        "Reversible switch",
+        "Soft selection",
+        "Glass surface"
+      ],
+      "variants": [
+        "glass-toggle-visibility"
+      ],
+      "downloads": {
+        "glass-toggle-visibility": "./downloads/glass-toggle-visibility.zip"
+      },
+      "page": "./catalog/?cat=selection&coll=glass&open=glass-toggle-visibility",
+      "preview": "./packages/glass-toggle-visibility/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "visibility",
+        "stageClass": "gt-stage"
+      },
+      "files": {
+        "glass-toggle-visibility": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-toggle-autosave",
+      "name": "Auto-save",
+      "category": "selection",
+      "collection": "glass",
+      "description": "Keep an example draft in memory or pause saving.",
+      "keywords": [
+        "glass",
+        "toggle",
+        "autosave",
+        "draft",
+        "save"
+      ],
+      "motions": [
+        "Reversible switch",
+        "Soft selection",
+        "Glass surface"
+      ],
+      "variants": [
+        "glass-toggle-autosave"
+      ],
+      "downloads": {
+        "glass-toggle-autosave": "./downloads/glass-toggle-autosave.zip"
+      },
+      "page": "./catalog/?cat=selection&coll=glass&open=glass-toggle-autosave",
+      "preview": "./packages/glass-toggle-autosave/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "autosave",
+        "stageClass": "gt-stage"
+      },
+      "files": {
+        "glass-toggle-autosave": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-toggle-captions",
+      "name": "Subtitles",
+      "category": "selection",
+      "collection": "glass",
+      "description": "Show example subtitles and choose their language.",
+      "keywords": [
+        "glass",
+        "toggle",
+        "subtitles",
+        "captions",
+        "language"
+      ],
+      "motions": [
+        "Reversible switch",
+        "Soft selection",
+        "Glass surface"
+      ],
+      "variants": [
+        "glass-toggle-captions"
+      ],
+      "downloads": {
+        "glass-toggle-captions": "./downloads/glass-toggle-captions.zip"
+      },
+      "page": "./catalog/?cat=selection&coll=glass&open=glass-toggle-captions",
+      "preview": "./packages/glass-toggle-captions/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "captions",
+        "stageClass": "gt-stage"
+      },
+      "files": {
+        "glass-toggle-captions": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-toggle-motion",
+      "name": "Reduce motion",
+      "category": "selection",
+      "collection": "glass",
+      "description": "Compare smooth and immediate movement locally.",
+      "keywords": [
+        "glass",
+        "toggle",
+        "motion",
+        "reduce",
+        "accessibility"
+      ],
+      "motions": [
+        "Reversible switch",
+        "Soft selection",
+        "Glass surface"
+      ],
+      "variants": [
+        "glass-toggle-motion"
+      ],
+      "downloads": {
+        "glass-toggle-motion": "./downloads/glass-toggle-motion.zip"
+      },
+      "page": "./catalog/?cat=selection&coll=glass&open=glass-toggle-motion",
+      "preview": "./packages/glass-toggle-motion/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "motion",
+        "stageClass": "gt-stage"
+      },
+      "files": {
+        "glass-toggle-motion": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-checkbox-task",
+      "name": "Complete task",
+      "category": "checkboxes",
+      "collection": "glass",
+      "description": "Check a task, then bring it back.",
+      "keywords": [
+        "glass",
+        "checkboxes",
+        "task",
+        "complete",
+        "task"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible selection"
+      ],
+      "variants": [
+        "glass-checkbox-task"
+      ],
+      "downloads": {
+        "glass-checkbox-task": "./downloads/glass-checkbox-task.zip"
+      },
+      "page": "./catalog/?cat=checkboxes&coll=glass&open=glass-checkbox-task",
+      "preview": "./packages/glass-checkbox-task/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "task",
+        "stageClass": "gc-stage"
+      },
+      "files": {
+        "glass-checkbox-task": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-checkbox-checklist",
+      "name": "Checklist",
+      "category": "checkboxes",
+      "collection": "glass",
+      "description": "Three steps and a clear sense of progress.",
+      "keywords": [
+        "glass",
+        "checkboxes",
+        "checklist",
+        "checklist"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible selection"
+      ],
+      "variants": [
+        "glass-checkbox-checklist"
+      ],
+      "downloads": {
+        "glass-checkbox-checklist": "./downloads/glass-checkbox-checklist.zip"
+      },
+      "page": "./catalog/?cat=checkboxes&coll=glass&open=glass-checkbox-checklist",
+      "preview": "./packages/glass-checkbox-checklist/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "checklist",
+        "stageClass": "gc-stage"
+      },
+      "files": {
+        "glass-checkbox-checklist": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-checkbox-files",
+      "name": "Select files",
+      "category": "checkboxes",
+      "collection": "glass",
+      "description": "One, a few or all sample files.",
+      "keywords": [
+        "glass",
+        "checkboxes",
+        "files",
+        "select",
+        "files"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible selection"
+      ],
+      "variants": [
+        "glass-checkbox-files"
+      ],
+      "downloads": {
+        "glass-checkbox-files": "./downloads/glass-checkbox-files.zip"
+      },
+      "page": "./catalog/?cat=checkboxes&coll=glass&open=glass-checkbox-files",
+      "preview": "./packages/glass-checkbox-files/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "files",
+        "stageClass": "gc-stage"
+      },
+      "files": {
+        "glass-checkbox-files": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-checkbox-folders",
+      "name": "Folders",
+      "category": "checkboxes",
+      "collection": "glass",
+      "description": "Parent selections follow their own children.",
+      "keywords": [
+        "glass",
+        "checkboxes",
+        "folders",
+        "folders"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible selection"
+      ],
+      "variants": [
+        "glass-checkbox-folders"
+      ],
+      "downloads": {
+        "glass-checkbox-folders": "./downloads/glass-checkbox-folders.zip"
+      },
+      "page": "./catalog/?cat=checkboxes&coll=glass&open=glass-checkbox-folders",
+      "preview": "./packages/glass-checkbox-folders/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "folders",
+        "stageClass": "gc-stage"
+      },
+      "files": {
+        "glass-checkbox-folders": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-checkbox-labels",
+      "name": "Labels",
+      "category": "checkboxes",
+      "collection": "glass",
+      "description": "Choose more than one label.",
+      "keywords": [
+        "glass",
+        "checkboxes",
+        "labels",
+        "labels"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible selection"
+      ],
+      "variants": [
+        "glass-checkbox-labels"
+      ],
+      "downloads": {
+        "glass-checkbox-labels": "./downloads/glass-checkbox-labels.zip"
+      },
+      "page": "./catalog/?cat=checkboxes&coll=glass&open=glass-checkbox-labels",
+      "preview": "./packages/glass-checkbox-labels/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "labels",
+        "stageClass": "gc-stage"
+      },
+      "files": {
+        "glass-checkbox-labels": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-checkbox-weekdays",
+      "name": "Weekdays",
+      "category": "checkboxes",
+      "collection": "glass",
+      "description": "Pick the days that work.",
+      "keywords": [
+        "glass",
+        "checkboxes",
+        "weekdays",
+        "weekdays"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible selection"
+      ],
+      "variants": [
+        "glass-checkbox-weekdays"
+      ],
+      "downloads": {
+        "glass-checkbox-weekdays": "./downloads/glass-checkbox-weekdays.zip"
+      },
+      "page": "./catalog/?cat=checkboxes&coll=glass&open=glass-checkbox-weekdays",
+      "preview": "./packages/glass-checkbox-weekdays/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "weekdays",
+        "stageClass": "gc-stage"
+      },
+      "files": {
+        "glass-checkbox-weekdays": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-checkbox-permissions",
+      "name": "Permissions",
+      "category": "checkboxes",
+      "collection": "glass",
+      "description": "Related choices, with clear dependencies.",
+      "keywords": [
+        "glass",
+        "checkboxes",
+        "permissions",
+        "permissions"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible selection"
+      ],
+      "variants": [
+        "glass-checkbox-permissions"
+      ],
+      "downloads": {
+        "glass-checkbox-permissions": "./downloads/glass-checkbox-permissions.zip"
+      },
+      "page": "./catalog/?cat=checkboxes&coll=glass&open=glass-checkbox-permissions",
+      "preview": "./packages/glass-checkbox-permissions/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "permissions",
+        "stageClass": "gc-stage"
+      },
+      "files": {
+        "glass-checkbox-permissions": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-checkbox-extras",
+      "name": "Extras",
+      "category": "checkboxes",
+      "collection": "glass",
+      "description": "See exactly what each option adds.",
+      "keywords": [
+        "glass",
+        "checkboxes",
+        "extras",
+        "extras"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible selection"
+      ],
+      "variants": [
+        "glass-checkbox-extras"
+      ],
+      "downloads": {
+        "glass-checkbox-extras": "./downloads/glass-checkbox-extras.zip"
+      },
+      "page": "./catalog/?cat=checkboxes&coll=glass&open=glass-checkbox-extras",
+      "preview": "./packages/glass-checkbox-extras/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "extras",
+        "stageClass": "gc-stage"
+      },
+      "files": {
+        "glass-checkbox-extras": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-checkbox-filters",
+      "name": "Task filters",
+      "category": "checkboxes",
+      "collection": "glass",
+      "description": "Narrow a real local sample list.",
+      "keywords": [
+        "glass",
+        "checkboxes",
+        "filters",
+        "task",
+        "filters"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible selection"
+      ],
+      "variants": [
+        "glass-checkbox-filters"
+      ],
+      "downloads": {
+        "glass-checkbox-filters": "./downloads/glass-checkbox-filters.zip"
+      },
+      "page": "./catalog/?cat=checkboxes&coll=glass&open=glass-checkbox-filters",
+      "preview": "./packages/glass-checkbox-filters/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "filters",
+        "stageClass": "gc-stage"
+      },
+      "files": {
+        "glass-checkbox-filters": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-checkbox-compare",
+      "name": "Compare",
+      "category": "checkboxes",
+      "collection": "glass",
+      "description": "Choose up to three sample notebooks.",
+      "keywords": [
+        "glass",
+        "checkboxes",
+        "compare",
+        "compare"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible selection"
+      ],
+      "variants": [
+        "glass-checkbox-compare"
+      ],
+      "downloads": {
+        "glass-checkbox-compare": "./downloads/glass-checkbox-compare.zip"
+      },
+      "page": "./catalog/?cat=checkboxes&coll=glass&open=glass-checkbox-compare",
+      "preview": "./packages/glass-checkbox-compare/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "compare",
+        "stageClass": "gc-stage"
+      },
+      "files": {
+        "glass-checkbox-compare": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-slider-volume",
+      "name": "Volume",
+      "category": "sliders",
+      "collection": "glass",
+      "description": "A quiet level control with a clear signal.",
+      "keywords": [
+        "glass",
+        "sliders",
+        "volume",
+        "volume"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible selection"
+      ],
+      "variants": [
+        "glass-slider-volume"
+      ],
+      "downloads": {
+        "glass-slider-volume": "./downloads/glass-slider-volume.zip"
+      },
+      "page": "./catalog/?cat=sliders&coll=glass&open=glass-slider-volume",
+      "preview": "./packages/glass-slider-volume/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "volume",
+        "stageClass": "gs-stage"
+      },
+      "files": {
+        "glass-slider-volume": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-slider-brightness",
+      "name": "Brightness",
+      "category": "sliders",
+      "collection": "glass",
+      "description": "Change the light in a small local sample.",
+      "keywords": [
+        "glass",
+        "sliders",
+        "brightness",
+        "brightness"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible selection"
+      ],
+      "variants": [
+        "glass-slider-brightness"
+      ],
+      "downloads": {
+        "glass-slider-brightness": "./downloads/glass-slider-brightness.zip"
+      },
+      "page": "./catalog/?cat=sliders&coll=glass&open=glass-slider-brightness",
+      "preview": "./packages/glass-slider-brightness/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "brightness",
+        "stageClass": "gs-stage"
+      },
+      "files": {
+        "glass-slider-brightness": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-slider-zoom",
+      "name": "Zoom",
+      "category": "sliders",
+      "collection": "glass",
+      "description": "Move closer without moving the frame.",
+      "keywords": [
+        "glass",
+        "sliders",
+        "zoom",
+        "zoom"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible selection"
+      ],
+      "variants": [
+        "glass-slider-zoom"
+      ],
+      "downloads": {
+        "glass-slider-zoom": "./downloads/glass-slider-zoom.zip"
+      },
+      "page": "./catalog/?cat=sliders&coll=glass&open=glass-slider-zoom",
+      "preview": "./packages/glass-slider-zoom/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "zoom",
+        "stageClass": "gs-stage"
+      },
+      "files": {
+        "glass-slider-zoom": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-slider-opacity",
+      "name": "Opacity",
+      "category": "sliders",
+      "collection": "glass",
+      "description": "See the shape become transparent.",
+      "keywords": [
+        "glass",
+        "sliders",
+        "opacity",
+        "opacity"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible selection"
+      ],
+      "variants": [
+        "glass-slider-opacity"
+      ],
+      "downloads": {
+        "glass-slider-opacity": "./downloads/glass-slider-opacity.zip"
+      },
+      "page": "./catalog/?cat=sliders&coll=glass&open=glass-slider-opacity",
+      "preview": "./packages/glass-slider-opacity/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "opacity",
+        "stageClass": "gs-stage"
+      },
+      "files": {
+        "glass-slider-opacity": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-slider-fontsize",
+      "name": "Font size",
+      "category": "sliders",
+      "collection": "glass",
+      "description": "Set the size of real local text.",
+      "keywords": [
+        "glass",
+        "sliders",
+        "fontsize",
+        "font",
+        "size"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible selection"
+      ],
+      "variants": [
+        "glass-slider-fontsize"
+      ],
+      "downloads": {
+        "glass-slider-fontsize": "./downloads/glass-slider-fontsize.zip"
+      },
+      "page": "./catalog/?cat=sliders&coll=glass&open=glass-slider-fontsize",
+      "preview": "./packages/glass-slider-fontsize/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "fontsize",
+        "stageClass": "gs-stage"
+      },
+      "files": {
+        "glass-slider-fontsize": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-slider-lineheight",
+      "name": "Line height",
+      "category": "sliders",
+      "collection": "glass",
+      "description": "Give these lines room to breathe.",
+      "keywords": [
+        "glass",
+        "sliders",
+        "lineheight",
+        "line",
+        "height"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible selection"
+      ],
+      "variants": [
+        "glass-slider-lineheight"
+      ],
+      "downloads": {
+        "glass-slider-lineheight": "./downloads/glass-slider-lineheight.zip"
+      },
+      "page": "./catalog/?cat=sliders&coll=glass&open=glass-slider-lineheight",
+      "preview": "./packages/glass-slider-lineheight/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "lineheight",
+        "stageClass": "gs-stage"
+      },
+      "files": {
+        "glass-slider-lineheight": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-slider-radius",
+      "name": "Corner radius",
+      "category": "sliders",
+      "collection": "glass",
+      "description": "Shape the corners of a sample card.",
+      "keywords": [
+        "glass",
+        "sliders",
+        "radius",
+        "corner",
+        "radius"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible selection"
+      ],
+      "variants": [
+        "glass-slider-radius"
+      ],
+      "downloads": {
+        "glass-slider-radius": "./downloads/glass-slider-radius.zip"
+      },
+      "page": "./catalog/?cat=sliders&coll=glass&open=glass-slider-radius",
+      "preview": "./packages/glass-slider-radius/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "radius",
+        "stageClass": "gs-stage"
+      },
+      "files": {
+        "glass-slider-radius": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-slider-blur",
+      "name": "Blur",
+      "category": "sliders",
+      "collection": "glass",
+      "description": "Move between sharp and soft.",
+      "keywords": [
+        "glass",
+        "sliders",
+        "blur",
+        "blur"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible selection"
+      ],
+      "variants": [
+        "glass-slider-blur"
+      ],
+      "downloads": {
+        "glass-slider-blur": "./downloads/glass-slider-blur.zip"
+      },
+      "page": "./catalog/?cat=sliders&coll=glass&open=glass-slider-blur",
+      "preview": "./packages/glass-slider-blur/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "blur",
+        "stageClass": "gs-stage"
+      },
+      "files": {
+        "glass-slider-blur": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-slider-price",
+      "name": "Price range",
+      "category": "sliders",
+      "collection": "glass",
+      "description": "Set both ends of a price interval.",
+      "keywords": [
+        "glass",
+        "sliders",
+        "price",
+        "price",
+        "range"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible selection"
+      ],
+      "variants": [
+        "glass-slider-price"
+      ],
+      "downloads": {
+        "glass-slider-price": "./downloads/glass-slider-price.zip"
+      },
+      "page": "./catalog/?cat=sliders&coll=glass&open=glass-slider-price",
+      "preview": "./packages/glass-slider-price/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "price",
+        "stageClass": "gs-stage"
+      },
+      "files": {
+        "glass-slider-price": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-slider-timeline",
+      "name": "Timeline",
+      "category": "sliders",
+      "collection": "glass",
+      "description": "Scrub a position and read the exact time.",
+      "keywords": [
+        "glass",
+        "sliders",
+        "timeline",
+        "timeline"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible selection"
+      ],
+      "variants": [
+        "glass-slider-timeline"
+      ],
+      "downloads": {
+        "glass-slider-timeline": "./downloads/glass-slider-timeline.zip"
+      },
+      "page": "./catalog/?cat=sliders&coll=glass&open=glass-slider-timeline",
+      "preview": "./packages/glass-slider-timeline/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "timeline",
+        "stageClass": "gs-stage"
+      },
+      "files": {
+        "glass-slider-timeline": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-menu-actions",
+      "name": "Quick actions",
+      "category": "menus",
+      "collection": "glass",
+      "description": "Duplicate, pin and archive a local draft.",
+      "keywords": [
+        "glass",
+        "menus",
+        "actions",
+        "quick",
+        "actions"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible selection"
+      ],
+      "variants": [
+        "glass-menu-actions"
+      ],
+      "downloads": {
+        "glass-menu-actions": "./downloads/glass-menu-actions.zip"
+      },
+      "page": "./catalog/?cat=menus&coll=glass&open=glass-menu-actions",
+      "preview": "./packages/glass-menu-actions/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "actions",
+        "stageClass": "gm-stage"
+      },
+      "files": {
+        "glass-menu-actions": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-menu-sort",
+      "name": "Sort tasks",
+      "category": "menus",
+      "collection": "glass",
+      "description": "Reorder a real sample list.",
+      "keywords": [
+        "glass",
+        "menus",
+        "sort",
+        "sort",
+        "tasks"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible selection"
+      ],
+      "variants": [
+        "glass-menu-sort"
+      ],
+      "downloads": {
+        "glass-menu-sort": "./downloads/glass-menu-sort.zip"
+      },
+      "page": "./catalog/?cat=menus&coll=glass&open=glass-menu-sort",
+      "preview": "./packages/glass-menu-sort/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "sort",
+        "stageClass": "gm-stage"
+      },
+      "files": {
+        "glass-menu-sort": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-menu-filters",
+      "name": "Task filters",
+      "category": "menus",
+      "collection": "glass",
+      "description": "Combine conditions and narrow the list.",
+      "keywords": [
+        "glass",
+        "menus",
+        "filters",
+        "task",
+        "filters"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible selection"
+      ],
+      "variants": [
+        "glass-menu-filters"
+      ],
+      "downloads": {
+        "glass-menu-filters": "./downloads/glass-menu-filters.zip"
+      },
+      "page": "./catalog/?cat=menus&coll=glass&open=glass-menu-filters",
+      "preview": "./packages/glass-menu-filters/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "filters",
+        "stageClass": "gm-stage"
+      },
+      "files": {
+        "glass-menu-filters": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-menu-status",
+      "name": "Task status",
+      "category": "menus",
+      "collection": "glass",
+      "description": "Choose the next step for a task.",
+      "keywords": [
+        "glass",
+        "menus",
+        "status",
+        "task",
+        "status"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible selection"
+      ],
+      "variants": [
+        "glass-menu-status"
+      ],
+      "downloads": {
+        "glass-menu-status": "./downloads/glass-menu-status.zip"
+      },
+      "page": "./catalog/?cat=menus&coll=glass&open=glass-menu-status",
+      "preview": "./packages/glass-menu-status/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "status",
+        "stageClass": "gm-stage"
+      },
+      "files": {
+        "glass-menu-status": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-menu-assignee",
+      "name": "Assignee",
+      "category": "menus",
+      "collection": "glass",
+      "description": "Search local people and assign a task.",
+      "keywords": [
+        "glass",
+        "menus",
+        "assignee",
+        "assignee"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible selection"
+      ],
+      "variants": [
+        "glass-menu-assignee"
+      ],
+      "downloads": {
+        "glass-menu-assignee": "./downloads/glass-menu-assignee.zip"
+      },
+      "page": "./catalog/?cat=menus&coll=glass&open=glass-menu-assignee",
+      "preview": "./packages/glass-menu-assignee/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "assignee",
+        "stageClass": "gm-stage"
+      },
+      "files": {
+        "glass-menu-assignee": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-menu-folders",
+      "name": "Folder picker",
+      "category": "menus",
+      "collection": "glass",
+      "description": "Navigate folders and choose a sample location.",
+      "keywords": [
+        "glass",
+        "menus",
+        "folders",
+        "folder",
+        "picker"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible selection"
+      ],
+      "variants": [
+        "glass-menu-folders"
+      ],
+      "downloads": {
+        "glass-menu-folders": "./downloads/glass-menu-folders.zip"
+      },
+      "page": "./catalog/?cat=menus&coll=glass&open=glass-menu-folders",
+      "preview": "./packages/glass-menu-folders/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "folders",
+        "stageClass": "gm-stage"
+      },
+      "files": {
+        "glass-menu-folders": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-menu-columns",
+      "name": "Visible columns",
+      "category": "menus",
+      "collection": "glass",
+      "description": "Show only the table columns you need.",
+      "keywords": [
+        "glass",
+        "menus",
+        "columns",
+        "visible",
+        "columns"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible selection"
+      ],
+      "variants": [
+        "glass-menu-columns"
+      ],
+      "downloads": {
+        "glass-menu-columns": "./downloads/glass-menu-columns.zip"
+      },
+      "page": "./catalog/?cat=menus&coll=glass&open=glass-menu-columns",
+      "preview": "./packages/glass-menu-columns/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "columns",
+        "stageClass": "gm-stage"
+      },
+      "files": {
+        "glass-menu-columns": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-menu-export",
+      "name": "Export settings",
+      "category": "menus",
+      "collection": "glass",
+      "description": "Prepare a format and scale, locally.",
+      "keywords": [
+        "glass",
+        "menus",
+        "export",
+        "export",
+        "settings"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible selection"
+      ],
+      "variants": [
+        "glass-menu-export"
+      ],
+      "downloads": {
+        "glass-menu-export": "./downloads/glass-menu-export.zip"
+      },
+      "page": "./catalog/?cat=menus&coll=glass&open=glass-menu-export",
+      "preview": "./packages/glass-menu-export/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "export",
+        "stageClass": "gm-stage"
+      },
+      "files": {
+        "glass-menu-export": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-menu-insert",
+      "name": "Insert block",
+      "category": "menus",
+      "collection": "glass",
+      "description": "Build a small document one block at a time.",
+      "keywords": [
+        "glass",
+        "menus",
+        "insert",
+        "insert",
+        "block"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible selection"
+      ],
+      "variants": [
+        "glass-menu-insert"
+      ],
+      "downloads": {
+        "glass-menu-insert": "./downloads/glass-menu-insert.zip"
+      },
+      "page": "./catalog/?cat=menus&coll=glass&open=glass-menu-insert",
+      "preview": "./packages/glass-menu-insert/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "insert",
+        "stageClass": "gm-stage"
+      },
+      "files": {
+        "glass-menu-insert": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-menu-context",
+      "name": "Context menu",
+      "category": "menus",
+      "collection": "glass",
+      "description": "Right-click a card or use the keyboard.",
+      "keywords": [
+        "glass",
+        "menus",
+        "context",
+        "context",
+        "menu"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible selection"
+      ],
+      "variants": [
+        "glass-menu-context"
+      ],
+      "downloads": {
+        "glass-menu-context": "./downloads/glass-menu-context.zip"
+      },
+      "page": "./catalog/?cat=menus&coll=glass&open=glass-menu-context",
+      "preview": "./packages/glass-menu-context/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "context",
+        "stageClass": "gm-stage"
+      },
+      "files": {
+        "glass-menu-context": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-playback",
+      "name": "Playback Scrubber",
+      "category": "sliders",
+      "collection": "glass",
+      "description": "A living waveform with continuous playback and soft scrubbing.",
+      "keywords": [
+        "glass",
+        "playback",
+        "scrubber",
+        "waveform",
+        "media",
+        "play",
+        "pause"
+      ],
+      "motions": [
+        "Continuous playhead",
+        "Living waveform"
+      ],
+      "variants": [
+        "glass-playback"
+      ],
+      "downloads": {
+        "glass-playback": "./downloads/glass-playback.zip"
+      },
+      "page": "./catalog/?cat=sliders&coll=glass&open=glass-playback",
+      "preview": "./packages/glass-playback/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "playback",
+        "stageClass": "gs-stage"
+      },
+      "files": {
+        "glass-playback": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-share",
+      "name": "Share",
+      "category": "buttons",
+      "collection": "glass",
+      "description": "Four share targets split out of the pill, then it says what happened",
+      "keywords": [
+        "share",
+        "link",
+        "email",
+        "qr",
+        "glass"
+      ],
+      "motions": [
+        "glass",
+        "liquid",
+        "morph"
+      ],
+      "variants": [
+        "glass-share"
+      ],
+      "downloads": {
+        "glass-share": "./downloads/glass-share.zip"
+      },
+      "page": "./catalog/?cat=buttons&coll=glass&open=glass-share",
+      "preview": "./packages/glass-share/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "glass-share",
+        "stageClass": "mx"
+      },
+      "files": {
+        "glass-share": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-generate",
+      "name": "Generate",
+      "category": "buttons",
+      "collection": "glass",
+      "description": "Colour flows inside the glass while it works, then the result",
+      "keywords": [
+        "ai",
+        "generate",
+        "write",
+        "glass"
+      ],
+      "motions": [
+        "glass",
+        "liquid",
+        "morph"
+      ],
+      "variants": [
+        "glass-generate"
+      ],
+      "downloads": {
+        "glass-generate": "./downloads/glass-generate.zip"
+      },
+      "page": "./catalog/?cat=buttons&coll=glass&open=glass-generate",
+      "preview": "./packages/glass-generate/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "glass-generate",
+        "stageClass": "mx"
+      },
+      "files": {
+        "glass-generate": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-record",
+      "name": "Record",
+      "category": "buttons",
+      "collection": "glass",
+      "description": "A live waveform and timer, then the length of the take",
+      "keywords": [
+        "record",
+        "voice",
+        "audio",
+        "glass"
+      ],
+      "motions": [
+        "glass",
+        "liquid",
+        "morph"
+      ],
+      "variants": [
+        "glass-record"
+      ],
+      "downloads": {
+        "glass-record": "./downloads/glass-record.zip"
+      },
+      "page": "./catalog/?cat=buttons&coll=glass&open=glass-record",
+      "preview": "./packages/glass-record/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "glass-record",
+        "stageClass": "mx"
+      },
+      "files": {
+        "glass-record": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-join-call",
+      "name": "Join call",
+      "category": "buttons",
+      "collection": "glass",
+      "description": "Timer, mute, camera and leave grow out of one button",
+      "keywords": [
+        "call",
+        "meeting",
+        "mute",
+        "video",
+        "glass"
+      ],
+      "motions": [
+        "glass",
+        "liquid",
+        "morph"
+      ],
+      "variants": [
+        "glass-join-call"
+      ],
+      "downloads": {
+        "glass-join-call": "./downloads/glass-join-call.zip"
+      },
+      "page": "./catalog/?cat=buttons&coll=glass&open=glass-join-call",
+      "preview": "./packages/glass-join-call/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "glass-join-call",
+        "stageClass": "mx"
+      },
+      "files": {
+        "glass-join-call": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-undo",
+      "name": "Undo",
+      "category": "buttons",
+      "collection": "glass",
+      "description": "The glass drains for five seconds while you can still undo",
+      "keywords": [
+        "undo",
+        "delete",
+        "restore",
+        "glass"
+      ],
+      "motions": [
+        "glass",
+        "liquid",
+        "morph"
+      ],
+      "variants": [
+        "glass-undo"
+      ],
+      "downloads": {
+        "glass-undo": "./downloads/glass-undo.zip"
+      },
+      "page": "./catalog/?cat=buttons&coll=glass&open=glass-undo",
+      "preview": "./packages/glass-undo/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "glass-undo",
+        "stageClass": "mx"
+      },
+      "files": {
+        "glass-undo": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-tip",
+      "name": "Tip",
+      "category": "buttons",
+      "collection": "glass",
+      "description": "Three amounts split out, then a thank you",
+      "keywords": [
+        "tip",
+        "pay",
+        "donate",
+        "glass"
+      ],
+      "motions": [
+        "glass",
+        "liquid",
+        "morph"
+      ],
+      "variants": [
+        "glass-tip"
+      ],
+      "downloads": {
+        "glass-tip": "./downloads/glass-tip.zip"
+      },
+      "page": "./catalog/?cat=buttons&coll=glass&open=glass-tip",
+      "preview": "./packages/glass-tip/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "glass-tip",
+        "stageClass": "mx"
+      },
+      "files": {
+        "glass-tip": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-book",
+      "name": "Book",
+      "category": "buttons",
+      "collection": "glass",
+      "description": "Time slots grow out of the button, then the chosen time",
+      "keywords": [
+        "book",
+        "schedule",
+        "demo",
+        "time",
+        "glass"
+      ],
+      "motions": [
+        "glass",
+        "liquid",
+        "morph"
+      ],
+      "variants": [
+        "glass-book"
+      ],
+      "downloads": {
+        "glass-book": "./downloads/glass-book.zip"
+      },
+      "page": "./catalog/?cat=buttons&coll=glass&open=glass-book",
+      "preview": "./packages/glass-book/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "glass-book",
+        "stageClass": "mx"
+      },
+      "files": {
+        "glass-book": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-export",
+      "name": "Export",
+      "category": "buttons",
+      "collection": "glass",
+      "description": "Pick a format, liquid fills the glass, then the saved file",
+      "keywords": [
+        "export",
+        "download",
+        "progress",
+        "glass"
+      ],
+      "motions": [
+        "glass",
+        "liquid",
+        "morph"
+      ],
+      "variants": [
+        "glass-export"
+      ],
+      "downloads": {
+        "glass-export": "./downloads/glass-export.zip"
+      },
+      "page": "./catalog/?cat=buttons&coll=glass&open=glass-export",
+      "preview": "./packages/glass-export/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "glass-export",
+        "stageClass": "mx"
+      },
+      "files": {
+        "glass-export": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-hold-to-leave",
+      "name": "Hold to leave",
+      "category": "buttons",
+      "collection": "glass",
+      "description": "Liquid fills while you hold and drains back if you let go",
+      "keywords": [
+        "hold",
+        "confirm",
+        "danger",
+        "leave",
+        "glass"
+      ],
+      "motions": [
+        "glass",
+        "liquid",
+        "morph"
+      ],
+      "variants": [
+        "glass-hold-to-leave"
+      ],
+      "downloads": {
+        "glass-hold-to-leave": "./downloads/glass-hold-to-leave.zip"
+      },
+      "page": "./catalog/?cat=buttons&coll=glass&open=glass-hold-to-leave",
+      "preview": "./packages/glass-hold-to-leave/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "glass-hold-to-leave",
+        "stageClass": "mx"
+      },
+      "files": {
+        "glass-hold-to-leave": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-translate",
+      "name": "Translate",
+      "category": "buttons",
+      "collection": "glass",
+      "description": "A light runs over the text while it translates",
+      "keywords": [
+        "translate",
+        "language",
+        "glass"
+      ],
+      "motions": [
+        "glass",
+        "liquid",
+        "morph"
+      ],
+      "variants": [
+        "glass-translate"
+      ],
+      "downloads": {
+        "glass-translate": "./downloads/glass-translate.zip"
+      },
+      "page": "./catalog/?cat=buttons&coll=glass&open=glass-translate",
+      "preview": "./packages/glass-translate/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "glass-translate",
+        "stageClass": "mx"
+      },
+      "files": {
+        "glass-translate": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-navigation-dock",
+      "name": "Floating dock",
+      "category": "navigation",
+      "collection": "glass",
+      "description": "Move between three local destinations.",
+      "keywords": [
+        "glass",
+        "navigation",
+        "dock"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible navigation"
+      ],
+      "variants": [
+        "glass-navigation-dock"
+      ],
+      "downloads": {
+        "glass-navigation-dock": "./downloads/glass-navigation-dock.zip"
+      },
+      "page": "./catalog/?cat=navigation&coll=glass&open=glass-navigation-dock",
+      "preview": "./packages/glass-navigation-dock/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "dock",
+        "stageClass": "gn-stage"
+      },
+      "files": {
+        "glass-navigation-dock": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-navigation-tabs",
+      "name": "Project tabs",
+      "category": "navigation",
+      "collection": "glass",
+      "description": "Explore overview, activity and files.",
+      "keywords": [
+        "glass",
+        "navigation",
+        "tabs"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible navigation"
+      ],
+      "variants": [
+        "glass-navigation-tabs"
+      ],
+      "downloads": {
+        "glass-navigation-tabs": "./downloads/glass-navigation-tabs.zip"
+      },
+      "page": "./catalog/?cat=navigation&coll=glass&open=glass-navigation-tabs",
+      "preview": "./packages/glass-navigation-tabs/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "tabs",
+        "stageClass": "gn-stage"
+      },
+      "files": {
+        "glass-navigation-tabs": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-navigation-sidebar",
+      "name": "Collapsing sidebar",
+      "category": "navigation",
+      "collection": "glass",
+      "description": "A compact rail with the same destinations.",
+      "keywords": [
+        "glass",
+        "navigation",
+        "sidebar"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible navigation"
+      ],
+      "variants": [
+        "glass-navigation-sidebar"
+      ],
+      "downloads": {
+        "glass-navigation-sidebar": "./downloads/glass-navigation-sidebar.zip"
+      },
+      "page": "./catalog/?cat=navigation&coll=glass&open=glass-navigation-sidebar",
+      "preview": "./packages/glass-navigation-sidebar/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "sidebar",
+        "stageClass": "gn-stage"
+      },
+      "files": {
+        "glass-navigation-sidebar": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-navigation-breadcrumbs",
+      "name": "Folder trail",
+      "category": "navigation",
+      "collection": "glass",
+      "description": "Move through a real local folder path.",
+      "keywords": [
+        "glass",
+        "navigation",
+        "breadcrumbs"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible navigation"
+      ],
+      "variants": [
+        "glass-navigation-breadcrumbs"
+      ],
+      "downloads": {
+        "glass-navigation-breadcrumbs": "./downloads/glass-navigation-breadcrumbs.zip"
+      },
+      "page": "./catalog/?cat=navigation&coll=glass&open=glass-navigation-breadcrumbs",
+      "preview": "./packages/glass-navigation-breadcrumbs/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "breadcrumbs",
+        "stageClass": "gn-stage"
+      },
+      "files": {
+        "glass-navigation-breadcrumbs": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-navigation-pages",
+      "name": "File pagination",
+      "category": "navigation",
+      "collection": "glass",
+      "description": "Browse twelve files, three at a time.",
+      "keywords": [
+        "glass",
+        "navigation",
+        "pages"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible navigation"
+      ],
+      "variants": [
+        "glass-navigation-pages"
+      ],
+      "downloads": {
+        "glass-navigation-pages": "./downloads/glass-navigation-pages.zip"
+      },
+      "page": "./catalog/?cat=navigation&coll=glass&open=glass-navigation-pages",
+      "preview": "./packages/glass-navigation-pages/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "pages",
+        "stageClass": "gn-stage"
+      },
+      "files": {
+        "glass-navigation-pages": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-navigation-steps",
+      "name": "Step navigation",
+      "category": "navigation",
+      "collection": "glass",
+      "description": "Details, delivery and review, at your pace.",
+      "keywords": [
+        "glass",
+        "navigation",
+        "steps"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible navigation"
+      ],
+      "variants": [
+        "glass-navigation-steps"
+      ],
+      "downloads": {
+        "glass-navigation-steps": "./downloads/glass-navigation-steps.zip"
+      },
+      "page": "./catalog/?cat=navigation&coll=glass&open=glass-navigation-steps",
+      "preview": "./packages/glass-navigation-steps/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "steps",
+        "stageClass": "gn-stage"
+      },
+      "files": {
+        "glass-navigation-steps": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-navigation-sections",
+      "name": "Section index",
+      "category": "navigation",
+      "collection": "glass",
+      "description": "Follow the section as its content scrolls.",
+      "keywords": [
+        "glass",
+        "navigation",
+        "sections"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible navigation"
+      ],
+      "variants": [
+        "glass-navigation-sections"
+      ],
+      "downloads": {
+        "glass-navigation-sections": "./downloads/glass-navigation-sections.zip"
+      },
+      "page": "./catalog/?cat=navigation&coll=glass&open=glass-navigation-sections",
+      "preview": "./packages/glass-navigation-sections/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "sections",
+        "stageClass": "gn-stage"
+      },
+      "files": {
+        "glass-navigation-sections": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-navigation-folders",
+      "name": "Folder navigator",
+      "category": "navigation",
+      "collection": "glass",
+      "description": "Explore folders and return to your place.",
+      "keywords": [
+        "glass",
+        "navigation",
+        "folders"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible navigation"
+      ],
+      "variants": [
+        "glass-navigation-folders"
+      ],
+      "downloads": {
+        "glass-navigation-folders": "./downloads/glass-navigation-folders.zip"
+      },
+      "page": "./catalog/?cat=navigation&coll=glass&open=glass-navigation-folders",
+      "preview": "./packages/glass-navigation-folders/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "folders",
+        "stageClass": "gn-stage"
+      },
+      "files": {
+        "glass-navigation-folders": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-navigation-history",
+      "name": "Back and forward",
+      "category": "navigation",
+      "collection": "glass",
+      "description": "Revisit local pages without losing history.",
+      "keywords": [
+        "glass",
+        "navigation",
+        "history"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible navigation"
+      ],
+      "variants": [
+        "glass-navigation-history"
+      ],
+      "downloads": {
+        "glass-navigation-history": "./downloads/glass-navigation-history.zip"
+      },
+      "page": "./catalog/?cat=navigation&coll=glass&open=glass-navigation-history",
+      "preview": "./packages/glass-navigation-history/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "history",
+        "stageClass": "gn-stage"
+      },
+      "files": {
+        "glass-navigation-history": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-navigation-carousel",
+      "name": "Collection carousel",
+      "category": "navigation",
+      "collection": "glass",
+      "description": "Browse four collections by arrow or swipe.",
+      "keywords": [
+        "glass",
+        "navigation",
+        "carousel"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible navigation"
+      ],
+      "variants": [
+        "glass-navigation-carousel"
+      ],
+      "downloads": {
+        "glass-navigation-carousel": "./downloads/glass-navigation-carousel.zip"
+      },
+      "page": "./catalog/?cat=navigation&coll=glass&open=glass-navigation-carousel",
+      "preview": "./packages/glass-navigation-carousel/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "carousel",
+        "stageClass": "gn-stage"
+      },
+      "files": {
+        "glass-navigation-carousel": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-overlay-modal",
+      "name": "Project dialog",
+      "category": "overlays",
+      "collection": "glass",
+      "description": "Create a project in this local example.",
+      "keywords": [
+        "glass",
+        "overlay",
+        "modal"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible disclosure"
+      ],
+      "variants": [
+        "glass-overlay-modal"
+      ],
+      "downloads": {
+        "glass-overlay-modal": "./downloads/glass-overlay-modal.zip"
+      },
+      "page": "./catalog/?cat=overlays&coll=glass&open=glass-overlay-modal",
+      "preview": "./packages/glass-overlay-modal/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "modal",
+        "stageClass": "go-stage"
+      },
+      "files": {
+        "glass-overlay-modal": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-overlay-drawer",
+      "name": "Details drawer",
+      "category": "overlays",
+      "collection": "glass",
+      "description": "Inspect a project without leaving your place.",
+      "keywords": [
+        "glass",
+        "overlay",
+        "drawer"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible disclosure"
+      ],
+      "variants": [
+        "glass-overlay-drawer"
+      ],
+      "downloads": {
+        "glass-overlay-drawer": "./downloads/glass-overlay-drawer.zip"
+      },
+      "page": "./catalog/?cat=overlays&coll=glass&open=glass-overlay-drawer",
+      "preview": "./packages/glass-overlay-drawer/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "drawer",
+        "stageClass": "go-stage"
+      },
+      "files": {
+        "glass-overlay-drawer": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-overlay-sheet",
+      "name": "Collection sheet",
+      "category": "overlays",
+      "collection": "glass",
+      "description": "Stage a collection, then apply or discard.",
+      "keywords": [
+        "glass",
+        "overlay",
+        "sheet"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible disclosure"
+      ],
+      "variants": [
+        "glass-overlay-sheet"
+      ],
+      "downloads": {
+        "glass-overlay-sheet": "./downloads/glass-overlay-sheet.zip"
+      },
+      "page": "./catalog/?cat=overlays&coll=glass&open=glass-overlay-sheet",
+      "preview": "./packages/glass-overlay-sheet/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "sheet",
+        "stageClass": "go-stage"
+      },
+      "files": {
+        "glass-overlay-sheet": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-overlay-popover",
+      "name": "Project popover",
+      "category": "overlays",
+      "collection": "glass",
+      "description": "A little context, next to its trigger.",
+      "keywords": [
+        "glass",
+        "overlay",
+        "popover"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible disclosure"
+      ],
+      "variants": [
+        "glass-overlay-popover"
+      ],
+      "downloads": {
+        "glass-overlay-popover": "./downloads/glass-overlay-popover.zip"
+      },
+      "page": "./catalog/?cat=overlays&coll=glass&open=glass-overlay-popover",
+      "preview": "./packages/glass-overlay-popover/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "popover",
+        "stageClass": "go-stage"
+      },
+      "files": {
+        "glass-overlay-popover": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-overlay-tooltip",
+      "name": "Context tooltip",
+      "category": "overlays",
+      "collection": "glass",
+      "description": "A hint for hover, focus and touch.",
+      "keywords": [
+        "glass",
+        "overlay",
+        "tooltip"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible disclosure"
+      ],
+      "variants": [
+        "glass-overlay-tooltip"
+      ],
+      "downloads": {
+        "glass-overlay-tooltip": "./downloads/glass-overlay-tooltip.zip"
+      },
+      "page": "./catalog/?cat=overlays&coll=glass&open=glass-overlay-tooltip",
+      "preview": "./packages/glass-overlay-tooltip/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "tooltip",
+        "stageClass": "go-stage"
+      },
+      "files": {
+        "glass-overlay-tooltip": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-overlay-confirm",
+      "name": "Archive confirmation",
+      "category": "overlays",
+      "collection": "glass",
+      "description": "Confirm a local archive, or undo it.",
+      "keywords": [
+        "glass",
+        "overlay",
+        "confirm"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible disclosure"
+      ],
+      "variants": [
+        "glass-overlay-confirm"
+      ],
+      "downloads": {
+        "glass-overlay-confirm": "./downloads/glass-overlay-confirm.zip"
+      },
+      "page": "./catalog/?cat=overlays&coll=glass&open=glass-overlay-confirm",
+      "preview": "./packages/glass-overlay-confirm/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "confirm",
+        "stageClass": "go-stage"
+      },
+      "files": {
+        "glass-overlay-confirm": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-overlay-commands",
+      "name": "Command palette",
+      "category": "overlays",
+      "collection": "glass",
+      "description": "Search and select one local action.",
+      "keywords": [
+        "glass",
+        "overlay",
+        "commands"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible disclosure"
+      ],
+      "variants": [
+        "glass-overlay-commands"
+      ],
+      "downloads": {
+        "glass-overlay-commands": "./downloads/glass-overlay-commands.zip"
+      },
+      "page": "./catalog/?cat=overlays&coll=glass&open=glass-overlay-commands",
+      "preview": "./packages/glass-overlay-commands/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "commands",
+        "stageClass": "go-stage"
+      },
+      "files": {
+        "glass-overlay-commands": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-overlay-document",
+      "name": "Document preview",
+      "category": "overlays",
+      "collection": "glass",
+      "description": "Read three pages without opening a file.",
+      "keywords": [
+        "glass",
+        "overlay",
+        "document"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible disclosure"
+      ],
+      "variants": [
+        "glass-overlay-document"
+      ],
+      "downloads": {
+        "glass-overlay-document": "./downloads/glass-overlay-document.zip"
+      },
+      "page": "./catalog/?cat=overlays&coll=glass&open=glass-overlay-document",
+      "preview": "./packages/glass-overlay-document/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "document",
+        "stageClass": "go-stage"
+      },
+      "files": {
+        "glass-overlay-document": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-overlay-quickedit",
+      "name": "Quick rename",
+      "category": "overlays",
+      "collection": "glass",
+      "description": "Edit a project name where it appears.",
+      "keywords": [
+        "glass",
+        "overlay",
+        "quickedit"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible disclosure"
+      ],
+      "variants": [
+        "glass-overlay-quickedit"
+      ],
+      "downloads": {
+        "glass-overlay-quickedit": "./downloads/glass-overlay-quickedit.zip"
+      },
+      "page": "./catalog/?cat=overlays&coll=glass&open=glass-overlay-quickedit",
+      "preview": "./packages/glass-overlay-quickedit/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "quickedit",
+        "stageClass": "go-stage"
+      },
+      "files": {
+        "glass-overlay-quickedit": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-overlay-tour",
+      "name": "Guided tour",
+      "category": "overlays",
+      "collection": "glass",
+      "description": "Three short steps around a local example.",
+      "keywords": [
+        "glass",
+        "overlay",
+        "tour"
+      ],
+      "motions": [
+        "Glass surface",
+        "Reversible disclosure"
+      ],
+      "variants": [
+        "glass-overlay-tour"
+      ],
+      "downloads": {
+        "glass-overlay-tour": "./downloads/glass-overlay-tour.zip"
+      },
+      "page": "./catalog/?cat=overlays&coll=glass&open=glass-overlay-tour",
+      "preview": "./packages/glass-overlay-tour/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "tour",
+        "stageClass": "go-stage"
+      },
+      "files": {
+        "glass-overlay-tour": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-feedback-undo-snackbar",
+      "name": "Undo snackbar",
+      "category": "feedback",
+      "collection": "glass",
+      "description": "Remove a file and restore it from the confirmation.",
+      "keywords": [
+        "glass",
+        "feedback",
+        "undo",
+        "snackbar"
+      ],
+      "motions": [
+        "Recoverable action"
+      ],
+      "variants": [
+        "glass-feedback-undo-snackbar"
+      ],
+      "downloads": {
+        "glass-feedback-undo-snackbar": "./downloads/glass-feedback-undo-snackbar.zip"
+      },
+      "page": "./catalog/?cat=feedback&coll=glass&open=glass-feedback-undo-snackbar",
+      "preview": "./packages/glass-feedback-undo-snackbar/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "undo-snackbar",
+        "stageClass": "go-stage"
+      },
+      "files": {
+        "glass-feedback-undo-snackbar": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-feedback-inline-validation",
+      "name": "Inline validation",
+      "category": "feedback",
+      "collection": "glass",
+      "description": "Check a project name and get feedback by the field.",
+      "keywords": [
+        "glass",
+        "feedback",
+        "inline",
+        "validation"
+      ],
+      "motions": [
+        "Inline feedback"
+      ],
+      "variants": [
+        "glass-feedback-inline-validation"
+      ],
+      "downloads": {
+        "glass-feedback-inline-validation": "./downloads/glass-feedback-inline-validation.zip"
+      },
+      "page": "./catalog/?cat=feedback&coll=glass&open=glass-feedback-inline-validation",
+      "preview": "./packages/glass-feedback-inline-validation/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "inline-validation",
+        "stageClass": "go-stage"
+      },
+      "files": {
+        "glass-feedback-inline-validation": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-feedback-connection-status",
+      "name": "Connection status",
+      "category": "feedback",
+      "collection": "glass",
+      "description": "Switch between online and offline preview states.",
+      "keywords": [
+        "glass",
+        "feedback",
+        "connection",
+        "status"
+      ],
+      "motions": [
+        "Status change"
+      ],
+      "variants": [
+        "glass-feedback-connection-status"
+      ],
+      "downloads": {
+        "glass-feedback-connection-status": "./downloads/glass-feedback-connection-status.zip"
+      },
+      "page": "./catalog/?cat=feedback&coll=glass&open=glass-feedback-connection-status",
+      "preview": "./packages/glass-feedback-connection-status/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "connection-status",
+        "stageClass": "go-stage"
+      },
+      "files": {
+        "glass-feedback-connection-status": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-feedback-upload-progress",
+      "name": "Upload progress",
+      "category": "feedback",
+      "collection": "glass",
+      "description": "Follow a sample upload, cancel it or start again.",
+      "keywords": [
+        "glass",
+        "feedback",
+        "upload",
+        "progress"
+      ],
+      "motions": [
+        "Determinate progress"
+      ],
+      "variants": [
+        "glass-feedback-upload-progress"
+      ],
+      "downloads": {
+        "glass-feedback-upload-progress": "./downloads/glass-feedback-upload-progress.zip"
+      },
+      "page": "./catalog/?cat=feedback&coll=glass&open=glass-feedback-upload-progress",
+      "preview": "./packages/glass-feedback-upload-progress/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "upload-progress",
+        "stageClass": "go-stage"
+      },
+      "files": {
+        "glass-feedback-upload-progress": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-feedback-autosave-status",
+      "name": "Autosave status",
+      "category": "feedback",
+      "collection": "glass",
+      "description": "Edit a draft and watch changes become saved.",
+      "keywords": [
+        "glass",
+        "feedback",
+        "autosave",
+        "status"
+      ],
+      "motions": [
+        "Debounced feedback"
+      ],
+      "variants": [
+        "glass-feedback-autosave-status"
+      ],
+      "downloads": {
+        "glass-feedback-autosave-status": "./downloads/glass-feedback-autosave-status.zip"
+      },
+      "page": "./catalog/?cat=feedback&coll=glass&open=glass-feedback-autosave-status",
+      "preview": "./packages/glass-feedback-autosave-status/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "autosave-status",
+        "stageClass": "go-stage"
+      },
+      "files": {
+        "glass-feedback-autosave-status": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-feedback-status-banner",
+      "name": "Status banner",
+      "category": "feedback",
+      "collection": "glass",
+      "description": "Read, dismiss and restore a maintenance notice.",
+      "keywords": [
+        "glass",
+        "feedback",
+        "status",
+        "banner"
+      ],
+      "motions": [
+        "Persistent notice"
+      ],
+      "variants": [
+        "glass-feedback-status-banner"
+      ],
+      "downloads": {
+        "glass-feedback-status-banner": "./downloads/glass-feedback-status-banner.zip"
+      },
+      "page": "./catalog/?cat=feedback&coll=glass&open=glass-feedback-status-banner",
+      "preview": "./packages/glass-feedback-status-banner/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "status-banner",
+        "stageClass": "go-stage"
+      },
+      "files": {
+        "glass-feedback-status-banner": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-feedback-skeleton-loading",
+      "name": "Skeleton loading",
+      "category": "feedback",
+      "collection": "glass",
+      "description": "Reload a summary with a placeholder that holds its space.",
+      "keywords": [
+        "glass",
+        "feedback",
+        "skeleton",
+        "loading"
+      ],
+      "motions": [
+        "Loading placeholder"
+      ],
+      "variants": [
+        "glass-feedback-skeleton-loading"
+      ],
+      "downloads": {
+        "glass-feedback-skeleton-loading": "./downloads/glass-feedback-skeleton-loading.zip"
+      },
+      "page": "./catalog/?cat=feedback&coll=glass&open=glass-feedback-skeleton-loading",
+      "preview": "./packages/glass-feedback-skeleton-loading/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "skeleton-loading",
+        "stageClass": "go-stage"
+      },
+      "files": {
+        "glass-feedback-skeleton-loading": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-feedback-retry-panel",
+      "name": "Retry panel",
+      "category": "feedback",
+      "collection": "glass",
+      "description": "Recover a local preview after an error.",
+      "keywords": [
+        "glass",
+        "feedback",
+        "retry",
+        "panel"
+      ],
+      "motions": [
+        "Error recovery"
+      ],
+      "variants": [
+        "glass-feedback-retry-panel"
+      ],
+      "downloads": {
+        "glass-feedback-retry-panel": "./downloads/glass-feedback-retry-panel.zip"
+      },
+      "page": "./catalog/?cat=feedback&coll=glass&open=glass-feedback-retry-panel",
+      "preview": "./packages/glass-feedback-retry-panel/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "retry-panel",
+        "stageClass": "go-stage"
+      },
+      "files": {
+        "glass-feedback-retry-panel": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "id": "glass-feedback-empty-state",
+      "name": "Empty state",
+      "category": "feedback",
+      "collection": "glass",
+      "description": "Add the first saved view or return to an empty list.",
+      "keywords": [
+        "glass",
+        "feedback",
+        "empty",
+        "state"
+      ],
+      "motions": [
+        "Empty to populated"
+      ],
+      "variants": [
+        "glass-feedback-empty-state"
+      ],
+      "downloads": {
+        "glass-feedback-empty-state": "./downloads/glass-feedback-empty-state.zip"
+      },
+      "page": "./catalog/?cat=feedback&coll=glass&open=glass-feedback-empty-state",
+      "preview": "./packages/glass-feedback-empty-state/index.html",
+      "packageRoot": "./packages/",
+      "usage": [
+        {
+          "title": "Glass integration",
+          "paragraphs": [
+            "Read README.md and example.js. The original controller renders its interface inside a ShadowRoot.",
+            "Use Component.jsx for React and NextClient.jsx for Next.js. Keep the adjacent styles and font assets."
+          ]
+        }
+      ],
+      "renderedMarkers": {
+        "kind": "empty-state",
+        "stageClass": "go-stage"
+      },
+      "files": {
+        "glass-feedback-empty-state": [
+          "buttons.css",
+          "buttons.js",
+          "Component.jsx",
+          "example.js",
+          "index.html",
+          "instrument-sans-variable.woff2",
+          "LICENSE",
+          "NextClient.jsx",
+          "OFL.txt",
+          "README.md"
         ]
       }
     }

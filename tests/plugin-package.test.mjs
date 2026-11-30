@@ -63,4 +63,7 @@ test('downloadable plugin contains only exact package files and runs after extra
  assert.ok((await call('palette', 'like')).colors.length > 0);
  assert.equal((await call('install', 'like', join(temp, 'like'))).installed, true);
  assert.equal((await call('audit', 'like', join(temp, 'like', 'index.html'))).status, 'source-markers-present');
+ assert.equal((await call('search', 'glass')).components.filter(c=>c.id.startsWith('glass-')).length, 90);
+ const glass = await call('install', 'glass-overlay-modal', join(temp, 'glass-overlay-modal'));
+ assert.ok(glass.installed && ['buttons.js', 'Component.jsx', 'NextClient.jsx', 'README.md'].every(name=>glass.files.includes(name)));
 });

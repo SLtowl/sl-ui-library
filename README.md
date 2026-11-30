@@ -4,11 +4,11 @@ An AI plugin and interactive UI library with HTML, CSS, JavaScript, React and Ne
 
 [English](README.md) · [Русский](README.ru.md)
 
-**Version 1.3.0** redesigns the home page, catalog and documentation. Product collections add 51 components across five categories. [Release notes](docs/releases/v1.3.0.md) · [Framework integration](docs/frameworks.md) · [Previous release](docs/releases/v1.2.4.md).
+**Version 1.3.1** brings all 90 Glass components and their complete source files to the offline plugin. [Release notes](docs/releases/v1.3.1.md) · [Framework integration](docs/frameworks.md) · [Previous release](docs/releases/v1.3.0.md).
 
 ![Graphite SL UI Library controls in a warm studio composition](docs/media/cover.png)
 
-**529 interactive components on the website.** The Glass update adds 90 components, including 10 Menus and 9 Feedback examples, and five articles in English and Russian. The offline plugin includes 439 components and 441 export variants. Vanilla exports have no runtime dependencies, remote fonts or stock icon libraries. React and Next.js use your application's framework runtime and mount the same original controller as an isolated client widget. Preview components and download their complete source files.
+**529 interactive components on the website.** The Glass update adds 90 components, including 10 Menus and 9 Feedback examples, and five articles in English and Russian. The offline plugin includes 529 components and 531 export variants. Vanilla exports have no runtime dependencies, remote fonts or stock icon libraries. React and Next.js use your application's framework runtime and mount the same original controller as an isolated client widget. Preview components and download their complete source files.
 
 [Open the library](https://sltowl.com/) · [Catalog](https://sltowl.com/catalog/) · [Docs](https://sltowl.com/docs/) · [Articles](https://sltowl.com/docs/articles/) · [Install the plugin](#plugin-installation) · [Components](#components) · [Integration guide](docs/integration.md) · [Quality notes](QA.md) · [MIT License](LICENSE)
 

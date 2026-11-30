@@ -10,6 +10,13 @@ export const integrationContract = {
   guide: 'scripts/integration-guide.md',
 };
 
+export const glassIntegrationContract = {
+  ...integrationContract,
+  source: 'Read index.html, buttons.css, buttons.js, example.js and README.md. Mount the original controller; it renders the interface in a ShadowRoot.',
+  audit: 'Run audit <variant> <rendered-html-file> on the mounted ShadowRoot markup (shadowRoot.innerHTML). An empty host is insufficient.',
+  verification: 'The Glass audit checks runtime identity and stage markers. Compare the actual inline SVGs and interactions against the standalone export in a browser.',
+};
+
 function markup(html) {
   return html.replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '');
 }
@@ -40,7 +47,7 @@ function icons(html) {
   });
 }
 
-export function auditIntegration(source, rendered) {
+export function auditIntegration(source, rendered, renderedMarkers) {
   const expected = markup(source), actual = markup(rendered);
   const actualClasses = classes(actual);
   const missingClasses = [...classes(expected)].filter(name => !actualClasses.has(name)).sort();
@@ -51,12 +58,22 @@ export function auditIntegration(source, rendered) {
     if (found < 0) missingIcons.push(index + 1);
     else actualIcons.splice(found, 1);
   });
-  const hasMarkers = classes(expected).size > 0 || expectedIcons.length > 0;
+  const missingRuntimeMarkers = [];
+  if (renderedMarkers) {
+    const tags = [...actual.matchAll(/<[a-z][^>]*>/gi)].map(([tag]) => attributes(tag));
+    const hasClass = (tag, name) => (tag.class ?? '').split(/\s+/).includes(name);
+    if (!tags.some(tag => hasClass(tag, 'tile') && tag['data-kind'] === renderedMarkers.kind)) {
+      missingRuntimeMarkers.push('tile[data-kind="' + renderedMarkers.kind + '"]');
+    }
+    if (!tags.some(tag => hasClass(tag, renderedMarkers.stageClass))) missingRuntimeMarkers.push(renderedMarkers.stageClass);
+  }
+  const hasMarkers = classes(expected).size > 0 || expectedIcons.length > 0 || Boolean(renderedMarkers);
   return {
-    status: !hasMarkers || missingClasses.length || missingIcons.length ? 'needs-review' : 'source-markers-present',
+    status: !hasMarkers || missingClasses.length || missingIcons.length || missingRuntimeMarkers.length ? 'needs-review' : 'source-markers-present',
     missingClasses, expectedIcons: expectedIcons.length, missingIcons,
+    ...(renderedMarkers && {missingRuntimeMarkers}),
     visualVerification: 'required',
     limitations: 'Heuristic comparison of sl-* class names and SVG geometry in serialized HTML only. Does not execute scripts, load styles, validate behavior, detect hidden copies, or certify pixel fidelity. Renamed classes and equivalent path syntax require manual review; runtime-created icons may require additional state snapshots.',
-    integration: integrationContract,
+    integration: renderedMarkers ? glassIntegrationContract : integrationContract,
   };
 }

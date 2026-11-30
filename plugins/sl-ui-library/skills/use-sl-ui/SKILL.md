@@ -27,7 +27,9 @@ using this library. Before editing the host application, you must:
    read source files. Do not substitute shadcn, Radix, a framework checkbox,
    Unicode glyphs or a different icon library for the selected control unless
    the user explicitly requests that replacement.
-4. Audit the serialized rendered component subtree. `needs-review` is a failed
+4. Audit the serialized rendered component subtree. For Glass, serialize the mounted
+   component's `shadowRoot.innerHTML` and compare the live SVGs with the standalone
+   export. `needs-review` is a failed
    source-fidelity gate and the CLI exits nonzero; fix the integration before
    claiming that the library component was used.
 5. In the completion report, name the returned component ID and variant and
@@ -59,7 +61,7 @@ The parent directory must already exist. The CLI refuses existing destinations a
 
 ## React and Next.js exports
 
-Every variant retains its original HTML, CSS and JavaScript and includes `Component.jsx`, `NextClient.jsx`, `react-controller.mjs`, `react-font.mjs`, callback-owning examples and `framework-usage.md`. After the required original-source gate, read the chosen framework entry, its example and usage instructions. Export the complete package rather than one JSX file.
+Every variant retains its original HTML, CSS and JavaScript and includes `Component.jsx` and `NextClient.jsx`. For Glass, read `README.md` and keep the adjacent CSS, `buttons.js` controller and font assets. Other packages include `react-controller.mjs`, `react-font.mjs` and callback-owning examples documented in `framework-usage.md`. After the required original-source gate, export the complete package rather than one JSX file.
 
 React and Next.js exports are source-preserving client-widget adapters with isolated Shadow DOM, not native React-state rewrites. Initial server output is a stable placeholder, not meaningful widget SSR. The Next.js example owns callbacks in a Client Component. Use the documented props/ref and callbacks for real operations and form values; keep supporting resources, cleanup and host CSP constraints intact. Framework generation alone is not proof of a working application integration.
 

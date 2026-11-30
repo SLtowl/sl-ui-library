@@ -2,7 +2,7 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import path from 'node:path';
 const translations={
  'On this page':'На этой странице','Connect your agent':'Подключите агента','Ask for a component':'Попросите компонент','Take one by hand':'Перенесите вручную','What you get':'Что входит в пакет',
- 'Use the 439 components through your AI agent, or copy them into any project by hand':'Используйте 439 компонентов через AI-агента или переносите код в проект вручную',
+ 'Use the 529 components through your AI agent, or copy them into any project by hand':'Используйте 529 компонентов через AI-агента или переносите код в проект вручную',
  'One command for Claude Code or Codex':'Команда для Claude Code или Codex','Ask in your words':'Опишите своими словами','Name the component and how it should look':'Назовите компонент и опишите его внешний вид','Open the code, copy it or download the ZIP':'Откройте код, скопируйте файлы или скачайте ZIP',
  'No account or official marketplace listing is required. Run the command once, then start a new task':'Аккаунт библиотеки и официальный маркетплейс не нужны. Выполните команду, затем начните новую задачу',
  'Upload the ZIP in Claude under Customize, then Plugins':'Загрузите ZIP в Claude через Customize, затем Plugins',

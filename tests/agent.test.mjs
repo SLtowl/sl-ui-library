@@ -11,13 +11,19 @@ import {selectData,updateSettings} from '../plugins/sl-ui-library/scripts/update
 import {installPlugin} from '../install.mjs';
 import {downloadCounts} from '../scripts/download-counts.mjs';
 import {components,categories} from '../public/catalog-data.js';
+import {components as glassInputs} from '../public/glass-inputs/data.mjs';
+import {components as glassToggles} from '../public/glass-toggles/data.mjs';
+import {components as glassMore} from '../public/glass-more/data.mjs';
 import {assertCatalogContract,expectedCount,expectedVariants} from './catalog-contract.mjs';
 const root=new URL('../',import.meta.url);
+const glass=[...glassInputs,...glassToggles,...glassMore];
+const pluginComponents=[...components,...glass];
 test('discovery, reserved categories and invalid input',async()=>{
  assertCatalogContract();
- const list=await run(['list']);assert.equal(list.components.length,expectedCount);
- assert.deepEqual(list.components.map(c=>c.id).sort(),components.map(c=>c.id).sort());
- for(const category of categories)assert.equal((await run(['list',category.id])).components.length,components.filter(c=>c.category===category.id).length);
+ const list=await run(['list']);assert.equal(list.components.length,expectedCount+90);
+ assert.deepEqual(list.components.map(c=>c.id).sort(),pluginComponents.map(c=>c.id).sort());
+ for(const category of categories)assert.equal((await run(['list',category.id])).components.length,pluginComponents.filter(c=>c.category===category.id).length);
+ assert.deepEqual((await run(['search','glass'])).components.filter(c=>c.id.startsWith('glass-')).map(c=>c.id).sort(),glass.map(c=>c.id).sort());
  assert.ok((await run(['search','calendar'])).components.some(c=>c.id==='matte-calendar-display'));
  assert.ok((await run(['search','reconnect'])).components.some(c=>c.id==='matte-connection-feedback'));
  assert.ok((await run(['search','dialog'])).components.some(c=>c.id==='matte-modal-overlay'));
@@ -30,7 +36,8 @@ test('discovery, reserved categories and invalid input',async()=>{
 });
 test('every bundled file matches its actual package source',async()=>{
  const bundle=JSON.parse(await readFile(new URL('plugins/sl-ui-library/assets/source-bundle.json',root)));
- assert.equal(Object.keys(bundle.packages).length,expectedVariants);
+ assert.equal(Object.keys(bundle.packages).length,expectedVariants+90);
+ assert.deepEqual(Object.keys(bundle.packages).sort(),pluginComponents.flatMap(c=>c.variants).sort());
  for(const [variant,files] of Object.entries(bundle.packages))for(const [name,hash] of Object.entries(files)){
   const bytes=await readFile(new URL(`public/packages/${variant}/${name}`,root));
   assert.equal(createHash('sha256').update(bytes).digest('hex'),hash);
@@ -95,7 +102,7 @@ test('copied plugin works without its source repository',async()=>{
  const temp=await mkdtemp(join(tmpdir(),'sl-ui-portable-')),plugin=join(temp,'sl-ui-library');
  await cp(new URL('plugins/sl-ui-library/',root),plugin,{recursive:true});
  const {stdout}=await promisify(execFile)(process.execPath,[join(plugin,'scripts','library.mjs'),'list'],{cwd:temp});
- assert.equal(JSON.parse(stdout).components.length,expectedCount);
+ assert.equal(JSON.parse(stdout).components.length,expectedCount+90);
  const {stdout:installed}=await promisify(execFile)(process.execPath,[join(plugin,'scripts','library.mjs'),'install','like',join(temp,'like')],{cwd:temp});
  assert.equal(JSON.parse(installed).installed,true);
 });
