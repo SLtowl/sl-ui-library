@@ -8,9 +8,9 @@ An AI plugin and interactive UI library with HTML, CSS, JavaScript, React and Ne
 
 ![Graphite SL UI Library controls in a warm studio composition](docs/media/cover.png)
 
-**439 interactive components** with 441 export variants. Vanilla exports have no runtime dependencies, remote fonts or stock icon libraries. React and Next.js use your application's framework runtime and mount the same original controller as an isolated client widget. Preview components and download their complete source files.
+**529 interactive components on the website.** The Glass update adds 90 components, including 10 Menus and 9 Feedback examples, and five articles in English and Russian. The offline plugin includes 439 components and 441 export variants. Vanilla exports have no runtime dependencies, remote fonts or stock icon libraries. React and Next.js use your application's framework runtime and mount the same original controller as an isolated client widget. Preview components and download their complete source files.
 
-[Open the library](https://sltowl.com/) · [Catalog](https://sltowl.com/catalog/) · [Docs](https://sltowl.com/docs/) · [Install the plugin](#plugin-installation) · [Components](#components) · [Integration guide](docs/integration.md) · [Quality notes](QA.md) · [MIT License](LICENSE)
+[Open the library](https://sltowl.com/) · [Catalog](https://sltowl.com/catalog/) · [Docs](https://sltowl.com/docs/) · [Articles](https://sltowl.com/docs/articles/) · [Install the plugin](#plugin-installation) · [Components](#components) · [Integration guide](docs/integration.md) · [Quality notes](QA.md) · [MIT License](LICENSE)
 
 ## Component demos
 
@@ -26,18 +26,18 @@ Studio photography is generated artwork; the film uses library components with C
 
 | Category | Components |
 | --- | ---: |
-| Buttons | 89 |
-| Inputs | 62 |
-| Toggles | 62 |
-| Checkboxes | 46 |
-| Sliders | 45 |
-| Menus | 26 |
-| Navigation | 24 |
-| Overlays | 20 |
-| Feedback | 23 |
+| Buttons | 99 |
+| Inputs | 72 |
+| Toggles | 72 |
+| Checkboxes | 56 |
+| Sliders | 56 |
+| Menus | 36 |
+| Navigation | 34 |
+| Overlays | 30 |
+| Feedback | 32 |
 | Data display | 42 |
 
-439 components, 441 export variants. Save & Cancel is available together or separately. All ten categories contain working previews and complete source packages. Each package includes HTML, CSS and JavaScript sources, plus React and Next.js entry points. Supporting files depend on the collection.
+The website catalog spans all ten categories. Save & Cancel is available together or separately. Each category offers working previews and complete source packages. Each package includes HTML, CSS and JavaScript sources, plus React and Next.js entry points. Supporting files depend on the collection.
 
 ## Plugin installation
 
