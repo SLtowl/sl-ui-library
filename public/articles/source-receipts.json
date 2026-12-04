@@ -94,5 +94,245 @@
     "variant": "glass-checkbox-task",
     "file": "example.js",
     "sha256": "766f1e58b944072afe16658c4ce7f4a49ecc06e456611d99b5138b15d8b5e51f"
+  },
+  {
+    "componentId": "glass-input-password",
+    "variant": "glass-input-password",
+    "file": "index.html",
+    "sha256": "26c1854a69f2320998dcde69f3691fca5c9c753f2754e099a2a6b75c5284ff0e"
+  },
+  {
+    "componentId": "glass-input-password",
+    "variant": "glass-input-password",
+    "file": "buttons.css",
+    "sha256": "d9022f919a0ca2701d82939256b2c69763a925dfb185e6139174e08dbf8a7bed"
+  },
+  {
+    "componentId": "glass-input-password",
+    "variant": "glass-input-password",
+    "file": "buttons.js",
+    "sha256": "35c6328681852f188f46b28ce53030b34488b0ab8826934a1f4da4571f71d9d8"
+  },
+  {
+    "componentId": "glass-input-password",
+    "variant": "glass-input-password",
+    "file": "example.js",
+    "sha256": "44e6b324e815c4283a33e3e7da09638303851c0ee19d0d40032a915acfe34858"
+  },
+  {
+    "componentId": "glass-feedback-inline-validation",
+    "variant": "glass-feedback-inline-validation",
+    "file": "index.html",
+    "sha256": "b51a0e88ed8254574a0e6bc846b236ff225a64a7b27e2d3b130f619f994f01b0"
+  },
+  {
+    "componentId": "glass-feedback-inline-validation",
+    "variant": "glass-feedback-inline-validation",
+    "file": "buttons.css",
+    "sha256": "ad04a20d938d1c87bcfbc82002bd21c1864303a32239769a63fc6907e22c7dc8"
+  },
+  {
+    "componentId": "glass-feedback-inline-validation",
+    "variant": "glass-feedback-inline-validation",
+    "file": "buttons.js",
+    "sha256": "7b731fd50c457a71609ca016861f87d1f2e8f4eef0a7017b33afc31def472f3f"
+  },
+  {
+    "componentId": "glass-feedback-inline-validation",
+    "variant": "glass-feedback-inline-validation",
+    "file": "example.js",
+    "sha256": "f806de79c795136e95ab3e66eda207b959701174eaaac1ca4dbeb694f107daf9"
+  },
+  {
+    "componentId": "glass-input-attachments",
+    "variant": "glass-input-attachments",
+    "file": "index.html",
+    "sha256": "f6f047914972c160a05ae7d1b578176b0785dfb8185e4af1d25321edb4206a21"
+  },
+  {
+    "componentId": "glass-input-attachments",
+    "variant": "glass-input-attachments",
+    "file": "buttons.css",
+    "sha256": "d9022f919a0ca2701d82939256b2c69763a925dfb185e6139174e08dbf8a7bed"
+  },
+  {
+    "componentId": "glass-input-attachments",
+    "variant": "glass-input-attachments",
+    "file": "buttons.js",
+    "sha256": "878423375716876daad7dc6fee02de91cc6d24e4c4cd58b5f45706dc0c929ab1"
+  },
+  {
+    "componentId": "glass-input-attachments",
+    "variant": "glass-input-attachments",
+    "file": "example.js",
+    "sha256": "09df5402b4825d5ca6659f780987ed22768bb822e9659907bafff9f1cd425f18"
+  },
+  {
+    "componentId": "glass-feedback-upload-progress",
+    "variant": "glass-feedback-upload-progress",
+    "file": "index.html",
+    "sha256": "22410b236172e34c78b75452c171b4e0cf4e02efd7891802774278bf17bb2f51"
+  },
+  {
+    "componentId": "glass-feedback-upload-progress",
+    "variant": "glass-feedback-upload-progress",
+    "file": "buttons.css",
+    "sha256": "ad04a20d938d1c87bcfbc82002bd21c1864303a32239769a63fc6907e22c7dc8"
+  },
+  {
+    "componentId": "glass-feedback-upload-progress",
+    "variant": "glass-feedback-upload-progress",
+    "file": "buttons.js",
+    "sha256": "90223ba8dfab72c6a26334acc59a1f7c116ec8ef8b6f480b36c1787c403454a8"
+  },
+  {
+    "componentId": "glass-feedback-upload-progress",
+    "variant": "glass-feedback-upload-progress",
+    "file": "example.js",
+    "sha256": "913cdbc31e35d14145e3e55b6ad65261761038601c5dbfbcbb9d53c1aea69704"
+  },
+  {
+    "componentId": "glass-slider-volume",
+    "variant": "glass-slider-volume",
+    "file": "index.html",
+    "sha256": "69e74a6db25d3516e9b0af83d2f145bb3633b6171f36c1f705367c00413da0b5"
+  },
+  {
+    "componentId": "glass-slider-volume",
+    "variant": "glass-slider-volume",
+    "file": "buttons.css",
+    "sha256": "be4b09dfb49866ee6c2527c4972fa5e917c0791bde025f191a0d8e71c1ff55f9"
+  },
+  {
+    "componentId": "glass-slider-volume",
+    "variant": "glass-slider-volume",
+    "file": "buttons.js",
+    "sha256": "905ef4865c24dbeeff409f1bfcc904810756a35890c2405281595c3d48dd37da"
+  },
+  {
+    "componentId": "glass-slider-volume",
+    "variant": "glass-slider-volume",
+    "file": "example.js",
+    "sha256": "647d3b5b66aeac6c46b6bc14da0ae240f32e3474e5e040176b61b8b8451bc796"
+  },
+  {
+    "componentId": "glass-slider-price",
+    "variant": "glass-slider-price",
+    "file": "index.html",
+    "sha256": "3be67031435142630b56d5ad9f0696fe94c295d6feba1f031e94ea469f1c98d4"
+  },
+  {
+    "componentId": "glass-slider-price",
+    "variant": "glass-slider-price",
+    "file": "buttons.css",
+    "sha256": "be4b09dfb49866ee6c2527c4972fa5e917c0791bde025f191a0d8e71c1ff55f9"
+  },
+  {
+    "componentId": "glass-slider-price",
+    "variant": "glass-slider-price",
+    "file": "buttons.js",
+    "sha256": "60eaf6a88ca8d1f8c7d8a6f69c59b66ebdf6861997f078df444e2b9f29758c50"
+  },
+  {
+    "componentId": "glass-slider-price",
+    "variant": "glass-slider-price",
+    "file": "example.js",
+    "sha256": "028b34c74b4f476d32bb0e4429bf8dd9aeb6b30ecfba17309c653bf70db1815a"
+  },
+  {
+    "componentId": "glass-menu-actions",
+    "variant": "glass-menu-actions",
+    "file": "index.html",
+    "sha256": "d02e90527979fbc9f2069c65ce93f7771f8da4843442ef25ffa6a91dd479e098"
+  },
+  {
+    "componentId": "glass-menu-actions",
+    "variant": "glass-menu-actions",
+    "file": "buttons.css",
+    "sha256": "28f8144f134d99a7649541568ed8c506dc626b8237f98ae0a2cd01642491fe0e"
+  },
+  {
+    "componentId": "glass-menu-actions",
+    "variant": "glass-menu-actions",
+    "file": "buttons.js",
+    "sha256": "5afb79fa7ded5e3feee118da471378e71f6d1a13e4ec1d3457f1d26e6ae6df5a"
+  },
+  {
+    "componentId": "glass-menu-actions",
+    "variant": "glass-menu-actions",
+    "file": "example.js",
+    "sha256": "bcce473d57828ccff5163cad4142ce7f0e3d187d3e2990c81269ef14dad9c224"
+  },
+  {
+    "componentId": "glass-menu-sort",
+    "variant": "glass-menu-sort",
+    "file": "index.html",
+    "sha256": "da672f834c64b0a22b8f2a676bf6f1c61fa619914f782d7c705cf2445930e2ea"
+  },
+  {
+    "componentId": "glass-menu-sort",
+    "variant": "glass-menu-sort",
+    "file": "buttons.css",
+    "sha256": "28f8144f134d99a7649541568ed8c506dc626b8237f98ae0a2cd01642491fe0e"
+  },
+  {
+    "componentId": "glass-menu-sort",
+    "variant": "glass-menu-sort",
+    "file": "buttons.js",
+    "sha256": "94a958fa8f3f54f3aae5ca99413d1b8b35035e0ec0d7abae0abbe60ec36b4b72"
+  },
+  {
+    "componentId": "glass-menu-sort",
+    "variant": "glass-menu-sort",
+    "file": "example.js",
+    "sha256": "53cffb923321fb68d2284b77b3984330db96fc3a065ef4a0975700c4827b4fe0"
+  },
+  {
+    "componentId": "glass-navigation-tabs",
+    "variant": "glass-navigation-tabs",
+    "file": "index.html",
+    "sha256": "936d0ad46eb57d25dd38ade70f4b81ce5fa987a2baead9d9fc02a350a328315c"
+  },
+  {
+    "componentId": "glass-navigation-tabs",
+    "variant": "glass-navigation-tabs",
+    "file": "buttons.css",
+    "sha256": "fe411be51c8fd69aa699ce6f910e89b9b2cce12f41a93b1cc058fee36f14028f"
+  },
+  {
+    "componentId": "glass-navigation-tabs",
+    "variant": "glass-navigation-tabs",
+    "file": "buttons.js",
+    "sha256": "84ac8b7577e4f901697220b98f70a1d21331e305894b3d2558f526b34b675991"
+  },
+  {
+    "componentId": "glass-navigation-tabs",
+    "variant": "glass-navigation-tabs",
+    "file": "example.js",
+    "sha256": "a7c15ba8ddc164921d0fec306140c5e202aab8e0f9bc3b10f8f70af07b445be4"
+  },
+  {
+    "componentId": "glass-navigation-sections",
+    "variant": "glass-navigation-sections",
+    "file": "index.html",
+    "sha256": "963cbbaa57bc14c18478a2ddafea1dfe163310ce6306bd140f05ea48e7d34926"
+  },
+  {
+    "componentId": "glass-navigation-sections",
+    "variant": "glass-navigation-sections",
+    "file": "buttons.css",
+    "sha256": "fe411be51c8fd69aa699ce6f910e89b9b2cce12f41a93b1cc058fee36f14028f"
+  },
+  {
+    "componentId": "glass-navigation-sections",
+    "variant": "glass-navigation-sections",
+    "file": "buttons.js",
+    "sha256": "46df0c051ca0bff60f2925132fbc1ed16c20378c0af37bcf98e013f2c843086a"
+  },
+  {
+    "componentId": "glass-navigation-sections",
+    "variant": "glass-navigation-sections",
+    "file": "example.js",
+    "sha256": "a3dd4b008968c8b77a457d3f1197552e30c40056dfcaab75d0b248c4a2247835"
   }
 ]

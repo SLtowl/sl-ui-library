@@ -67,7 +67,7 @@ for (const variant of components.flatMap(component => component.variants)) {
   for (const file of ['index.html', 'buttons.css', 'buttons.js', 'example.js', 'Component.jsx', 'NextClient.jsx', 'react-controller.mjs', 'react-font.mjs', 'react-example.jsx', 'next-page.jsx', 'framework-usage.md', 'framework.json', 'preview.js', 'overlays.js', 'genie.js', 'next.js', 'pin.js', 'menu-icons-v1.png', 'instrument-sans-variable.woff2', 'OFL.txt', 'LICENSE']) allowed.add(`packages/${variant}/${file}`);
 }
 for(const file of ['articles.css','docs.css','runtime.mjs','library-components.mjs','docs-enhancement.mjs','entry.js','language.mjs','source-receipts.json','sitemap.xml'])allowed.add('articles/'+file);
-const articleSlugs=['button-states','animated-buttons','ai-ui-components','customize-ui-components','toggle-checkbox-button'];
+const articleSlugs=['button-states','animated-buttons','ai-ui-components','customize-ui-components','toggle-checkbox-button','password-inputs','file-upload-feedback','sliders-and-number-inputs','dropdown-menu-keyboard','tabs-and-page-navigation'];
 const articleDirectories=['docs/articles','ru/docs','ru/docs/articles',...articleSlugs.flatMap(slug=>['docs/articles/'+slug,'ru/docs/articles/'+slug])];
 const directories = new Set(['catalog', 'docs', 'showcase', 'studio-motion', 'analytics/privacy']);
 for(const directory of articleDirectories)directories.add(directory);

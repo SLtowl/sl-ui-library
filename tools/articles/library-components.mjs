@@ -4,9 +4,10 @@ export async function mountLibraryComponents(){
  await Promise.all(hosts.map(async host=>{
   const id=host.dataset.glassComponent;
   await import('/packages/'+id+'/buttons.js');
-  const registry=id.startsWith('glass-toggle-')?globalThis.SLGlassToggles:globalThis.SLGlassMore;
+  const registry=id.startsWith('glass-input-')?globalThis.SLGlassInputs:id.startsWith('glass-toggle-')?globalThis.SLGlassToggles:globalThis.SLGlassMore;
   const controller=registry[id].mountPreview(host,{assetBase:new URL('/packages/'+id+'/',location.href),controls:false});
-  const layout=new CSSStyleSheet();layout.replaceSync('.tile{height:260px!important;min-height:0!important;border-radius:0}.gt-stage,.gc-stage{height:100%!important;min-height:0!important;padding:32px 16px!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}');
+  const height=({states:260,motion:260,palette:260,choice:260,password:360,upload:380,sliders:340,menus:540,tabs:340})[stage?.dataset.demo];
+  const layout=new CSSStyleSheet();layout.replaceSync((height?'.tile{height:'+height+'px!important;min-height:0!important;border-radius:0}.gi-stage,.gm-stage,.gn-stage,.gs-stage{min-height:0!important}':'')+'.gt-stage,.gc-stage{height:100%!important;min-height:0!important;padding:32px 16px!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}');
   host.shadowRoot.adoptedStyleSheets=[...host.shadowRoot.adoptedStyleSheets,layout];instances.set(host,controller);
  }));
  const scenes={blue:{stops:['#6f96ff','#a5c9ff','#809af0']},plum:{stops:['#bd8de8','#ecd1ff','#cf9bbf']}};

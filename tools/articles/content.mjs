@@ -1,3 +1,4 @@
+import {batch2Articles} from './batch2-content.mjs';
 // Editorial source. Educational demos illustrate behavior; they do not perform server operations.
 // Both languages use matching section IDs so a translated page can retain its current section.
 export const articles = [
@@ -339,3 +340,5 @@ export const articles = [
     }
   }
 ];
+
+articles.push(...batch2Articles);
