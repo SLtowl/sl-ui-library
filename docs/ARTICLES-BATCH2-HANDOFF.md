@@ -35,3 +35,9 @@ All mount through their original compiled controllers in isolated shadow roots. 
 - Evidence is in ignored `.local/article-batch2-qa/`: browser.log/results.json, regression.log, build.log/full-check.log, owner-site-check.json, final-visual.log and screenshots.
 
 Physical phones and screen readers were not tested. Search ranking and indexing are not measured for these unpublished drafts. Owner review precedes any publication.
+
+## Owner-authorized publication preparation, 5 December 2026
+
+The owner approved publication in this chat. The approved article commit f78c9e3 was cherry-picked into a separate codex/publish-articles-batch2 branch based on current public main 1d92d38 (SL UI Library 1.3.1). This preserves the main chat's released plugin/build/deploy/favicon/sitemap changes. This branch does not merge the older product-release-prep history.
+
+A current-main build regenerated the Docs head link order; both generated English Docs files are committed with that deterministic output. All other production differences are the approved article additions and their required links, sitemap, original-component adapter and receipts. Current main home/catalog/shared shell/component packages/plugin/build/deploy/robots and previous ten article pages were checked unchanged. Publication uses the existing GitHub Pages workflow and only its public/ artifact.
