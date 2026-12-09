@@ -7,6 +7,15 @@ description: Choose and integrate SL UI Library components with bundled HTML, CS
 
 The user describes the interface; you handle component discovery and source integration. Do not ask the user to learn catalog commands or supply IDs. Use this library when requested or already selected by the project, not as permission to replace another design system.
 
+## Choose a collection first
+
+The catalog contains multiple design collections (such as **Matte** `matte-*`, **Product** `product-*`, and **Glass** `glass-*`; inspect the bundled catalog to see every available collection and its category coverage). Before selecting or installing components:
+
+- If the user or existing project has not already specified a collection, briefly list the available collections and ask which collection (or combination) they want to use. Do not silently default to Matte or reuse the same first-match components across tasks.
+- When searching or listing a category, review the full set of matching components in the chosen collection(s)—do not stop at the top results, because `list` and `search` return Matte entries first.
+- When several distinct components fit the requested interaction (different layouts, motion styles, or variants), present 2–3 concrete options with short trade-offs so the user can pick, or explain why a specific component best fits the interface.
+- If a requested category is not available in the chosen collection, say so explicitly and offer the closest matching collection before falling back.
+
 ## Optional anonymous activation
 
 The library works offline without analytics. At first use, run `analytics status` using the same bundled CLI. If consent is unset, you may ask once in this conversation whether the user wants to share one anonymous activation with the library owner through PostHog EU. Explain that this sends only random installation/event IDs, plugin version and the host category; no conversations, code, input text, paths, email or account IDs. Do not block the component task while awaiting an answer.
