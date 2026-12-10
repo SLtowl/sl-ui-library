@@ -52,7 +52,7 @@ async function exercise(page,kind){
 
 try{
  for(let i=0;i<60;i++){try{if((await fetch(base+'/')).ok)break;}catch{}await new Promise(resolve=>setTimeout(resolve,100));}
- check('ten articles total',articles.length===10);check('five new paired articles',batch2Articles.length===5);
+ check('published articles retained',articles.length>=10);check('five new paired articles',batch2Articles.length===5);
  for(const a of batch2Articles){
   check(a.slug+' locale section structure',JSON.stringify(a.en.sections.map(s=>[s.id,s.paragraphs.length,!!s.code]))===JSON.stringify(a.ru.sections.map(s=>[s.id,s.paragraphs.length,!!s.code])));
   for(const lang of ['en','ru']){

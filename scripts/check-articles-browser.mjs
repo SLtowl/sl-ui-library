@@ -4,6 +4,7 @@ import {spawn} from 'node:child_process';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
+import {articles} from '../tools/articles/content.mjs';
 const require=createRequire(import.meta.url),{chromium}=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
 const root=new URL('../',import.meta.url),out=new URL('../.local/article-qa/',import.meta.url);await mkdir(out,{recursive:true});
 const port=4325,base=`http://127.0.0.1:${port}`;
@@ -17,7 +18,7 @@ const audits=[];
 try{
  // Actual site journey; the existing Docs body/control markup remains in place.
  await page.goto(base+'/');assert.equal(await page.locator('h1').count(),1);
- await page.goto(base+'/docs/');await page.locator('#site-header').waitFor();assert.equal(await page.locator('#copy').count(),1);var docsCopyStyle=await page.locator('#copy').evaluate(e=>{const s=getComputedStyle(e);return [s.width,s.height,s.backgroundColor,s.color,s.borderRadius,s.fontSize,s.fontWeight]});assert.equal(await page.locator('#articles a').count(),11);
+ await page.goto(base+'/docs/');await page.locator('#site-header').waitFor();assert.equal(await page.locator('#copy').count(),1);var docsCopyStyle=await page.locator('#copy').evaluate(e=>{const s=getComputedStyle(e);return [s.width,s.height,s.backgroundColor,s.color,s.borderRadius,s.fontSize,s.fontWeight]});assert.equal(await page.locator('#articles a').count(),articles.length+1);
  await page.locator('#articles a[href="/docs/articles/button-states/"]').click();await page.waitForURL('**/docs/articles/button-states/');
  assert.equal(await page.locator('#site-header').count(),1);
  const generate=page.locator('[data-glass-component=glass-generate]'),share=page.locator('[data-glass-component=glass-share]');
@@ -44,8 +45,8 @@ try{
  for(const width of [1440,768,390,320]){await page.setViewportSize({width,height:1000});for(const route of ['/docs/','/ru/docs/','/docs/articles/button-states/','/docs/articles/toggle-checkbox-button/']){await page.goto(base+route);await page.locator('#site-header').waitFor();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`${route} at ${width}`);}}
  await page.setViewportSize({width:1440,height:1000});await page.goto(base+'/docs/articles/button-states/');await page.locator('[data-glass-component=glass-share] .mx.ready').waitFor();await page.waitForTimeout(1900);await page.screenshot({path:fileURLToPath(new URL('article-correct-site.png',out))});
  await page.emulateMedia({reducedMotion:'reduce'});await page.goto(base+'/docs/articles/animated-buttons/');await page.locator('[data-glass-component=glass-generate] .mx.ready').waitFor();assert.equal(await page.locator('[data-glass-component=glass-generate]').evaluate(h=>getComputedStyle(h.shadowRoot.querySelector('.mx')).transitionDuration),'0s');assert.equal(await page.locator('h1').evaluate(e=>getComputedStyle(e).animationName),'none');
- const receipts=JSON.parse(await readFile(new URL('../public/articles/source-receipts.json',import.meta.url),'utf8'));assert.equal(receipts.length,56);for(const item of receipts){const bytes=await readFile(new URL('../public/packages/'+item.variant+'/'+item.file,import.meta.url));assert.equal(createHash('sha256').update(bytes).digest('hex'),item.sha256);}
+ const receipts=JSON.parse(await readFile(new URL('../public/articles/source-receipts.json',import.meta.url),'utf8'));assert.equal(receipts.length,92);for(const item of receipts){const bytes=await readFile(new URL('../public/packages/'+item.variant+'/'+item.file,import.meta.url));assert.equal(createHash('sha256').update(bytes).digest('hex'),item.sha256);}
  assert.deepEqual(errors,[]);assert.deepEqual(failed,[]);await writeFile(new URL('results.json',out),JSON.stringify({passed:true,audits,receipts,errors,failed},null,2));
- console.log('PASS: actual site journey; original Glass Generate/Share states/scenes/reset; two original Glass selection controllers;56 exact source receipts; Docs Copy style equality; ten article routes; responsive/reduced motion; unchanged shared header.');
+ console.log('PASS: actual site journey; original Glass Generate/Share states/scenes/reset; two original Glass selection controllers;92 exact source receipts; Docs Copy style equality; ten article routes; responsive/reduced motion; unchanged shared header.');
 }catch(error){console.error(error.stack);console.error(JSON.stringify({errors,failed,url:page.url(),serverLog}));throw error;}
 finally{await browser.close();server.kill();}

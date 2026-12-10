@@ -32,6 +32,11 @@ const newDemoPairs={
  sliders:[['glass-slider-volume','Volume','sliders'],['glass-slider-price','Price range','sliders']],
  menus:[['glass-menu-actions','Quick actions','menus'],['glass-menu-sort','Sort tasks','menus']],
  tabs:[['glass-navigation-tabs','Tabs','navigation'],['glass-navigation-sections','Section navigation','navigation']],
+ numbers:[['glass-input-amount','Amount','inputs'],['glass-input-dimensions','Dimensions','inputs']],
+ labels:[['glass-input-link','Website link','inputs'],['glass-feedback-inline-validation','Inline validation','feedback']],
+ overlays:[['glass-overlay-modal','Project dialog','overlays'],['glass-overlay-popover','Project info','overlays']],
+ loading:[['glass-feedback-skeleton-loading','Skeleton loading','feedback'],['glass-feedback-empty-state','Empty state','feedback']],
+ undo:[['glass-feedback-undo-snackbar','Undo snackbar','feedback'],['glass-feedback-status-banner','Status banner','feedback']],
 };
 const demoExamples={};
 for(const [kind,items] of Object.entries(newDemoPairs))demoExamples[kind]=(await Promise.all(items.map(async([id])=>`// ${id} · original package example\n{\n${await readFile(path.join(pub,'packages',id,'example.js'),'utf8')}\n}`))).join('\n\n');
@@ -58,7 +63,7 @@ await mkdir(path.join(pub,'articles'),{recursive:true});
 for(const [src,dst] of [['assets/docs.css','articles/docs.css'],['articles.css','articles/articles.css'],['runtime.mjs','articles/runtime.mjs'],['entry.js','articles/entry.js'],['language.mjs','articles/language.mjs'],['library-components.mjs','articles/library-components.mjs'],['docs-enhancement.mjs','articles/docs-enhancement.mjs']])await copyFile(path.join(own,src),path.join(pub,dst));
 // Verify original package bytes via library reads or pinned Glass bundles; retain source receipts.
 const receipts=[];
-for(const variant of ['glass-generate','glass-share','glass-toggle-wifi','glass-checkbox-task',...Object.values(newDemoPairs).flat().map(([id])=>id)]){
+for(const variant of new Set(['glass-generate','glass-share','glass-toggle-wifi','glass-checkbox-task',...Object.values(newDemoPairs).flat().map(([id])=>id)])){
  for(const name of ['index.html','buttons.css','buttons.js','example.js']){
   const actual=await readFile(path.join(pub,'packages',variant,name));
   const sha256=createHash('sha256').update(actual).digest('hex');

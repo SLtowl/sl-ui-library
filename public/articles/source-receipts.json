@@ -334,5 +334,221 @@
     "variant": "glass-navigation-sections",
     "file": "example.js",
     "sha256": "a3dd4b008968c8b77a457d3f1197552e30c40056dfcaab75d0b248c4a2247835"
+  },
+  {
+    "componentId": "glass-input-amount",
+    "variant": "glass-input-amount",
+    "file": "index.html",
+    "sha256": "f726f863251170a5f3fbf5f42afdae6fe35f0afd3354827e132ce6a62de9e362"
+  },
+  {
+    "componentId": "glass-input-amount",
+    "variant": "glass-input-amount",
+    "file": "buttons.css",
+    "sha256": "d9022f919a0ca2701d82939256b2c69763a925dfb185e6139174e08dbf8a7bed"
+  },
+  {
+    "componentId": "glass-input-amount",
+    "variant": "glass-input-amount",
+    "file": "buttons.js",
+    "sha256": "c19f7274e8102838e6bc0b72815ef06acac1bcc852bf5f7a8cd1bb95115df9de"
+  },
+  {
+    "componentId": "glass-input-amount",
+    "variant": "glass-input-amount",
+    "file": "example.js",
+    "sha256": "9c9fdbd1108163279b910e07300c007cb7bf2add82e718d08f9f17ef6c5a85e1"
+  },
+  {
+    "componentId": "glass-input-dimensions",
+    "variant": "glass-input-dimensions",
+    "file": "index.html",
+    "sha256": "a83c16313a0118c75580c3e297e16cabda5ab7155b8bd2a3213a4a99cc6e079a"
+  },
+  {
+    "componentId": "glass-input-dimensions",
+    "variant": "glass-input-dimensions",
+    "file": "buttons.css",
+    "sha256": "d9022f919a0ca2701d82939256b2c69763a925dfb185e6139174e08dbf8a7bed"
+  },
+  {
+    "componentId": "glass-input-dimensions",
+    "variant": "glass-input-dimensions",
+    "file": "buttons.js",
+    "sha256": "9fc037ee162bca527af5434b490f8eeaf34aab6df8dc588753654b9cf482237d"
+  },
+  {
+    "componentId": "glass-input-dimensions",
+    "variant": "glass-input-dimensions",
+    "file": "example.js",
+    "sha256": "c4f0124252f550197a69b86d27cacc0e1bc95ddd712f80753953046f943cf364"
+  },
+  {
+    "componentId": "glass-input-link",
+    "variant": "glass-input-link",
+    "file": "index.html",
+    "sha256": "a8cdaf0b5eca775462f4869e2b05a7f4ad20e1a96228a52426da90e0f7bed37a"
+  },
+  {
+    "componentId": "glass-input-link",
+    "variant": "glass-input-link",
+    "file": "buttons.css",
+    "sha256": "d9022f919a0ca2701d82939256b2c69763a925dfb185e6139174e08dbf8a7bed"
+  },
+  {
+    "componentId": "glass-input-link",
+    "variant": "glass-input-link",
+    "file": "buttons.js",
+    "sha256": "b883468643074c4d14165fac6093bc30d229015d7ab5c211fcc723ea468deb8d"
+  },
+  {
+    "componentId": "glass-input-link",
+    "variant": "glass-input-link",
+    "file": "example.js",
+    "sha256": "eeeaa71c5e08ed2068dd30ba89dd3a66ec1dbc87a8786d695266eabdcb6f8480"
+  },
+  {
+    "componentId": "glass-overlay-modal",
+    "variant": "glass-overlay-modal",
+    "file": "index.html",
+    "sha256": "0a88816bed8d2245c81917482cccc0885c2d013f947c61e011ad186967c6e350"
+  },
+  {
+    "componentId": "glass-overlay-modal",
+    "variant": "glass-overlay-modal",
+    "file": "buttons.css",
+    "sha256": "f0185ae8126f678101b5dc9fd5faae2418a9e39b0f27eabb7fceab46506ad97e"
+  },
+  {
+    "componentId": "glass-overlay-modal",
+    "variant": "glass-overlay-modal",
+    "file": "buttons.js",
+    "sha256": "cc277f218af5fd9a816fb2cc2aff2c420952aa391cda99f58f64cb7872668f4a"
+  },
+  {
+    "componentId": "glass-overlay-modal",
+    "variant": "glass-overlay-modal",
+    "file": "example.js",
+    "sha256": "4a87df2e25eaec733ea51985d407646d649ae38a0e3dc371ad1cb31276ec0359"
+  },
+  {
+    "componentId": "glass-overlay-popover",
+    "variant": "glass-overlay-popover",
+    "file": "index.html",
+    "sha256": "1ef369e107e8f58eb1735cdb5d4096cf3bbb3a2c6f0d096302444630929b6b22"
+  },
+  {
+    "componentId": "glass-overlay-popover",
+    "variant": "glass-overlay-popover",
+    "file": "buttons.css",
+    "sha256": "f0185ae8126f678101b5dc9fd5faae2418a9e39b0f27eabb7fceab46506ad97e"
+  },
+  {
+    "componentId": "glass-overlay-popover",
+    "variant": "glass-overlay-popover",
+    "file": "buttons.js",
+    "sha256": "a56570cb9a94b4f960d3eeb41512ed130cc23bad9a3973fc2a412eab597ce5be"
+  },
+  {
+    "componentId": "glass-overlay-popover",
+    "variant": "glass-overlay-popover",
+    "file": "example.js",
+    "sha256": "c365ffeaaaeba0a3cc66dc0261b155b7181347300bb3cc19953029132bb172ef"
+  },
+  {
+    "componentId": "glass-feedback-skeleton-loading",
+    "variant": "glass-feedback-skeleton-loading",
+    "file": "index.html",
+    "sha256": "c3b144a8805956bba16dd109bd4ee03abc93b5b4415ff01c5f459c2680aca286"
+  },
+  {
+    "componentId": "glass-feedback-skeleton-loading",
+    "variant": "glass-feedback-skeleton-loading",
+    "file": "buttons.css",
+    "sha256": "ad04a20d938d1c87bcfbc82002bd21c1864303a32239769a63fc6907e22c7dc8"
+  },
+  {
+    "componentId": "glass-feedback-skeleton-loading",
+    "variant": "glass-feedback-skeleton-loading",
+    "file": "buttons.js",
+    "sha256": "afee2b09619ac3ca72d683258a0efc81e5f2fcbe36cceb5f4114f302f923b490"
+  },
+  {
+    "componentId": "glass-feedback-skeleton-loading",
+    "variant": "glass-feedback-skeleton-loading",
+    "file": "example.js",
+    "sha256": "bc0f91772227766f3ed3198b67f8c542f78c91faaf2112680389aa02d763bb07"
+  },
+  {
+    "componentId": "glass-feedback-empty-state",
+    "variant": "glass-feedback-empty-state",
+    "file": "index.html",
+    "sha256": "a8892afce358549ed82bc534a77cd7d8b3843b3840beea76027af0c47842505f"
+  },
+  {
+    "componentId": "glass-feedback-empty-state",
+    "variant": "glass-feedback-empty-state",
+    "file": "buttons.css",
+    "sha256": "ad04a20d938d1c87bcfbc82002bd21c1864303a32239769a63fc6907e22c7dc8"
+  },
+  {
+    "componentId": "glass-feedback-empty-state",
+    "variant": "glass-feedback-empty-state",
+    "file": "buttons.js",
+    "sha256": "a3e23e03cffb00f10d630dc09e5a1185f26a4a3ede280439f534d5556d7f6fd6"
+  },
+  {
+    "componentId": "glass-feedback-empty-state",
+    "variant": "glass-feedback-empty-state",
+    "file": "example.js",
+    "sha256": "c2af71d1c3fba352bef8ae05182480a8f5aea4c861b409701e62f00be07993ca"
+  },
+  {
+    "componentId": "glass-feedback-undo-snackbar",
+    "variant": "glass-feedback-undo-snackbar",
+    "file": "index.html",
+    "sha256": "a4b8dad00553054cd354f5893e7a26e49460653d1fd531e1eb6a3344b2c9430b"
+  },
+  {
+    "componentId": "glass-feedback-undo-snackbar",
+    "variant": "glass-feedback-undo-snackbar",
+    "file": "buttons.css",
+    "sha256": "ad04a20d938d1c87bcfbc82002bd21c1864303a32239769a63fc6907e22c7dc8"
+  },
+  {
+    "componentId": "glass-feedback-undo-snackbar",
+    "variant": "glass-feedback-undo-snackbar",
+    "file": "buttons.js",
+    "sha256": "36533316ecf53536ba44ac6288eb24f2562c8ebd23a8a8e2f9af1be59c852d1e"
+  },
+  {
+    "componentId": "glass-feedback-undo-snackbar",
+    "variant": "glass-feedback-undo-snackbar",
+    "file": "example.js",
+    "sha256": "47cdac2c1d01f3f9113494855c6b68efa835a25be23017e1c2f802909b496f52"
+  },
+  {
+    "componentId": "glass-feedback-status-banner",
+    "variant": "glass-feedback-status-banner",
+    "file": "index.html",
+    "sha256": "8bfdeb22f1bb2293b680a7afa0b91661c3d4295ac105ffb9ddf4486dcf96572a"
+  },
+  {
+    "componentId": "glass-feedback-status-banner",
+    "variant": "glass-feedback-status-banner",
+    "file": "buttons.css",
+    "sha256": "ad04a20d938d1c87bcfbc82002bd21c1864303a32239769a63fc6907e22c7dc8"
+  },
+  {
+    "componentId": "glass-feedback-status-banner",
+    "variant": "glass-feedback-status-banner",
+    "file": "buttons.js",
+    "sha256": "a21cdd35c855d74b4b3ff05a90bc93624f22f08038eaee6f8d29bcf85ec3c2a7"
+  },
+  {
+    "componentId": "glass-feedback-status-banner",
+    "variant": "glass-feedback-status-banner",
+    "file": "example.js",
+    "sha256": "9ef1bebe5037a8aa36ddad1836852349e335866137f3af24bd4e7746955f466c"
   }
 ]
