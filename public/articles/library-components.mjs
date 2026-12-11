@@ -6,7 +6,7 @@ export async function mountLibraryComponents(){
   await import('/packages/'+id+'/buttons.js');
   const registry=id.startsWith('glass-input-')?globalThis.SLGlassInputs:id.startsWith('glass-toggle-')?globalThis.SLGlassToggles:globalThis.SLGlassMore;
   const controller=registry[id].mountPreview(host,{assetBase:new URL('/packages/'+id+'/',location.href),controls:false});
-  const height=({states:260,motion:260,palette:260,choice:260,password:360,upload:380,sliders:340,menus:540,tabs:340,numbers:360,labels:360,overlays:340,loading:340,undo:340})[stage?.dataset.demo];
+  const height=({states:260,motion:260,palette:260,choice:260,password:360,upload:380,sliders:340,menus:540,tabs:340,typography:360,filters:540,commands:540,pagination:420,confirm:360,numbers:360,labels:360,overlays:340,loading:340,undo:340})[stage?.dataset.demo];
   const layout=new CSSStyleSheet();layout.replaceSync((height?'.tile{height:'+height+'px!important;min-height:0!important;border-radius:0}.gi-stage,.gm-stage,.gn-stage,.gs-stage{min-height:0!important}':'')+'.gt-stage,.gc-stage{height:100%!important;min-height:0!important;padding:32px 16px!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}');
   host.shadowRoot.adoptedStyleSheets=[...host.shadowRoot.adoptedStyleSheets,layout];instances.set(host,controller);
  }));
