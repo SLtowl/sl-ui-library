@@ -1,7 +1,7 @@
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import path from 'node:path';
 const translations={
- 'On this page':'На этой странице','Connect your agent':'Подключите агента','Ask for a component':'Попросите компонент','Take one by hand':'Перенесите вручную','What you get':'Что входит в пакет',
+ 'SL UI Library Setup for Codex and Claude Code':'Установка SL UI Library для Codex и Claude Code','On this page':'На этой странице','Connect your agent':'Подключите агента','Ask for a component':'Попросите компонент','Take one by hand':'Перенесите вручную','What you get':'Что входит в пакет',
  'Use the 529 components through your AI agent, or copy them into any project by hand':'Используйте 529 компонентов через AI-агента или переносите код в проект вручную',
  'One command for Claude Code or Codex':'Команда для Claude Code или Codex','Ask in your words':'Опишите своими словами','Name the component and how it should look':'Назовите компонент и опишите его внешний вид','Open the code, copy it or download the ZIP':'Откройте код, скопируйте файлы или скачайте ZIP',
  'No account or official marketplace listing is required. Run the command once, then start a new task':'Аккаунт библиотеки и официальный маркетплейс не нужны. Выполните команду, затем начните новую задачу',
@@ -30,6 +30,7 @@ export async function enhanceDocs({pub,languages,articleLinks}){
    html=html.replace(/(<style\b[\s\S]*?<\/style>|<script\b[\s\S]*?<\/script>)|>([^<]+)</g,(match,protectedBlock,text)=>protectedBlock||'>'+Object.entries(translations).reduce((value,[en,ru])=>value.replaceAll(en,ru),text)+'<');
   }
   const root=lang==='ru'?'/ru/docs/':'/docs/';
+  if(lang==='ru'){html=html.replaceAll('Install SL UI Library in Codex or Claude Code, try a starter prompt, or copy a component into an HTML, CSS, JavaScript, React or Next.js project.','Установите SL UI Library в Codex или Claude Code, попробуйте стартовый запрос или перенесите компонент в проект на HTML, React или Next.js.');}
   html=html.replace('</head>',`<!-- article-assets:start --><link rel="stylesheet" href="/articles/articles.css"><link rel="alternate" hreflang="en" href="https://sltowl.com/docs/"><link rel="alternate" hreflang="ru" href="https://sltowl.com/ru/docs/"><link rel="alternate" hreflang="x-default" href="https://sltowl.com/docs/"><!-- article-assets:end --></head>`);
   html=html.replace('<body data-journey="docs">','<body data-journey="docs" data-enhance-docs>');
   html=html.replace(/(<h1>)/,`<!-- article-language:start --><div class="reading-tools docs-tools"><span></span>${languages(lang,'/docs/','/ru/docs/')}</div><!-- article-language:end -->$1`);

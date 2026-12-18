@@ -64,3 +64,26 @@ mountLanguageSwitcher(lang=>{
  for(const button of document.querySelectorAll('[data-docs-copy]')){clearTimeout(copyTimers.get(button));delete button.dataset.state;button.querySelector('[data-copy-label]').textContent=ru?'Копировать':'Copy';}
  mark();
 });
+
+const linked=document.querySelector('[data-linked-example]');
+if(linked){
+ const range=linked.querySelector('[data-linked-range]'),number=linked.querySelector('[data-linked-number]'),output=linked.querySelector('output');let accepted=42;
+ const commit=value=>{accepted=Math.max(0,Math.min(100,Math.round(value)));range.value=number.value=String(accepted);output.value=String(accepted);};
+ range.addEventListener('input',()=>commit(range.valueAsNumber));
+ number.addEventListener('input',()=>{if(number.value!==''&&Number.isFinite(number.valueAsNumber)&&number.validity.valid){accepted=number.valueAsNumber;range.value=String(accepted);output.value=String(accepted);}});
+ number.addEventListener('change',()=>commit(Number.isFinite(number.valueAsNumber)?number.valueAsNumber:accepted));
+ number.addEventListener('keydown',e=>{if(e.key==='Enter'){commit(Number.isFinite(number.valueAsNumber)?number.valueAsNumber:accepted);}if(e.key==='Escape'){e.preventDefault();commit(accepted);}});
+ document.querySelector('[data-reset]')?.addEventListener('click',()=>commit(42));
+}
+const reveal=document.querySelector('[data-example-reveal]');
+if(reveal){const input=document.querySelector('[data-example-password]');reveal.addEventListener('click',()=>{const show=input.type==='password';input.type=show?'text':'password';reveal.setAttribute('aria-pressed',String(show));});document.querySelector('[data-reset]')?.addEventListener('click',()=>{input.value='';input.type='password';reveal.setAttribute('aria-pressed','false');});}
+
+
+const purpose=document.querySelector('[data-example-purpose]');
+if(purpose){
+ let selectedPurpose='signin';
+ const updatePurpose=()=>{const input=document.querySelector('[data-example-password]'),ru=document.documentElement.lang==='ru',signup=selectedPurpose==='signup';input.autocomplete=signup?'new-password':'current-password';input.placeholder=signup?(ru?'Создайте пароль':'Create a password'):(ru?'Введите пароль':'Enter your password');for(const button of purpose.querySelectorAll('[data-purpose-option]'))button.setAttribute('aria-pressed',String(button.dataset.purposeOption===selectedPurpose));};
+ for(const button of purpose.querySelectorAll('[data-purpose-option]'))button.addEventListener('click',()=>{selectedPurpose=button.dataset.purposeOption;updatePurpose();});
+ document.addEventListener('sl-languagechange',updatePurpose);
+ document.querySelector('[data-reset]')?.addEventListener('click',()=>{selectedPurpose='signin';updatePurpose();});
+}

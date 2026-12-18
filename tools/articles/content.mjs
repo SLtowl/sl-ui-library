@@ -347,3 +347,6 @@ articles.push(...batch2Articles);
 articles.push(...batch3Articles);
 
 articles.push(...batch4Articles);
+
+import {improveExistingArticles} from './seo-dec18-content.mjs';
+improveExistingArticles(articles);

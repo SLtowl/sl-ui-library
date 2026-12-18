@@ -123,3 +123,20 @@ body[data-article-page] .reading-tools{justify-content:flex-end}
   body[data-article-page] .toc :is(.toc-return,.toc-back){margin:0}
   body[data-article-page] .docs:has(.toc-back) .reading-tools{min-height:68px;align-items:flex-start}
 }
+
+[data-linked-example],[data-password-example]{padding:20px;margin-top:20px}[data-linked-example] label,[data-password-example] label{display:block;margin:12px 0 6px}[data-linked-example] input,[data-password-example] input{max-width:100%;box-sizing:border-box;font:inherit}[data-linked-example] input[type=range]{display:block;width:100%;margin:16px 0}[data-password-example] input{display:block;width:100%;margin-bottom:12px}
+
+/* Native teaching examples share Docs surfaces without styling library ShadowRoots. */
+:is([data-linked-example],[data-password-example]) :is(input[type=number],input[type=password],input[type=text],select){border:1px solid var(--line);border-radius:14px;background:var(--surface,#fff);color:var(--ink,#181d24);padding:11px 14px;min-height:44px;font:inherit;line-height:1.4;box-shadow:0 1px 2px #10182805}
+:is([data-linked-example],[data-password-example]) select{max-width:100%;min-width:150px;padding-right:32px}
+:is([data-linked-example],[data-password-example]) :is(input,select):focus-visible{outline:2px solid #2d64ff66;outline-offset:2px;box-shadow:none}
+[data-linked-example] input[type=number]{width:160px}
+[data-linked-example] input[type=range]{accent-color:#2d64ff;min-height:28px;cursor:pointer}
+[data-linked-example] output{display:inline-block;padding:5px 12px;border-radius:10px;background:#e4efff;color:#1956d9;font-variant-numeric:tabular-nums}
+:is([data-linked-example],[data-password-example]) h3{margin-top:0}
+
+[data-password-example] .purpose-segments{display:inline-flex;max-width:100%;gap:4px;padding:4px;border-radius:999px;background:#eff2f6;border:1px solid #e5e9ef}
+[data-password-example] .purpose-segments button{appearance:none;border:0;border-radius:999px;background:transparent;color:var(--muted,#596272);padding:9px 16px;min-height:38px;font:inherit;line-height:1.2;cursor:pointer}
+[data-password-example] .purpose-segments button[aria-pressed=true]{background:#fff;color:var(--ink,#181d24);box-shadow:0 1px 3px #18223012}
+[data-password-example] .purpose-segments button:focus-visible{outline:2px solid #2d64ff66;outline-offset:2px}
+[data-password-example] #example-purpose-label{margin-bottom:8px}

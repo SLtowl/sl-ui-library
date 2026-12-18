@@ -17,7 +17,7 @@ export function mountLanguageSwitcher(onCommit=()=>{}){
   if(live.nodeType!==Node.ELEMENT_NODE)return;
   if(live.tagName!==remote.tagName)throw Error('Translation element differs');
   if(live.matches(skipped))return;
-  for(const name of ['href','aria-label','title','lang','hreflang'])if(live.hasAttribute(name)||remote.hasAttribute(name))attributes.push({node:live,name,value:remote.getAttribute(name)});
+  for(const name of ['href','aria-label','title','lang','hreflang','placeholder'])if(live.hasAttribute(name)||remote.hasAttribute(name))attributes.push({node:live,name,value:remote.getAttribute(name)});
   if(live.matches('[data-language]'))attributes.push({node:live,name:'aria-current',value:remote.getAttribute('aria-current')});
   if(live.childNodes.length!==remote.childNodes.length)throw Error('Translation children differ: '+live.tagName+'.'+live.className);
   live.childNodes.forEach((node,i)=>plan(node,remote.childNodes[i],texts,attributes));
