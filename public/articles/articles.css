@@ -4,9 +4,14 @@
 .glass-demo-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .glass-demo-cell{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:24px;background:var(--surface)}
 .article-glass{display:block;min-width:0;min-height:260px}
-.glass-demo-label{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;font-size:14px;font-weight:600;color:var(--ink)}
-.glass-demo-label span{font-weight:400;color:var(--muted)}
-.glass-demo-label:hover{background:var(--n2)}
+.glass-demo-label{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:54px;padding:8px 10px 8px 18px;color:var(--ink);text-decoration:none}
+.glass-demo-label b{min-width:0;font-size:14.5px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+.glass-demo-label span{display:inline-flex;align-items:center;flex:none;height:32px;padding:0 13px;border-radius:var(--radius-pill);font-size:13px;font-weight:500;color:var(--knob-ink);background:var(--knob);transition:opacity .3s var(--out),background .25s var(--out)}
+.glass-demo-label:hover span{background:var(--knob-hi)}
+.glass-demo-label:focus-visible{outline-offset:-4px;border-radius:0 0 22px 22px}
+@media(hover:hover) and (pointer:fine) and (min-width:861px){
+ .glass-demo-cell:not(:hover,:focus-within) .glass-demo-label span{opacity:0}
+}
 @media(max-width:620px){.glass-article-demo{padding:14px}.glass-demo-pair{grid-template-columns:1fr;gap:14px}}
 /* Docs' existing .22,1,.36,1 easing and 34px rise, scoped to the reading content. */
 @keyframes article-rise{from{opacity:0;translate:0 34px}}
@@ -140,3 +145,35 @@ body[data-article-page] .reading-tools{justify-content:flex-end}
 [data-password-example] .purpose-segments button[aria-pressed=true]{background:#fff;color:var(--ink,#181d24);box-shadow:0 1px 3px #18223012}
 [data-password-example] .purpose-segments button:focus-visible{outline:2px solid #2d64ff66;outline-offset:2px}
 [data-password-example] #example-purpose-label{margin-bottom:8px}
+
+/* Keep both package names visible, even on a narrow phone. */
+.component-code{padding:18px 20px 20px}
+.component-code .component-tabs{width:fit-content;max-width:100%;border-radius:22px}
+.component-code .component-tabs button{height:auto;min-height:34px;flex:1 1 auto;white-space:normal;line-height:1.25;padding:7px 16px;overflow-wrap:anywhere;font-weight:500;transition:background .2s var(--out),color .2s var(--out)}
+.component-tabs button[aria-selected=false]:hover{color:var(--ink)}
+.snippet-intro{display:flex;align-items:center;gap:16px;margin:16px 0}
+.snippet-intro p{margin:0;color:var(--muted);font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.snippet-intro a{display:inline-flex;align-items:center;flex:none;min-height:34px;padding:0 14px;border-radius:var(--radius-pill);font-size:13px;font-weight:600;color:var(--accent-text);background:var(--accent-soft);text-decoration:none;transition:background .2s var(--out)}
+.snippet-intro a:hover{background:var(--b4)}
+.component-code .code-example{border:1px solid var(--line);border-radius:18px}
+.component-code pre{white-space:pre;overflow-wrap:normal;scrollbar-width:thin}
+.component-code .syntax-tag{color:var(--b11)}
+.component-code .syntax-attr{color:var(--a11)}
+.component-code .syntax-string{color:var(--g11)}
+.component-code .syntax-keyword{color:oklch(50% .19 305)}
+.component-code .code-bar{font-size:14px;font-weight:500;color:var(--ink);border-bottom:1px solid var(--line)}
+@media(max-width:600px){
+ .component-code{padding:14px}
+ .component-code .component-tabs{width:100%}
+ .component-code .component-tabs button{padding:7px 9px}
+ .snippet-intro{flex-direction:column;align-items:flex-start;gap:10px;margin:12px 0}
+ .component-code pre{white-space:pre;overflow-wrap:normal;scrollbar-width:thin}
+.component-code .syntax-tag{color:var(--b11)}
+.component-code .syntax-attr{color:var(--a11)}
+.component-code .syntax-string{color:var(--g11)}
+.component-code .syntax-keyword{color:oklch(50% .19 305)}
+.component-code .code-bar{padding:8px 10px 8px 14px}
+}
+@media(prefers-reduced-motion:reduce){
+ .glass-demo-label span,.component-code .component-tabs button,.snippet-intro a{transition:none}
+}

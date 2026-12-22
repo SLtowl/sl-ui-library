@@ -2,6 +2,7 @@ import {mkdir,readFile,writeFile,copyFile,rm} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import {articles} from './content.mjs';
+import {glassRegistryName} from './library-components.mjs';
 import {createHash} from 'node:crypto';
 const slugs=new Set(articles.map(a=>a.slug));
 if(slugs.size!==articles.length)throw Error('Article slugs must be unique');
@@ -27,29 +28,24 @@ const docsCopyMarkup=(await readFile(path.join(pub,'docs.html'),'utf8')).match(/
 const copyButton=(lang,attribute)=>docsCopyMarkup.replace('class="term-action copy"','class="term-action copy docs-copy"').replace('type="button"',`type="button" ${attribute} data-docs-copy`).replace('>Copy</span>',`>${words[lang].copy}</span>`);
 
 const checkbox=(attribute,label)=>`<label class="article-checkbox"><input type="checkbox" ${attribute}><span class="checkbox-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="m5 12 4.5 4.5L19 7"/></svg></span><span>${label}</span></label>`;
-function codePanel(code,lang,label='JavaScript'){return `<div class="code-example"><div class="code-bar"><span>${e(label)}</span>${copyButton(lang,'data-copy')}</div><pre tabindex="0"><code>${e(code)}</code></pre></div>`;}
+// Colour only the small HTML setup snippets. Copy still reads literal textContent.
+function setupMarkup(source){
+ const tokens=/("[^"\n]*")|(<\/?[\w!-]+|\/?>)|\b(new|false)\b|([\w-]+(?==["]|: ))/g;
+ const kinds=['string','tag','keyword','attr'];
+ let html='',at=0;
+ for(const match of source.matchAll(tokens)){
+  const kind=kinds[match.slice(1).findIndex(Boolean)];
+  html+=e(source.slice(at,match.index))+`<span class="syntax-${kind}">${e(match[0])}</span>`;
+  at=match.index+match[0].length;
+ }
+ return html+e(source.slice(at));
+}
+function codePanel(code,lang,label='JavaScript',format=e){return `<div class="code-example"><div class="code-bar"><span>${e(label)}</span>${copyButton(lang,'data-copy')}</div><pre tabindex="0"><code>${format(code)}</code></pre></div>`;}
 const aiPrompt='Use a button from SL UI Library for this form. Inspect the complete source and usage notes first. Match our existing color tokens. Keep its keyboard interaction and reduced-motion behavior. Connect the action to our existing save handler; show success only when that handler resolves. List the files you changed and how I can test the result.';
-// Each unpacked button has its own script and font directory.
-const motionExample = `<!doctype html>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Generate &amp; Share</title>
-<div id="glass-generate"></div>
-<div id="glass-share"></div>
-<script src="./glass-generate/buttons.js"></script>
-<script src="./glass-share/buttons.js"></script>
-<script>
-  for (const id of ["glass-generate", "glass-share"]) {
-    const host = document.getElementById(id);
-    SLGlassMore[id].mountPreview(host, {
-      assetBase: new URL("./" + id + "/", document.baseURI),
-      controls: false
-    });
-  }
-</script>`;
-const glassExamples=(await Promise.all(['glass-generate','glass-share'].map(async id=>`// ${id} · original package example\n{\n${await readFile(path.join(pub,'packages',id,'example.js'),'utf8')}\n}`))).join('\n\n');
-const glassChoiceExamples=(await Promise.all(['glass-toggle-wifi','glass-checkbox-task'].map(async id=>`// ${id} · original package example\n{\n${await readFile(path.join(pub,'packages',id,'example.js'),'utf8')}\n}`))).join('\n\n');
-const newDemoPairs={
+const buttonPair=[['glass-generate','Generate','buttons'],['glass-share','Share','buttons']];
+const demoPairs={
+ states:buttonPair, motion:buttonPair, palette:buttonPair,
+ choice:[['glass-toggle-wifi','Wi-Fi','selection'],['glass-checkbox-task','Task checkbox','checkboxes']],
  typography:[['glass-slider-fontsize','Font size','sliders'],['glass-slider-lineheight','Line height','sliders']],
  filters:[['glass-input-filters','Filter conditions','inputs'],['glass-checkbox-filters','Filter tasks','checkboxes']],
  commands:[['glass-overlay-commands','Find an action','overlays'],['glass-overlay-tooltip','Version history hint','overlays']],
@@ -66,11 +62,40 @@ const newDemoPairs={
  loading:[['glass-feedback-skeleton-loading','Skeleton loading','feedback'],['glass-feedback-empty-state','Empty state','feedback']],
  undo:[['glass-feedback-undo-snackbar','Undo snackbar','feedback'],['glass-feedback-status-banner','Status banner','feedback']],
 };
-const demoExamples={};
-for(const [kind,items] of Object.entries(newDemoPairs))demoExamples[kind]=(await Promise.all(items.map(async([id])=>`// ${id} · original package example\n{\n${await readFile(path.join(pub,'packages',id,'example.js'),'utf8')}\n}`))).join('\n\n');
+// Each snippet runs on its own, beside the folder extracted from its ZIP.
+function previewCode(id,name){
+ return `<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${e(name)}</title>
+<div id="${id}"></div>
+<script src="./${id}/buttons.js"></script>
+<script>
+  ${glassRegistryName(id)}["${id}"].mountPreview(
+    document.getElementById("${id}"),
+    {
+      assetBase: new URL("./${id}/", document.baseURI),
+      controls: false
+    }
+  );
+</script>`;
+}
+function componentCode(items,lang){
+ const ru=lang==='ru';
+ const tabs=items.map(([id,name],i)=>
+  `<button type="button" role="tab" id="tab-${id}" aria-controls="panel-${id}" aria-selected="${i===0}" tabindex="${i===0?0:-1}" data-component-tab="${id}">${e(name)}</button>`).join('');
+ const panels=items.map(([id,name],i)=>{
+  const note=ru?`Распакуй ZIP в папку ${id} рядом с index.html. Скопируй пример в index.html и открой через локальный сервер.`:`Extract the ZIP into a ${id} folder next to index.html. Paste the example into index.html and open it on a local server.`;
+  return `<div role="tabpanel" id="panel-${id}" aria-labelledby="tab-${id}"${i===0?'':' hidden'}>
+    <div class="snippet-intro"><p>${e(note)}</p><a href="/downloads/${id}.zip" download="${id}.zip" aria-label="${ru?'Скачать':'Download'} ${e(name)} ZIP">${ru?'Скачать ZIP':'Download ZIP'}</a></div>
+    ${codePanel(previewCode(id,name),lang,'index.html',setupMarkup)}
+  </div>`;
+ }).join('');
+ return `<div class="component-code"><div class="demo-tabs component-tabs" role="tablist" aria-label="${ru?'Код компонента':'Component code'}">${tabs}</div>${panels}</div>`;
+}
 function glassDemo(type,lang){
- const ru=lang==='ru',items=newDemoPairs[type]||(type==='choice'?[['glass-toggle-wifi','Wi-Fi','selection'],['glass-checkbox-task','Task checkbox','checkboxes']]:[['glass-generate','Generate','buttons'],['glass-share','Share','buttons']]);
- return `<div class="glass-article-demo"><div class="glass-demo-tools"><div class="swatches" role="group" aria-label="${ru?'Фон примера':'Demo background'}">${[['pastel','Pastel'],['blue','Blue'],['plum','Plum'],['night','Night'],['mono','Mono']].map(([id,title],i)=>`<button type="button" data-glass-scene="${id}" aria-pressed="${i===0}">${title}</button>`).join('')}</div>${type==='motion'?checkbox('data-calm',ru?'Уменьшить движение':'Reduce motion'):''}</div><div class="glass-demo-pair">${items.map(([id,name,category])=>`<div class="glass-demo-cell"><div class="article-glass" data-glass-component="${id}" data-library-component="${id}" aria-label="${name} interactive preview"></div><a class="glass-demo-label" href="/catalog/?cat=${category}&coll=glass&amp;open=${id}">${name} <span>↗</span></a></div>`).join('')}</div><p data-status role="status">${newDemoPairs[type]?(ru?'Настоящие компоненты каталога. Изменения относятся только к этому примеру.':'Original catalog components. Changes affect this example only.'):(type==='choice'?(ru?'Wi-Fi меняет настройку, Task checkbox отмечает выбранную задачу.':'Wi-Fi changes a setting. Task checkbox selects a task.'):(ru?'Generate показывает ход действия, Share раскрывает варианты.':'Generate shows progress. Share reveals its actions.'))}</p></div>`;
+ const ru=lang==='ru',items=demoPairs[type];
+ return `<div class="glass-article-demo"><div class="glass-demo-tools"><div class="swatches" role="group" aria-label="${ru?'Фон примера':'Demo background'}">${[['pastel','Pastel'],['blue','Blue'],['plum','Plum'],['night','Night'],['mono','Mono']].map(([id,title],i)=>`<button type="button" data-glass-scene="${id}" aria-pressed="${i===0}">${title}</button>`).join('')}</div>${type==='motion'?checkbox('data-calm',ru?'Уменьшить движение':'Reduce motion'):''}</div><div class="glass-demo-pair">${items.map(([id,name,category])=>`<div class="glass-demo-cell"><div class="article-glass" data-glass-component="${id}" data-library-component="${id}" aria-label="${name} interactive preview"></div><a class="glass-demo-label" href="/catalog/?cat=${category}&coll=glass&amp;open=${id}" aria-label="${ru?'Открыть код':'Open code for'} ${e(name)}"><b>${e(name)}</b><span>${ru?'Открыть код':'Open code'}</span></a></div>`).join('')}</div><p data-status role="status">${items!==buttonPair&&type!=='choice'?(ru?'Настоящие компоненты каталога. Изменения относятся только к этому примеру.':'Original catalog components. Changes affect this example only.'):(type==='choice'?(ru?'Wi-Fi меняет настройку, Task checkbox отмечает выбранную задачу.':'Wi-Fi changes a setting. Task checkbox selects a task.'):(ru?'Generate показывает ход действия, Share раскрывает варианты.':'Generate shows progress. Share reveals its actions.'))}</p></div>`;
 }
 function integrationDemo(type,lang){
  const ru=lang==='ru';
@@ -80,14 +105,9 @@ function integrationDemo(type,lang){
 }
 function demo(type,lang){
  const w=words[lang],ru=lang==='ru';let stage='',code='';
- if(newDemoPairs[type]){code=demoExamples[type];stage=glassDemo(type,lang);}
- if(['states','motion','palette'].includes(type)){code='';stage=glassDemo(type,lang);}
- if(type==='ai'){code=aiPrompt;stage=`<div class="prompt-demo"><p>${ru?'Пример запроса агенту':'Example request to your agent'}</p><blockquote>${e(aiPrompt)}</blockquote>${copyButton(lang,'data-copy-prompt',ru?'Скопировать запрос':'Copy prompt')}</div>`;}
- if(type==='choice'){code=glassChoiceExamples;stage=glassDemo(type,lang);}
-
- if(['states','palette'].includes(type))code=glassExamples;
- if(type==='motion')code=motionExample;
- return `<div class="article-demo" data-demo="${type}"><div class="demo-bar"><span class="window-dots" aria-hidden="true">● ● ●</span><div class="demo-tabs" role="tablist" aria-label="${ru?'Режим примера':'Example view'}"><button type="button" role="tab" id="preview-tab" aria-controls="preview-panel" aria-selected="true" tabindex="0" data-tab="preview">${w.preview}</button><button type="button" role="tab" id="code-tab" aria-controls="code-panel" aria-selected="false" tabindex="-1" data-tab="code">${w.code}</button></div><button type="button" class="reset-action" data-reset>${w.reset}</button></div><div id="preview-panel" role="tabpanel" aria-labelledby="preview-tab">${stage}${integrationDemo(type,lang)}</div><div id="code-panel" role="tabpanel" aria-labelledby="code-tab" hidden>${codePanel(code,lang,type==='ai'?'Prompt':type==='motion'?'HTML + JavaScript':'JavaScript')}</div><p class="demo-note">${w.demo}</p></div>`;
+ if(demoPairs[type]){stage=glassDemo(type,lang);code=componentCode(demoPairs[type],lang);}
+ if(type==='ai'){code=codePanel(aiPrompt,lang,'Prompt');stage=`<div class="prompt-demo"><p>${ru?'Пример запроса агенту':'Example request to your agent'}</p><blockquote>${e(aiPrompt)}</blockquote>${copyButton(lang,'data-copy-prompt',ru?'Скопировать запрос':'Copy prompt')}</div>`;}
+ return `<div class="article-demo" data-demo="${type}"><div class="demo-bar"><span class="window-dots" aria-hidden="true">● ● ●</span><div class="demo-tabs" role="tablist" aria-label="${ru?'Режим примера':'Example view'}"><button type="button" role="tab" id="preview-tab" aria-controls="preview-panel" aria-selected="true" tabindex="0" data-tab="preview">${w.preview}</button><button type="button" role="tab" id="code-tab" aria-controls="code-panel" aria-selected="false" tabindex="-1" data-tab="code">${w.code}</button></div><button type="button" class="reset-action" data-reset>${w.reset}</button></div><div id="preview-panel" role="tabpanel" aria-labelledby="preview-tab">${stage}${integrationDemo(type,lang)}</div><div id="code-panel" role="tabpanel" aria-labelledby="code-tab" hidden>${code}</div><p class="demo-note">${w.demo}</p></div>`;
 }
 function articlePage(a,lang){const c=a[lang],w=words[lang],url=route(lang,a.slug);const toc=`<a class="toc-return" href="${route(lang)}">${w.back}</a><a href="#demo" aria-current="true">${w.try}</a>${c.sections.map(s=>`<a href="#${s.id}">${e(s.title)}</a>`).join('')}<a class="toc-back" href="${indexRoute(lang)}">${w.all}</a>`;
  const content=`<div class="reading-tools">${languages(lang,route('en',a.slug),route('ru',a.slug))}</div><article><h1>${e(c.shortTitle||shortTitles[lang][articles.indexOf(a)]||c.title)}</h1><p class="lead">${e(c.lead)}</p><section class="first-demo" id="demo" aria-label="${w.try}">${demo(a.demo,lang)}</section>${c.sections.map(s=>`<section id="${s.id}"><h2>${e(s.title)}</h2>${s.paragraphs.map(p=>`<p>${e(p)}</p>`).join('')}${s.code?codePanel(s.code,lang,s.codeLanguage||'Code'):''}</section>`).join('')}<section id="sources" class="sources"><h2>${w.sources}</h2><p class="sources-note">${w.sourceNote}</p><ul>${c.sources.map(s=>`<li><a href="${e(s.url)}"><span class="source-publisher">${s.url.includes('mozilla.org')?'MDN Web Docs':s.url.includes('w3.org')?'W3C · WAI':'Documentation'}</span><strong>${e(s.label.replace(/^(MDN|WAI):\s*/,''))}</strong></a></li>`).join('')}</ul></section><section class="article-list"><h2>${w.related}</h2>${(a.relatedSlugs?a.relatedSlugs.map(slug=>articles.find(b=>b.slug===slug)).filter(Boolean):articles.filter(b=>b!==a).slice(0,2)).map(b=>`<a href="${route(lang,b.slug)}"><strong>${e(b[lang].title)}</strong><span>${e(b[lang].description)}</span></a>`).join('')}</section></article>`;
@@ -98,7 +118,7 @@ await mkdir(path.join(pub,'articles'),{recursive:true});
 for(const [src,dst] of [['assets/docs.css','articles/docs.css'],['articles.css','articles/articles.css'],['runtime.mjs','articles/runtime.mjs'],['entry.js','articles/entry.js'],['language.mjs','articles/language.mjs'],['library-components.mjs','articles/library-components.mjs'],['docs-enhancement.mjs','articles/docs-enhancement.mjs']])await copyFile(path.join(own,src),path.join(pub,dst));
 // Verify original package bytes via library reads or pinned Glass bundles; retain source receipts.
 const receipts=[];
-for(const variant of new Set(['glass-generate','glass-share','glass-toggle-wifi','glass-checkbox-task',...Object.values(newDemoPairs).flat().map(([id])=>id)])){
+for(const variant of new Set(Object.values(demoPairs).flat().map(([id])=>id))){
  for(const name of ['index.html','buttons.css','buttons.js','example.js']){
   const actual=await readFile(path.join(pub,'packages',variant,name));
   const sha256=createHash('sha256').update(actual).digest('hex');

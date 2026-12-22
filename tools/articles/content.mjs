@@ -98,9 +98,9 @@ export const articles = [
           'Hold the mouse button down near the bottom edge of a small button. If the entire control moves under the pointer, you can lose the target before you release it. Keep the button still and move only the label inside it.',
           'Paste this example into an HTML file. Press and hold the button with your mouse. The label moves down two pixels and returns when you release it. Try Space with the button focused, too. The press effect can differ between browsers. With reduced motion enabled in your system, only the colors change. This exercise shows a press and performs no action.'
         ], code: pressExample('Press and hold'), codeLanguage: 'HTML + CSS' },
-        { id: 'state', title: 'Run both buttons with JavaScript', paragraphs: [
-          'Use the Generate and Share links under the preview to download both ZIPs. Unpack them into glass-generate and glass-share beside a new index.html. Each folder should contain buttons.js and its font. Paste the Code tab into index.html and serve the folder over local HTTP.',
-          'The JavaScript calls mountPreview for each button. Generate simulates a delay and Share displays sample responses. To connect Generate to a real writing tool, show “Writing” when the request starts. Only show a draft count after you receive the drafts. If the request fails, give the user a way to try again.'
+        { id: 'state', title: 'Run a button with JavaScript', paragraphs: [
+          'Open Code and choose Generate or Share. Each tab has its own ZIP and a short HTML example that runs just that button. To see the source files, use Open code on the preview card.',
+          'The script calls mountPreview for the button you chose. Generate simulates a delay and Share displays sample responses. To connect Generate to a real writing tool, show “Writing” when the request starts. Only show a draft count after you receive the drafts. If the request fails, give the user a way to try again.'
         ] },
         { id: 'reverse', title: 'Test the return journey', paragraphs: [
           'Move the pointer away halfway through a hover transition. Open a disclosure and close it immediately. Toggle a selection twice before its first animation ends. Each interaction should settle into the current state without leaving an icon, label, or invisible overlay behind. These interruptions are normal use, not unusual edge cases.',
@@ -131,8 +131,8 @@ export const articles = [
           'Скопируй пример в HTML-файл. Нажми кнопку мышью и удерживай. Подпись опустится на два пикселя и вернётся на место, когда ты отпустишь кнопку. Теперь перейди к ней клавишей Tab и нажми пробел. В разных браузерах эффект может отличаться. Если в системе включено уменьшение движения, изменятся только цвета. Эта кнопка показывает само нажатие и ничего не отправляет.'
         ], code: pressExample('Нажми и удерживай'), codeLanguage: 'HTML + CSS' },
         { id: 'state', title: 'Управляй действием через JavaScript', paragraphs: [
-          'По ссылкам Generate и Share под примером скачай оба ZIP-архива. Рядом с новым index.html создай папки glass-generate и glass-share. Распакуй каждый архив в свою папку так, чтобы сразу внутри лежали buttons.js и шрифт. Вставь в index.html содержимое вкладки «Код» и открой страницу через локальный HTTP-сервер.',
-          'JavaScript вызывает mountPreview для каждой кнопки. В демо Generate имитирует ожидание, а Share показывает пример ответа. В рабочем редакторе надпись «Пишем» можно включить при отправке запроса. Количество черновиков покажи, когда они придут. Если запрос сорвался, предложи повторить попытку.'
+          'Открой вкладку «Код» и выбери Generate или Share. У каждой кнопки свой ZIP и свой пример подключения. Если хочешь посмотреть исходники, нажми «Открыть код» под нужной кнопкой в превью.',
+          'Скрипт вызывает mountPreview для выбранной кнопки. В демо Generate имитирует ожидание, а Share показывает пример ответа. В рабочем редакторе надпись «Пишем» можно включить при отправке запроса. Количество черновиков покажи, когда они придут. Если запрос сорвался, предложи повторить попытку.'
         ] },
         { id: 'reverse', title: 'Проверь движение в обратную сторону', paragraphs: [
           'Уведи курсор в середине перехода. Раскрой список и сразу закрой. Дважды переключи состояние, пока первая анимация ещё идёт. Элемент должен прийти к актуальному результату без оставшейся иконки, зависшей подписи или невидимой области поверх страницы. Такие прерывания постоянно встречаются в обычном использовании и должны учитываться с самого начала.',

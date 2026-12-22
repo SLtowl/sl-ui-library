@@ -40,9 +40,12 @@ if(demo){
  document.addEventListener('sl-languagecommit',()=>{initialStatus=status?.textContent;});
  const motion=demo.querySelector('[data-calm]');
  const selectTab=tabGroup(demo.querySelector('.demo-tabs'),'data-tab');
+ const componentTabs=demo.querySelector('.component-tabs');
+ const selectComponent=componentTabs&&tabGroup(componentTabs,'data-component-tab');
  const updateStatus=text=>{if(status)status.textContent=text;};
  const reset=()=>{
   clearTimeout(timer);selectTab(demo.querySelector('[data-tab=preview]'));updateStatus(initialStatus);
+  selectComponent?.(componentTabs.querySelector('[data-component-tab]'));
   library.resetDemo();
   if(motion){motion.checked=false;library.setCalm(false);}
   const sw=demo.querySelector('[role=switch]');if(sw)sw.setAttribute('aria-checked','false');
