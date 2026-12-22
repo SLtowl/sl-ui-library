@@ -1,6 +1,18 @@
 import {batch2Articles} from './batch2-content.mjs';
 import {batch3Articles} from './batch3-content.mjs';
 import {batch4Articles} from './batch4-content.mjs';
+const pressExample = label => `<button type="button" class="press">
+  <span>${label}</span>
+</button>
+<style>
+  .press > span { display: inline-block; }
+  .press:active { background: #dceaff; color: #17243d; }
+  @media (prefers-reduced-motion: no-preference) {
+    .press > span { transition: transform 120ms ease-out; }
+    .press:active > span { transform: translateY(2px); }
+  }
+</style>`;
+
 // Editorial source. Educational demos illustrate behavior; they do not perform server operations.
 // Both languages use matching section IDs so a translated page can retain its current section.
 export const articles = [
@@ -75,20 +87,20 @@ export const articles = [
     slug: 'animated-buttons', demo: 'motion',
     en: {
       title: 'Animated buttons with HTML, CSS, and JavaScript',
-      description: 'Build purposeful button animation with CSS transitions, clear interaction states, reversible motion, and a reduced-motion alternative.',
-      lead: 'A small movement can make a button feel responsive. It can also distract from the action or hide what changed. Use the example to compare movement with a quieter version, then decide which part of the interaction actually needs animation.',
+      description: 'Try two animated buttons in HTML, CSS and JavaScript. Press Generate to see progress, open Share to reveal actions, then copy the code for both demos.',
+      lead: 'An animated button uses motion to show what changed when you pressed it. Try Generate and watch the label change while you wait. Then press Share. The button opens into four choices, and you still have a decision to make.',
       sections: [
-        { id: 'purpose', title: 'Give the movement a job', paragraphs: [
-          'Start with one visible change: a pressed surface, a revealed option, or an icon confirming completion. Explain that change in a sentence before building it. A bookmark button might fill its icon when selected. A disclosure button might rotate an arrow as its content opens. The movement should help someone connect the two states.',
-          'Leave supporting details still when they add no information. A bouncing label, drifting glow, and spinning icon can compete inside one small control. Preview the button at its actual size beside surrounding text. An animation that looks impressive in an empty frame may become tiring when repeated throughout a product.'
+        { id: 'purpose', title: 'What does the animation tell you?', paragraphs: [
+          'Press Generate once. While the color moves, the label reads “Writing three drafts”. When it changes to “3 drafts ready”, you can act again. Now turn on Reduce motion and repeat the test. Can you still tell when the work is done?',
+          'With Share, try a different test. Press the button and click outside it without picking an option. The choices fold back into Share. If you saw “Link copied” at that point, the button would be telling you something you never asked it to do.'
         ] },
-        { id: 'css', title: 'Use CSS for visual changes', paragraphs: [
-          'CSS transitions are a useful starting point for a change between two known appearances. Keep the resting and active styles explicit, then transition only the properties that need movement. Listing those properties makes the behavior easier to review than transition: all, which can animate unrelated edits made later.',
-          'A small transform can create press feedback without changing the button’s layout box. Keep the clickable area steady, and avoid a large hover movement that makes the target seem to run away. Combine motion with a visible surface or icon change so people can still understand the state when motion is reduced.'
-        ], code: '.action {\n  transition: transform 160ms ease, background-color 160ms ease;\n}\n.action:active { transform: translateY(1px); }\n@media (prefers-reduced-motion: reduce) {\n  .action { transition: none; }\n}', codeLanguage: 'css' },
-        { id: 'state', title: 'Let JavaScript manage the action', paragraphs: [
-          'Use JavaScript when the state depends on an event or an operation: opening options, toggling a choice, or awaiting a response. Change a class or data attribute to describe the state and let CSS handle its appearance. Keep the application result separate from the animation’s completion event.',
-          'For example, a save animation can begin when a request starts, but its success state must wait for the real result. If the operation fails, show an error even when the visual sequence was expected to succeed. The demo here is a local illustration; its animation does not carry out a save or download.'
+        { id: 'css', title: 'Animate a button press with CSS', paragraphs: [
+          'Hold the mouse button down near the bottom edge of a small button. If the entire control moves under the pointer, you can lose the target before you release it. Keep the button still and move only the label inside it.',
+          'Paste this example into an HTML file. Press and hold the button with your mouse. The label moves down two pixels and returns when you release it. Try Space with the button focused, too. The press effect can differ between browsers. With reduced motion enabled in your system, only the colors change. This exercise shows a press and performs no action.'
+        ], code: pressExample('Press and hold'), codeLanguage: 'HTML + CSS' },
+        { id: 'state', title: 'Run both buttons with JavaScript', paragraphs: [
+          'Use the Generate and Share links under the preview to download both ZIPs. Unpack them into glass-generate and glass-share beside a new index.html. Each folder should contain buttons.js and its font. Paste the Code tab into index.html and serve the folder over local HTTP.',
+          'The JavaScript calls mountPreview for each button. Generate simulates a delay and Share displays sample responses. To connect Generate to a real writing tool, show “Writing” when the request starts. Only show a draft count after you receive the drafts. If the request fails, give the user a way to try again.'
         ] },
         { id: 'reverse', title: 'Test the return journey', paragraphs: [
           'Move the pointer away halfway through a hover transition. Open a disclosure and close it immediately. Toggle a selection twice before its first animation ends. Each interaction should settle into the current state without leaving an icon, label, or invisible overlay behind. These interruptions are normal use, not unusual edge cases.',
@@ -115,12 +127,12 @@ export const articles = [
           'Детали, которые ничего не объясняют, оставь неподвижными. Прыгающая подпись, плавающее свечение и вращающаяся иконка начинают спорить внутри маленького элемента. Смотри кнопку в настоящем размере рядом с текстом страницы. Эффект из пустого демонстрационного кадра может оказаться утомительным, если повторяется в каждом действии интерфейса.'
         ] },
         { id: 'css', title: 'Передай визуальные изменения CSS', paragraphs: [
-          'Для перехода между двумя известными состояниями удобно начать с CSS transitions. Явно опиши исходное и активное оформление, затем перечисли свойства, которым нужно движение. Такой список проще проверить, чем transition: all: после будущей правки случайное изменение отступа или размера не начнёт неожиданно анимироваться вместе с кнопкой.',
-          'Небольшое transform-смещение позволяет показать нажатие, сохраняя место кнопки в компоновке. Область нажатия должна оставаться устойчивой. Слишком сильное движение при наведении создаёт ощущение, что цель уезжает от курсора. Поддержи движение изменением поверхности или значка, чтобы состояние читалось и при отключённой анимации.'
-        ], code: '.action {\n  transition: transform 160ms ease, background-color 160ms ease;\n}\n.action:active { transform: translateY(1px); }\n@media (prefers-reduced-motion: reduce) {\n  .action { transition: none; }\n}', codeLanguage: 'css' },
+          'Зажми кнопку у самого края. Если при нажатии сдвинуть кнопку целиком, курсор может оказаться за её пределами ещё до того, как ты отпустишь мышь. Оставь область нажатия на месте, а внутри сдвинь только подпись.',
+          'Скопируй пример в HTML-файл. Нажми кнопку мышью и удерживай. Подпись опустится на два пикселя и вернётся на место, когда ты отпустишь кнопку. Теперь перейди к ней клавишей Tab и нажми пробел. В разных браузерах эффект может отличаться. Если в системе включено уменьшение движения, изменятся только цвета. Эта кнопка показывает само нажатие и ничего не отправляет.'
+        ], code: pressExample('Нажми и удерживай'), codeLanguage: 'HTML + CSS' },
         { id: 'state', title: 'Управляй действием через JavaScript', paragraphs: [
-          'JavaScript нужен, когда состояние зависит от события или операции: раскрытия вариантов, выбора или ожидания ответа. Меняй класс либо data-атрибут, который описывает состояние, а его внешний вид оставляй CSS. Результат приложения и окончание визуального перехода должны быть отдельными событиями, иначе красивая последовательность может показать неверную информацию.',
-          'Например, анимация сохранения начинается вместе с запросом, но подтверждение появляется только после настоящего успешного ответа. Если запрос завершился ошибкой, покажи её, даже когда заранее подготовленный ролик предполагал успех. Пример на этой странице иллюстрирует поведение локально: движение кнопки не сохраняет данные и не скачивает файл.'
+          'По ссылкам Generate и Share под примером скачай оба ZIP-архива. Рядом с новым index.html создай папки glass-generate и glass-share. Распакуй каждый архив в свою папку так, чтобы сразу внутри лежали buttons.js и шрифт. Вставь в index.html содержимое вкладки «Код» и открой страницу через локальный HTTP-сервер.',
+          'JavaScript вызывает mountPreview для каждой кнопки. В демо Generate имитирует ожидание, а Share показывает пример ответа. В рабочем редакторе надпись «Пишем» можно включить при отправке запроса. Количество черновиков покажи, когда они придут. Если запрос сорвался, предложи повторить попытку.'
         ] },
         { id: 'reverse', title: 'Проверь движение в обратную сторону', paragraphs: [
           'Уведи курсор в середине перехода. Раскрой список и сразу закрой. Дважды переключи состояние, пока первая анимация ещё идёт. Элемент должен прийти к актуальному результату без оставшейся иконки, зависшей подписи или невидимой области поверх страницы. Такие прерывания постоянно встречаются в обычном использовании и должны учитываться с самого начала.',
