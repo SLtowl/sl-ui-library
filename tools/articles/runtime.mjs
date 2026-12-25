@@ -35,16 +35,12 @@ for(const button of document.querySelectorAll('[data-docs-copy]')){
 }
 const demo=document.querySelector('[data-demo]');
 if(demo){
- const type=demo.dataset.demo,status=demo.querySelector('[data-status]');
- let initialStatus=status?.textContent,timer;
- document.addEventListener('sl-languagecommit',()=>{initialStatus=status?.textContent;});
  const motion=demo.querySelector('[data-calm]');
  const selectTab=tabGroup(demo.querySelector('.demo-tabs'),'data-tab');
  const componentTabs=demo.querySelector('.component-tabs');
  const selectComponent=componentTabs&&tabGroup(componentTabs,'data-component-tab');
- const updateStatus=text=>{if(status)status.textContent=text;};
  const reset=()=>{
-  clearTimeout(timer);selectTab(demo.querySelector('[data-tab=preview]'));updateStatus(initialStatus);
+  selectTab(demo.querySelector('[data-tab=preview]'));
   selectComponent?.(componentTabs.querySelector('[data-component-tab]'));
   library.resetDemo();
   if(motion){motion.checked=false;library.setCalm(false);}
@@ -54,7 +50,6 @@ if(demo){
  };
  demo.querySelector('[data-reset]').addEventListener('click',reset);
  demo.querySelector('[data-calm]')?.addEventListener('change',event=>library.setCalm(event.target.checked));
- addEventListener('pagehide',()=>clearTimeout(timer),{once:true});
 }
 const toc=[...document.querySelectorAll('.toc a[href^="#"]')];
 const sections=toc.map(a=>document.getElementById(a.hash.slice(1))).filter(Boolean);
