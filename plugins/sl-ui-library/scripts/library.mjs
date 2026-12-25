@@ -25,7 +25,7 @@ export async function run(args){
  if(command==='search'){
   const terms=rest.join(' ').trim().toLowerCase().split(/\s+/).filter(Boolean);
   if(!terms.length)fail('Usage: search <query>');
-  const results=catalog.components.map(c=>{const category=catalog.categories.find(v=>v.id===c.category);return {c,text:[c.id,c.name,c.description,c.category,...c.keywords,...c.motions,category.label,category.description,...category.keywords].join(' ').toLowerCase()};}).filter(({text})=>terms.every(t=>text.includes(t))).map(({c})=>({id:c.id,name:c.name,category:c.category,description:c.description,variants:c.variants}));
+  const results=catalog.components.map(c=>{const category=catalog.categories.find(v=>v.id===c.category);return {c,text:[c.id,c.name,c.description,c.category,...c.variants,...c.keywords,...c.motions,category.label,category.description,...category.keywords].join(' ').toLowerCase()};}).filter(({text})=>terms.every(t=>text.includes(t))).map(({c})=>({id:c.id,name:c.name,category:c.category,description:c.description,variants:c.variants}));
   return {query:rest.join(' '),count:results.length,components:results};
  }
  if(command==='inspect'){
