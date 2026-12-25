@@ -156,7 +156,28 @@ body[data-article-page] .reading-tools{justify-content:flex-end}
 .snippet-intro a{display:inline-flex;align-items:center;flex:none;min-height:34px;padding:0 14px;border-radius:var(--radius-pill);font-size:13px;font-weight:600;color:var(--accent-text);background:var(--accent-soft);text-decoration:none;transition:background .2s var(--out)}
 .snippet-intro a:hover{background:var(--b4)}
 .component-code .code-example{border:1px solid var(--line);border-radius:18px}
-.component-code pre{white-space:pre;overflow-wrap:normal;scrollbar-width:thin}
+.component-code pre{white-space:pre;overflow-wrap:normal}
+/* Leave a generous drag area around the narrow visible thumb. */
+@media(forced-colors:none){
+ @supports selector(::-webkit-scrollbar){
+  .component-code pre::-webkit-scrollbar{height:22px}
+  .component-code pre::-webkit-scrollbar-button{display:none;width:0;height:0}
+  .component-code pre::-webkit-scrollbar-track,
+  .component-code pre::-webkit-scrollbar-thumb{
+   border-block:8px solid transparent;
+   border-radius:3px / 11px;
+   background-clip:padding-box;
+  }
+  .component-code pre::-webkit-scrollbar-track{margin-inline:16px;background-color:var(--n3)}
+  .component-code pre::-webkit-scrollbar-thumb{background-color:var(--n8)}
+  .component-code pre::-webkit-scrollbar-thumb:hover{background-color:var(--b8)}
+  .component-code pre::-webkit-scrollbar-thumb:active{background-color:var(--accent)}
+ }
+ @supports not selector(::-webkit-scrollbar){
+  .component-code pre{scrollbar-width:thin;scrollbar-color:var(--n8) var(--n3)}
+  .component-code pre:is(:hover,:focus-visible){scrollbar-color:var(--b8) var(--n3)}
+ }
+}
 .component-code .syntax-tag{color:var(--b11)}
 .component-code .syntax-attr{color:var(--a11)}
 .component-code .syntax-string{color:var(--g11)}
@@ -167,12 +188,7 @@ body[data-article-page] .reading-tools{justify-content:flex-end}
  .component-code .component-tabs{width:100%}
  .component-code .component-tabs button{padding:7px 9px}
  .snippet-intro{flex-direction:column;align-items:flex-start;gap:10px;margin:12px 0}
- .component-code pre{white-space:pre;overflow-wrap:normal;scrollbar-width:thin}
-.component-code .syntax-tag{color:var(--b11)}
-.component-code .syntax-attr{color:var(--a11)}
-.component-code .syntax-string{color:var(--g11)}
-.component-code .syntax-keyword{color:oklch(50% .19 305)}
-.component-code .code-bar{padding:8px 10px 8px 14px}
+ .component-code .code-bar{padding:8px 10px 8px 14px}
 }
 @media(prefers-reduced-motion:reduce){
  .glass-demo-label span,.component-code .component-tabs button,.snippet-intro a{transition:none}
