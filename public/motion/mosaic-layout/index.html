@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mosaic Layout</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="motion.js"></script>
+<script defer src="example.js"></script>
+</head>
+<body>
+<div class="demo sequence interactive mosaic">
+  <div class="stage">
+    <div class="field" role="group" aria-label="Choose a tile"></div>
+    <div class="arrangements" role="group" aria-label="Arrangement">
+      <span class="marker" aria-hidden="true"></span>
+      <button type="button" aria-label="Rows" title="Rows">
+        <svg viewBox="0 0 26 20" aria-hidden="true">
+          <rect width="12" height="9" rx="1.8"/><rect x="14" width="5" height="9" rx="1.5"/><rect x="21" width="5" height="9" rx="1.5"/>
+          <rect y="11" width="5" height="9" rx="1.5"/><rect x="7" y="11" width="5" height="9" rx="1.5"/><rect x="14" y="11" width="12" height="9" rx="1.8"/>
+        </svg>
+      </button>
+      <button type="button" aria-label="Grid" title="Grid">
+        <svg viewBox="0 0 26 20" aria-hidden="true">
+          <rect width="7.3" height="9" rx="1.7"/><rect x="9.35" width="7.3" height="9" rx="1.7"/><rect x="18.7" width="7.3" height="9" rx="1.7"/>
+          <rect y="11" width="7.3" height="9" rx="1.7"/><rect x="9.35" y="11" width="7.3" height="9" rx="1.7"/><rect x="18.7" y="11" width="7.3" height="9" rx="1.7"/>
+        </svg>
+      </button>
+      <button type="button" aria-label="Columns" title="Columns">
+        <svg viewBox="0 0 26 20" aria-hidden="true">
+          <rect width="6.5" height="12" rx="1.7"/><rect x="8.5" width="9" height="6" rx="1.7"/><rect x="19.5" width="6.5" height="12" rx="1.7"/>
+          <rect y="14" width="6.5" height="6" rx="1.7"/><rect x="8.5" y="8" width="9" height="12" rx="1.7"/><rect x="19.5" y="14" width="6.5" height="6" rx="1.7"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

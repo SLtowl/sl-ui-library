@@ -1,3 +1,4 @@
+import {enhanceHeader} from '/kit/cde9d5f96f5c608158b5/header.mjs';
 import {HOME,CATALOG,DOCS} from './routes.mjs';
 
 // Shared markup for the home, catalog and docs in the local design.
@@ -18,7 +19,7 @@ const markup = catalogSearch => `<header class="top" id="site-header">
   <a class="brand pill" href="${HOME}" aria-label="SL UI Library, home"><strong>SL UI Library</strong></a>
   <div class="tg-slot"><a class="tg" href="https://t.me/SLtowl" target="_blank" rel="noopener noreferrer" aria-label="Telegram: @SLtowl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.8 20.2 4.5l-3 15-5.1-4.2-3 2.7v-4.5l7.8-5.7-9.3 4.8-4.1-1.8Z"/></svg></a><a class="tg tg-gh" href="https://github.com/SLtowl/sl-ui-library" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="-.5 .75 24 24" aria-hidden="true"><path d="M9 19c-3.8 1-4.1-2.4-6-2.8m12.5 5v-3.5c0-1-.3-1.7-.8-2.2 2.9-.3 5.3-1.4 5.3-5.2 0-1-.3-2-1.1-2.9.3-.8.3-1.9-.1-3.1-1.1-.3-2.8.6-3.4 1.1a13.6 13.6 0 0 0-6.8 0C8 4.9 6.3 4 5.2 4.3c-.4 1.2-.4 2.3-.1 3.1C4.3 8.3 4 9.3 4 10.3c0 3.8 2.4 4.9 5.3 5.2-.5.5-.8 1.2-.8 2.2v3.5"/></svg></a></div>
   ${catalogSearch ? searchMarkup : ''}
-  <nav class="sections pill" aria-label="Sections"><span class="sec-knob" id="secKnob" aria-hidden="true"></span><a data-view="components" href="${CATALOG}">Components</a><a class="sec-link" href="${DOCS}">Docs</a></nav>
+  <nav class="sections pill" aria-label="Sections"><span class="sec-knob" id="secKnob" aria-hidden="true"></span><a data-view="components" href="${CATALOG}">Components</a><a href="/motion/">Motion</a><a class="sec-link" href="${DOCS}">Docs</a></nav>
 </header>`;
 
 export function mountReviewHeader({
@@ -41,27 +42,9 @@ export function mountReviewHeader({
   }
 
   const template = document.createElement('template');
-  template.innerHTML = markup(catalogSearch);
+  template.innerHTML = markup(current==="Components"||current==="Motion");
   const header = template.content.firstElementChild;
-  document.body.prepend(header);
-  const components = header.querySelector('[data-view]');
-  const docsLink = header.querySelector('.sec-link');
-  if (current === 'Components') components.setAttribute('aria-current', 'page');
-  if (current === 'Docs') docsLink.setAttribute('aria-current', 'page');
-  if (onComponents) components.addEventListener('click', onComponents);
-  if (onDocs) docsLink.addEventListener('click', onDocs);
-
-  const marker = header.querySelector('.sec-knob');
-  const alignMarker = () => {
-    const selected = header.querySelector('.sections [aria-current]');
-    marker.style.opacity = selected ? '1' : '0';
-    if (!selected) return;
-    marker.style.width = selected.offsetWidth + 'px';
-    marker.style.transform = `translateX(${selected.offsetLeft}px)`;
-  };
-  document.fonts.ready.then(alignMarker);
-  headerStyles.addEventListener('load', alignMarker, { once: true });
-  addEventListener('resize', alignMarker, { passive: true });
+  document.body.prepend(header); enhanceHeader(header,current);
 
   return header;
 }

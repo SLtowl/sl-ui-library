@@ -1,187 +1,92 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><script src="../../site-shell/legacy-route.js" data-route="ru/docs/"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Установка SL UI Library для Codex и Claude Code</title>
-<meta name="description" content="Установите SL UI Library в Codex или Claude Code, попробуйте стартовый запрос или перенесите компонент в проект на HTML, React или Next.js.">
+<!doctype html><html lang="ru"><head><meta name="color-scheme" content="only light"><style>
+html{color-scheme:only light;background:#fff}
+body,body .sheet{-webkit-user-select:none;user-select:none}
+input,textarea,[contenteditable]:not([contenteditable=false]),
+.card .foot b,#sheet-title,#sheet-code,.docs :is(pre,code){
+ -webkit-user-select:text;user-select:text
+}
+.card .foot b,#sheet-title{cursor:text}
+::selection{background:#dce4ed;color:#2e3b49;text-shadow:none}
+@media (hover:hover) and (pointer:fine) and (forced-colors:none){
+ :root{
+  --site-arrow-cursor:url("/kit/pointer-arrow.svg") 2 2,auto;
+  --site-action-cursor:url("/kit/pointer-action.svg") 2 2,pointer;
+  --site-pressed-cursor:url("/kit/pointer-press.svg") 2 2,pointer;
+  cursor:var(--site-arrow-cursor)
+ }
+
+ :root .art{cursor:var(--site-arrow-cursor)}
+ :root :where(a[href],button:not(:disabled),summary,[role=link],[role=button],[role=tab],[role=option],[role=checkbox],[role=switch],[role=radio],label[for],input:is([type=button],[type=submit],[type=checkbox],[type=radio],[type=color],[type=range]),.art .unit,.art .hit,.find .erase){cursor:var(--site-action-cursor)!important}
+ :root :is(textarea,input:is(:not([type]),[type=text],[type=search],[type=email],[type=url],[type=tel],[type=password],[type=number]),[contenteditable]:not([contenteditable=false]),#sheet-code,#sheet-title,.card .foot b,.docs pre,.docs code){cursor:text}
+ :root .art .control .hit{cursor:grab!important}
+ :root .art .control:is([data-dragging],:active) .hit{cursor:grabbing!important}
+ :root :is(:disabled,[aria-disabled=true]){cursor:not-allowed!important}
+ :root :is([aria-busy=true]:is(button,[role=button]),.example-button[aria-disabled=true]){cursor:progress!important}
+ @media (prefers-reduced-motion:no-preference){
+  :is(a[href],button:not(:disabled),summary,[role=link],[role=button],[role=tab],[role=option],[role=checkbox],[role=switch],[role=radio],label[for],input:is([type=button],[type=submit],[type=checkbox],[type=radio],[type=color],[type=range]),.art .unit,.art .hit,.find .erase):active{--site-action-cursor:var(--site-pressed-cursor)}
+ }
+}
+</style><meta charset="utf-8"><script src="../../site-shell/legacy-route.js" data-route="ru/docs/"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Документация · SL UI Library</title>
+<meta name="description" content="Interactive UI components with HTML, CSS, JavaScript, React and Next.js exports, plus tools for coding agents.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SL UI Library">
-<meta property="og:title" content="SL UI Library Setup for Codex and Claude Code">
-<meta property="og:description" content="Установите SL UI Library в Codex или Claude Code, попробуйте стартовый запрос или перенесите компонент в проект на HTML, React или Next.js.">
+<meta property="og:title" content="Docs · SL UI Library">
+<meta property="og:description" content="Interactive UI components with HTML, CSS, JavaScript, React and Next.js exports, plus tools for coding agents.">
 <meta property="og:url" content="https://sltowl.com/ru/docs/">
 <meta property="og:image" content="https://sltowl.com/assets/social-preview-v1.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="SL UI Library Setup for Codex and Claude Code">
-<meta name="twitter:description" content="Установите SL UI Library в Codex или Claude Code, попробуйте стартовый запрос или перенесите компонент в проект на HTML, React или Next.js.">
+<meta name="twitter:title" content="Docs · SL UI Library">
+<meta name="twitter:description" content="Interactive UI components with HTML, CSS, JavaScript, React and Next.js exports, plus tools for coding agents.">
 <meta name="twitter:image" content="https://sltowl.com/assets/social-preview-v1.jpg">
 <link rel="canonical" href="https://sltowl.com/ru/docs/">
-<link rel="stylesheet" href="../../site-shell/site.css"><link rel="stylesheet" href="../../site-shell/tokens.css"><style>
-body{background:var(--page)}
-/* Hidden parts stay hidden even where a rule sets their display. */
-[hidden]{display:none!important}
-#field{position:fixed;inset:0;z-index:0;width:100%;height:100%}
-.docs{position:relative;z-index:1}
-/* Docs: a sticky outline on the left, one reading column on the right. */
-.docs{display:grid;grid-template-columns:200px minmax(0,720px);justify-content:center;gap:clamp(32px,6vw,88px);width:min(1120px,calc(100vw - 40px));margin:auto;padding:clamp(108px,14vh,136px) 0 120px}
-.toc{position:sticky;top:104px;align-self:start;display:grid;gap:2px}
-.toc b{margin:0 0 8px 12px;font-size:12.5px;font-weight:600;color:var(--muted)}
-.toc a{position:relative;padding:7px 12px;border-radius:var(--radius-pill,999px);font-size:14.5px;color:var(--muted);transition:color .2s var(--out),background .2s var(--out)}
-.toc a:hover{color:var(--ink);background:var(--chip)}
-.toc a[aria-current]{color:var(--accent-text);background:var(--accent-soft)}
-h1{margin:0;font-size:clamp(36px,4.2vw,52px);font-weight:600;line-height:1.05;letter-spacing:-.04em}
-.lead{margin:14px 0 0;max-width:34em;font-size:18px;line-height:1.55;color:var(--muted)}
-/* Three ways in, as cards that jump to their section. */
-.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:34px 0 0}
-.ways a{display:grid;gap:8px;padding:16px 16px 18px;border-radius:var(--radius-card,22px);background:var(--surface);box-shadow:0 0 0 1px var(--line),var(--shadow-1);transition:box-shadow .3s var(--out),transform .3s var(--out)}
-.ways a:hover{transform:translateY(-2px);box-shadow:0 0 0 1px var(--accent-line),var(--shadow-2)}
-.ways i{display:grid;place-items:center;width:36px;height:36px;border-radius:13px;color:var(--accent-text);background:var(--accent-soft)}
-.ways i svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-.ways b{font-size:15.5px;font-weight:600}
-.ways span{font-size:14px;line-height:1.45;color:var(--muted)}
-section{margin-top:72px;scroll-margin-top:110px}
-h2{margin:0;font-size:26px;font-weight:600;letter-spacing:-.025em}
-section>p{margin:8px 0 22px;font-size:16px;line-height:1.6;color:var(--muted)}
-/* The terminal: a light window with the agent tabs in its bar and the command on a prompt line. */
-.term{overflow:hidden;border-radius:var(--radius-panel,24px);background:var(--surface);box-shadow:0 0 0 1px var(--line),var(--shadow-2)}
-.term-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:8px 8px 8px 14px;background:var(--n2);box-shadow:inset 0 -1px 0 var(--line)}
-.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--n6)}
-.tabs{position:relative;display:flex;flex:none;gap:2px;margin-left:8px;padding:3px;border-radius:var(--radius-pill,999px);background:var(--chip)}
-.tab-plate{position:absolute;top:3px;left:0;height:30px;border-radius:var(--radius-pill,999px);background:var(--surface);box-shadow:var(--shadow-1);transition:translate .4s cubic-bezier(.3,1.2,.4,1),width .4s cubic-bezier(.3,1.2,.4,1)}
-.tabs button{position:relative;z-index:1;height:30px;padding:0 12px;border-radius:var(--radius-pill,999px);font-size:13.5px;color:var(--muted);transition:color .2s var(--out),background .2s var(--out),box-shadow .2s var(--out)}
-.tabs button:hover{color:var(--ink)}
-.tabs button[aria-selected=true]{color:var(--ink)}
-.term-action{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;flex:none;gap:6px;width:114px;height:34px;padding:0 10px;text-decoration:none;white-space:nowrap;border-radius:var(--radius-pill,999px);color:var(--accent-ink);background:var(--accent);font-size:13.5px;font-weight:600;transition:background .25s var(--out),transform .25s var(--out)}
-.term-action:hover{background:var(--accent-hi)}
-.term-action:active{transform:scale(.97);transition-duration:.08s}
-.copy svg{display:none;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.copy[data-state=done] svg{display:block}
-.copy[data-state=done] svg path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .45s var(--out) forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-.term-panels{display:grid}
-.term-panels > *{grid-area:1/1;min-width:0}
-#cmdBox[hidden]{display:flex!important;visibility:hidden}
-.term-body{display:flex;gap:12px;padding:20px 22px 22px;font:14px/1.75 'Cascadia Code',ui-monospace,Consolas,monospace;font-variant-ligatures:none}
-.term-body .prompt{color:var(--faint);user-select:none}
-.term-body .cmd{flex:1;min-width:0;overflow-wrap:anywhere;color:var(--ink)}
-.zip{display:flex;align-items:center;padding:20px 22px 22px}
-.zip p{margin:0;font-size:15px;color:var(--muted)}
-.note{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:var(--radius-card,22px);font-size:14px;line-height:1.5;color:var(--muted);background:var(--n2);box-shadow:var(--shadow-1)}
-.note svg{flex:none;width:17px;height:17px;margin-top:1px;fill:none;stroke:var(--faint);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-/* The request, shown the way it looks in a chat with the agent. */
-.chat{display:grid;gap:12px;padding:22px;border-radius:var(--radius-panel,24px);background:var(--n2);box-shadow:inset 0 0 0 1px var(--line)}
-.msg{max-width:84%;padding:13px 16px;border-radius:var(--radius-card,22px);font-size:15.5px;line-height:1.5}
-.msg.you{justify-self:end;border-bottom-right-radius:6px;color:var(--b12);background:var(--accent-soft)}
-.msg.agent{justify-self:start;border-bottom-left-radius:6px;color:var(--ink);background:var(--surface);box-shadow:0 0 0 1px var(--line)}
-.msg small{display:block;margin-bottom:4px;font-size:12.5px;font-weight:600;color:var(--muted)}
-/* Taking a component by hand: numbered steps joined by a thin line. */
-.steps{position:relative;display:grid;gap:4px;margin:0;padding:0;list-style:none;counter-reset:step}
-.steps li{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;padding:0 0 26px;counter-increment:step}
-.steps li::before{content:counter(step);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;font-weight:600;color:var(--accent-text);background:var(--accent-soft);box-shadow:0 0 0 6px var(--page)}
-.steps li:not(:last-child)::after{content:"";position:absolute;left:19.5px;top:44px;bottom:0;width:1px;background:var(--line)}
-.steps b{display:block;margin-top:8px;font-size:16.5px;font-weight:600}
-.steps span{display:block;margin-top:4px;font-size:15px;line-height:1.55;color:var(--muted)}
-/* What each component comes with. */
-.formats{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
-.formats div{padding:16px 16px 18px;border-radius:var(--radius-card,22px);background:var(--surface);box-shadow:0 0 0 1px var(--line)}
-.formats b{display:block;font-size:15.5px;font-weight:600}
-.formats span{display:block;margin-top:5px;font-size:14px;line-height:1.5;color:var(--muted)}
-.formats code{font:12.5px 'Cascadia Code',ui-monospace,Consolas,monospace;font-variant-ligatures:none;color:var(--accent-text)}
-/* Motion. Each block plays once as it comes into view; nothing moves for people who turned motion off. */
-.cmd{position:relative;display:grid}
-.cmd .ghost{visibility:hidden;grid-area:1/1}
-.cmd .typed{position:absolute;inset:0}
-.caret{display:inline-block;width:.55em;height:1.15em;margin-left:1px;vertical-align:-.2em;background:var(--accent);animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.chat .msg{opacity:0;translate:0 10px;scale:.97}
-.chat.in .you{animation:pop .45s var(--out) forwards}
-.chat .typing{display:flex;gap:4px;align-items:center;width:max-content;padding:14px 16px}
-.chat .typing i{width:7px;height:7px;border-radius:50%;background:var(--faint);animation:dot 1s ease-in-out infinite}
-.chat .typing i:nth-child(2){animation-delay:.15s}.chat .typing i:nth-child(3){animation-delay:.3s}
-@keyframes dot{0%,60%,100%{translate:0 0;opacity:.5}30%{translate:0 -4px;opacity:1}}
-.chat .shown{animation:pop .4s var(--out) forwards}
-@keyframes pop{to{opacity:1;translate:0 0;scale:1}}
-.steps li::before{scale:.4;opacity:0}
-.steps li>div{opacity:0;translate:10px 0}
-.steps li:not(:last-child)::after{transform-origin:top;scale:1 0}
-.steps.in li::before{animation:pop .45s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:calc(var(--i) * .35s)}
-.steps.in li>div{animation:pop .45s var(--out) forwards;animation-delay:calc(var(--i) * .35s + .08s)}
-.steps.in li:not(:last-child)::after{animation:grow .4s var(--out) forwards;animation-delay:calc(var(--i) * .35s + .2s)}
-@keyframes grow{to{scale:1 1}}
-.formats div{opacity:0;translate:0 14px}
-.formats.in div{animation:pop .5s var(--out) forwards;animation-delay:calc(var(--i) * .07s)}
-.ways i *{transition:translate .35s var(--out),scale .35s var(--out)}
-.ways a:hover .w-caret{animation:blink .8s steps(1) infinite}
-.ways a:hover .w-bubble{animation:hop .5s cubic-bezier(.3,1.6,.5,1)}
-.ways a:hover .w-front{translate:2px 2px}
-@keyframes hop{40%{translate:0 -2px}}
-.ways i svg *{transform-box:fill-box;transform-origin:center}
-@media(prefers-reduced-motion:reduce){.chat .msg,.steps li::before,.steps li>div,.formats div{opacity:1;translate:0 0;scale:1;animation:none!important;transition:none!important}.chat .typing{display:none}.steps li:not(:last-child)::after{scale:1 1;animation:none!important;transition:none!important}.caret{animation:none}}
-@media(max-width:900px){.docs{grid-template-columns:minmax(0,1fr)}.toc{display:none}.ways{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){.tabs{margin-left:0}.dots{display:none}.term-body,.zip{padding:16px}}
-@media(max-width:420px){.term-bar{gap:6px;padding:8px}.tabs button{padding-inline:7px;font-size:12px}.term-action{width:102px;font-size:12px}}
-::selection{background:#dce4ed;color:#2e3b49;text-shadow:none}
-/* Going to the catalog: the same drop as the home page. */
-body>:not(#field):not(.top),.top,#field{transition:transform .42s cubic-bezier(.6,0,.85,.3),opacity .32s cubic-bezier(.6,0,.85,.3) .08s}
-html.going body>:not(#field):not(.top){transform:translateY(16vh) scale(.78);opacity:0}
-html.going .top{transform:translateY(-40px);opacity:0}
-html.going #field{opacity:0}
-/* Arriving from another section: the page builds itself in, piece by piece, and settles without a bounce. */
-@keyframes in-rise{from{opacity:0;translate:0 34px}}
-@keyframes in-left{from{opacity:0;translate:-40px 0}}
-@keyframes in-right{from{opacity:0;translate:40px 0}}
-@keyframes in-fade{from{opacity:0}}
-html.enter{--in:cubic-bezier(.22,1,.36,1)}
-html.enter #field{animation:in-fade .9s ease-out both}
-html.enter .top-in>*{animation:in-left .7s var(--in) both}
-html.enter .top-in>:nth-child(2){animation-delay:.07s}
-html.enter .top-in>:last-child{animation-name:in-right;animation-delay:.12s}
-html.enter .toc{animation:in-left .7s var(--in) .22s both}
-html.enter main>h1{animation:in-rise .75s var(--in) .14s both}
-html.enter main>.lead{animation:in-rise .75s var(--in) .22s both}
-html.enter .ways a{animation:in-rise .75s var(--in) calc(.3s + var(--w) * 80ms) both}
-html.enter .ways a:nth-child(1){--w:0}html.enter .ways a:nth-child(2){--w:1}html.enter .ways a:nth-child(3){--w:2}
-html.enter main>section:first-of-type{animation:in-rise .8s var(--in) .56s both}
-</style><script src="../../site-shell/docs-entry.js"></script><script type="module" src="../../analytics/site-analytics.mjs"></script><link rel="stylesheet" href="../../site-shell/review-header.css" data-review-header><link rel="icon" href="/favicon.ico?v=20261125" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261125"><link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=20261125"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261125"><!-- article-assets:start --><link rel="stylesheet" href="/articles/articles.css"><link rel="alternate" hreflang="en" href="https://sltowl.com/docs/"><link rel="alternate" hreflang="ru" href="https://sltowl.com/ru/docs/"><link rel="alternate" hreflang="x-default" href="https://sltowl.com/docs/"><!-- article-assets:end --></head><body data-journey="docs" data-enhance-docs>
-<canvas id="field" aria-hidden="true"></canvas>
-<div class="docs push">
-  <nav class="toc" aria-label="On this page"><b>На этой странице</b><a href="#agent">Подключите агента</a><a href="#ask">Попросите компонент</a><a href="#hand">Перенесите вручную</a><a href="#formats">Что входит в пакет</a></nav>
-  <main>
-    <!-- article-language:start --><div class="reading-tools docs-tools"><span></span><nav class="language" aria-label="Язык статьи"><span class="language-plate" aria-hidden="true"></span><a href="/docs/" lang="en" hreflang="en" data-language="en" aria-label="Read in English">EN</a><a href="/ru/docs/" lang="ru" hreflang="ru" data-language="ru" aria-label="Читать по-русски" aria-current="page">RU</a></nav></div><!-- article-language:end --><h1>Документация</h1>
-    <p class="lead">Используйте 529 компонентов через AI-агента или переносите код в проект вручную</p>
-    <div class="ways">
-      <a href="#agent"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17.5 9.5 12 4 6.5"/><path class="w-caret" d="M12 18h8"/></svg></i><b>Подключите агента</b><span>Команда для Claude Code или Codex</span></a>
-      <a href="#ask"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path class="w-bubble" d="M4.5 7A2.5 2.5 0 0 1 7 4.5h10A2.5 2.5 0 0 1 19.5 7v7.5A2.5 2.5 0 0 1 17 17h-6.5l-4.2 3.1a.5.5 0 0 1-.8-.4V17H7a2.5 2.5 0 0 1-2.5-2.5Z"/></svg></i><b>Опишите своими словами</b><span>Назовите компонент и опишите его внешний вид</span></a>
-      <a href="#hand"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="w-front" x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 5.5V5A1.5 1.5 0 0 0 14 3.5H6A2.5 2.5 0 0 0 3.5 6v8A1.5 1.5 0 0 0 5 15.5h.5"/></svg></i><b>Перенесите вручную</b><span>Откройте код, скопируйте файлы или скачайте ZIP</span></a>
-    </div>
+<link rel="stylesheet" href="../../site-shell/site.css"><link rel="stylesheet" href="../../site-shell/tokens.css"><script src="../../site-shell/docs-entry.js"></script><script type="module" src="../../analytics/site-analytics.mjs"></script><link rel="stylesheet" href="../../site-shell/review-header.css" data-review-header><link rel="icon" href="/favicon.ico?v=20261125" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261125"><link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=20261125"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261125"><!-- article-assets:start --><link rel="stylesheet" href="/articles/articles.css"><link rel="alternate" hreflang="en" href="https://sltowl.com/docs/"><link rel="alternate" hreflang="ru" href="https://sltowl.com/ru/docs/"><link rel="alternate" hreflang="x-default" href="https://sltowl.com/docs/"><!-- article-assets:end --><link rel="stylesheet" href="/kit/cde9d5f96f5c608158b5/interface.css"><link rel="stylesheet" href="/kit/cde9d5f96f5c608158b5/lui.css"><link rel="modulepreload" href="/kit/cde9d5f96f5c608158b5/timing.mjs"><link rel="modulepreload" href="/kit/cde9d5f96f5c608158b5/entry.mjs"><link rel="modulepreload" href="/kit/cde9d5f96f5c608158b5/lui.mjs"><link rel="modulepreload" href="/kit/cde9d5f96f5c608158b5/destinations.mjs"><script type="module" blocking="render" src="/kit/cde9d5f96f5c608158b5/position.mjs"></script><script type="module" src="/kit/cde9d5f96f5c608158b5/navigation.mjs"></script><link rel="stylesheet" href="/kit/cde9d5f96f5c608158b5/reading.css"><link rel="modulepreload" href="/kit/cde9d5f96f5c608158b5/header.mjs"><link rel="modulepreload" href="/site-shell/review-header.mjs"><link rel="modulepreload" href="/kit/cde9d5f96f5c608158b5/reading.mjs"><link rel="modulepreload" href="/kit/cde9d5f96f5c608158b5/reading-motion.mjs"><link rel="modulepreload" href="/articles/language.mjs"><link rel="modulepreload" href="/articles/runtime.mjs"><script type="module" blocking="render" data-kit-entrypoint src="/articles/docs-enhancement.mjs"></script><link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/instrument-sans-variable.woff2"><style data-kit-font>@font-face{font-family:"Instrument Sans";src:url("/assets/instrument-sans-variable.woff2") format("woff2");font-weight:400 700;font-display:swap}</style><script type="module" src="/kit/cde9d5f96f5c608158b5/pointer.mjs"></script></head><body data-journey="docs" data-enhance-docs><a class="skip-link" href="#reading">К содержанию</a>
 
-    <section id="agent"><h2>Подключите агента</h2><p>Аккаунт библиотеки и официальный маркетплейс не нужны. Выполните команду, затем начните новую задачу</p>
+<div class="docs" data-guide="start">
+  <aside class="guide-rail"><button type="button" class="guide-menu" aria-controls="guide-outline" aria-expanded="false"><svg class="guide-icon icon-list" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></svg>На этой странице<svg class="guide-icon icon-down" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><nav class="toc" id="guide-outline" aria-label="На этой странице"><b>На этой странице</b><a href="#agent" aria-current="true"><svg class="guide-icon icon-agent" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8l4 4-4 4m6 0h4M5 4h14a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Z"/></svg>Установка плагина</a><a href="#ask"><svg class="guide-icon icon-ask" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10h8m-8 4h4M7 4h10q4 0 4 4v6q0 4-4 4H9l-5 3v-4q-1-1-1-3V8q0-4 4-4Z"/></svg>Пример запроса</a><a href="#hand"><svg class="guide-icon icon-hand" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6V5q0-2-2-2H6q-3 0-3 3v7q0 2 2 2h1m5-7h7q3 0 3 3v7q0 3-3 3h-7q-3 0-3-3v-7q0-3 3-3Z"/></svg>Установка вручную</a><a href="#formats"><svg class="guide-icon icon-formats" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5m-9 5v10M8 4.3l9 5"/></svg>Форматы экспорта</a><a href="#articles"><svg class="guide-icon icon-articles" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11q2 0 2 2v12a2 2 0 0 0 4 0V9h-4M5 4q-2 0-2 2v11a3 3 0 0 0 3 3h14M7 8h7m-7 4h7m-7 4h4"/></svg>Статьи</a></nav><div class="guide-language"><button type="button" class="language-button" popovertarget="guide-languages" aria-controls="guide-languages" aria-expanded="false"><svg class="guide-icon icon-globe" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 0 1 19 0ZM2.5 12h19M12 2.5c-5.6 5.5-5.6 13.5 0 19 5.6-5.5 5.6-13.5 0-19Z"/></svg>Язык<svg class="guide-icon icon-down" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><nav class="language" id="guide-languages" popover="auto" aria-label="Язык статьи"><a href="/docs/" lang="en" hreflang="en" data-language="en" aria-label="Read in English">English<svg class="guide-icon icon-tick" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 10 18 20 6.5"/></svg></a><a href="/ru/docs/" lang="ru" hreflang="ru" data-language="ru" aria-label="Читать по-русски" aria-current="page">Русский<svg class="guide-icon icon-tick" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 10 18 20 6.5"/></svg></a></nav></div></aside>
+  <main id="reading" tabindex="-1">
+    <!-- article-language:start --><!-- article-language:end --><div class="guide-cover"><div><h1>Документация</h1>
+    <p class="lead">Используйте 529 компонентов и 133 анимации с ИИ‑агентом или скопируйте код</p></div><span class="book-art" aria-hidden="true"><span class="guide-lui" data-lui-slot><img src="/kit/lui.svg" alt=""></span><img class="open-book" src="/kit/book.svg" alt=""></span></div>
+
+    <section id="agent"><h2>Подключите агента</h2><p>Для проверки локальной версии с Motion скачайте ZIP. Команды в терминале устанавливают публичную версию.</p>
       <div class="term">
-        <div class="term-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <div class="tabs" role="tablist" aria-label="Agent"><span class="tab-plate" aria-hidden="true"></span><button type="button" role="tab" data-t="claude" aria-selected="true">Claude Code</button><button type="button" role="tab" data-t="codex" aria-selected="false">Codex</button><button type="button" role="tab" data-t="zip" aria-selected="false">ZIP</button></div>
-          <button class="term-action copy" type="button" id="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.8 10 18 19 7"/></svg><span id="copyText">Copy</span></button>
-          <a class="term-action" id="download-zip" href="../../downloads/sl-ui-library-plugin.zip" download hidden>Download ZIP</a>
+        <div class="term-bar"><svg class="guide-icon icon-agent" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8l4 4-4 4m6 0h4M5 4h14a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Z"/></svg>
+          <div class="tabs" role="tablist" aria-label="Способ установки"><span class="tab-plate" aria-hidden="true"></span><button type="button" role="tab" data-t="claude" id="tab-claude" aria-controls="cmdBox" aria-selected="true">Claude Code</button><button type="button" role="tab" data-t="codex" id="tab-codex" aria-controls="cmdBox" aria-selected="false">Codex</button><button type="button" role="tab" data-t="zip" id="tab-zip" aria-controls="zipBox" aria-selected="false">ZIP</button></div>
+          <div class="agent-actions"><button class="term-action copy" type="button" id="copy"><svg class="copy-mark" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path class="page-back" d="M15 5.5v-.6A2.4 2.4 0 0 0 12.6 2.5H5A2.5 2.5 0 0 0 2.5 5v7.6A2.4 2.4 0 0 0 4.9 15h.6"/><rect class="page-front" x="8.5" y="8.5" width="13" height="13" rx="2.7"/><path class="copy-tick" pathLength="1" stroke-width="2.4" d="m4.5 12.1 5.1 5.1L20 6.8"/></svg><span class="copy-words"><span aria-hidden="true">Копировать</span><span aria-hidden="true">Скопировано</span><span id="copyText" aria-live="polite">Copy</span></span></button>
+          <a class="term-action" id="download-zip" href="../../downloads/sl-ui-library-plugin.zip" download hidden><svg class="guide-icon icon-download" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M3 15v3q0 3 3 3h12q3 0 3-3v-3"/></svg><span>Скачать ZIP</span></a></div>
         </div>
         <div class="term-panels">
-          <div class="term-body" id="cmdBox"><span class="prompt" aria-hidden="true">$</span><code class="cmd"><span class="ghost" id="ghost-claude" aria-hidden="true"></span><span class="ghost" id="ghost-codex" aria-hidden="true"></span><span class="typed" id="cmd"></span></code></div>
-          <div class="zip" id="zipBox" hidden><p>Загрузите ZIP в Claude через Customize, затем Plugins</p></div>
+          <div class="term-body" id="cmdBox" role="tabpanel" tabindex="0"><span class="prompt" aria-hidden="true">$</span><code class="cmd"><span class="ghost" id="ghost-claude" aria-hidden="true"></span><span class="ghost" id="ghost-codex" aria-hidden="true"></span><span class="typed" id="cmd"></span><i class="command-caret" aria-hidden="true"></i></code></div>
+          <div class="zip" id="zipBox" role="tabpanel" aria-labelledby="tab-zip" hidden><p>Загрузите ZIP в Claude через Customize, затем Plugins</p></div>
         </div>
       </div>
       <p class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.75"/><path d="M12 11v5M12 8h.01"/></svg><span id="note"></span></p>
     </section>
 
-    <section id="ask"><h2>Попросите компонент</h2><p>После установки начните новую задачу и опишите, что нужно. Агент подберёт компонент и адаптирует его под ваш дизайн</p>
-      <div class="chat">
+    <section id="ask"><h2>Попросите компонент</h2><p>Опишите нужный компонент. Чтобы анимировать существующий элемент, уточните, что и когда должно двигаться.</p>
+      <div class="chat" role="group" aria-label="Пример диалога">
         <div class="msg you">Добавь кнопку Like из SL UI Library. Используй фиолетовый фон и светлый текст, сохрани анимацию и управление с клавиатуры.</div>
         <div class="msg agent typing" aria-hidden="true"><i></i><i></i><i></i></div>
-        <div class="msg agent reply" hidden><small>Agent</small>Добавлена кнопка Like с фиолетовой палитрой. Анимация сердца и работа с клавиатурой сохранены.</div>
+        <div class="msg agent reply" hidden><small>Агент</small>Добавлена кнопка Like с фиолетовой палитрой. Анимация сердца и работа с клавиатурой сохранены.</div>
       </div>
     </section>
 
-    <section id="hand"><h2>Перенесите вручную</h2><p>Любой компонент можно использовать без агента</p>
+    <section id="hand"><span class="lui-ledge" data-lui-slot aria-hidden="true"></span><h2>Добавьте компонент вручную</h2><p>Любой компонент можно использовать без агента</p>
       <ol class="steps">
         <li><div><b>Найдите компонент</b><span>Ищите по названию или просматривайте категории каталога</span></div></li>
         <li><div><b>Попробуйте</b><span>Нажимайте, вводите текст и меняйте палитры. Перед вами настоящий компонент</span></div></li>
         <li><div><b>Заберите код</b><span>Нажмите Open code, чтобы скопировать файл, или скачайте ZIP со всем пакетом</span></div></li>
-      </ol>
+      </ol><div class="guide-links"><a href="/catalog/"><svg aria-hidden="true" class="kit-symbol symbol-components" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+    <path class="layer-top" d="M10.85 2.8a2.65 2.65 0 0 1 2.3 0l7.73 3.75a.94.94 0 0 1 0 1.7L13.15 12a2.65 2.65 0 0 1-2.3 0L3.12 8.25a.94.94 0 0 1 0-1.7Z" fill="currentColor" fill-opacity=".1"/>
+    <path d="m2.6 12.1 8.24 4a2.65 2.65 0 0 0 2.32 0l8.24-4"/>
+    <path class="layer-base" d="m2.6 16.5 8.24 4a2.65 2.65 0 0 0 2.32 0l8.24-4"/></svg>Компоненты</a><a href="/motion/"><svg aria-hidden="true" class="kit-symbol symbol-motion" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+    <g fill="currentColor" stroke="none">
+      <circle cx="6.4" cy="12" r="6.4" opacity=".21"/>
+      <circle cx="11.9" cy="12" r="6.4" opacity=".44"/>
+      <circle cx="17.4" cy="12" r="6.4"/>
+    </g></svg>Анимации</a></div>
     </section>
 
-    <section id="formats"><h2>Что входит в пакет</h2><p>Обычный экспорт содержит самостоятельные файлы без зависимостей выполнения</p>
+    <section id="formats"><h2>Форматы экспорта</h2><p>Выберите нужный файл в Open code или скачайте весь ZIP-архив.</p>
       <div class="formats">
         <div><b>HTML</b><span>Разметка, готовая к переносу. <code>index.html</code></span></div>
         <div><b>CSS</b><span>Изолированные стили с настройками палитры и движения</span></div>
@@ -190,6 +95,45 @@ html.enter main>section:first-of-type{animation:in-rise .8s var(--in) .56s both}
         <div><b>Next.js</b><span>Пример страницы для App Router. <code>next-page.jsx</code></span></div>
       </div>
     </section>
-  <!-- article-links:start --><section id="articles" class="article-list"><h2>Статьи</h2><p>Практические разборы с настоящими компонентами библиотеки.</p><a href="/ru/docs/articles/button-states/"><strong>Состояния кнопки: наведение, фокус, загрузка, успех и ошибка</strong><span>Как продумать состояния кнопки: интерактивный пример, клавиатурный фокус, ожидание ответа и понятная обратная связь.</span></a><a href="/ru/docs/articles/animated-buttons/"><strong>Анимированные кнопки на HTML, CSS и JavaScript</strong><span>Как сделать осмысленную анимацию кнопки: CSS-переходы, управление состояниями, обратимое движение и режим reduced motion.</span></a><a href="/ru/docs/articles/ai-ui-components/"><strong>Как добавлять UI-компоненты в проект через нейросеть</strong><span>Как поставить AI-агенту понятную задачу, выбрать готовый UI-компонент, сохранить его исходники и проверить результат в проекте.</span></a><a href="/ru/docs/articles/customize-ui-components/"><strong>Как настроить готовый UI-компонент под свой дизайн</strong><span>Адаптация UI-компонента через цвета, типографику, интервалы и проверку состояний с сохранением поведения и доступности.</span></a><a href="/ru/docs/articles/toggle-checkbox-button/"><strong>Переключатель, чекбокс или кнопка: что выбрать?</strong><span>Как выбрать switch, чекбокс, кнопку с выбранным состоянием или обычную кнопку по задаче и ожидаемому поведению.</span></a><a href="/ru/docs/articles/password-inputs/"><strong>Поле пароля: показ текста, требования и понятная проверка</strong><span>Как оформить показ пароля, список требований и проверку поля. Два настоящих Glass-компонента с объяснением возможностей и ограничений.</span></a><a href="/ru/docs/articles/file-upload-feedback/"><strong>Загрузка файлов: выбор, прогресс и отмена</strong><span>Как разделить выбор файлов и загрузку: список вложений, честный прогресс, понятная отмена и подключение настоящей операции.</span></a><a href="/ru/docs/articles/sliders-and-number-inputs/"><strong>Слайдер с числовым полем на HTML и JavaScript</strong><span>Как связать слайдер и числовое поле: общие границы и шаг, пустой черновик, точный ввод и клавиатура. Живой пример и проверяемый HTML и JavaScript.</span></a><a href="/ru/docs/articles/dropdown-menu-keyboard/"><strong>Выпадающее меню: действия, выбор и клавиатура</strong><span>Как проверить меню действий и сортировки: фокус, выбранные пункты, недоступные команды, закрытие и подключение настоящих операций.</span></a><a href="/ru/docs/articles/tabs-and-page-navigation/"><strong>Вкладки и навигация: переключать содержимое или перемещаться по нему</strong><span>Чем отличаются вкладки, оглавление и ссылки на страницы. Настоящие примеры с проверкой клавиатуры, выбранного состояния и reduced motion.</span></a><a href="/ru/docs/articles/numeric-input-validation/"><strong>Проверка числовых полей для сумм и размеров</strong><span>Как сохранить редактируемый ввод, хранить сумму в копейках или центах и проверять обе стороны при фиксированных пропорциях. Примеры Amount и Dimensions.</span></a><a href="/ru/docs/articles/input-labels-placeholders/"><strong>Подписи полей, плейсхолдеры и подсказки в веб-формах</strong><span>Как оставить подпись видимой, показать пример в плейсхолдере и связать подсказку или ошибку с полем. Примеры Link и Inline validation.</span></a><a href="/ru/docs/articles/dialog-popover-focus/"><strong>Как выбрать диалог или поповер и настроить фокус</strong><span>Сравни модальный диалог и поповер у кнопки. Куда переводить фокус при открытии, что делает Tab и куда возвращаться после закрытия.</span></a><a href="/ru/docs/articles/skeleton-empty-states/"><strong>Скелетон загрузки, пустое состояние и ошибка запроса</strong><span>Когда показывать скелетон, что предложить в пустом списке и как сообщить об ошибке запроса. Два примера Glass с пояснением состояний.</span></a><a href="/ru/docs/articles/undo-status-feedback/"><strong>Когда показать отмену действия, а когда оставить баннер</strong><span>Как показать отмену удаления, сохранить возможность восстановления и оформить уведомление о работе сервиса. Примеры Undo и Maintenance.</span></a><a href="/ru/docs/articles/typography-sliders/"><strong>Ползунки размера шрифта и межстрочного интервала: читаемое превью</strong><span>Настраивай настоящий текст с помощью Font size и Line height: пиксели, относительный интервал, переносы строк и проверка увеличения страницы.</span></a><a href="/ru/docs/articles/removable-filter-chips/"><strong>Удаляемые чипы фильтров: условия, фокус и результаты</strong><span>Добавляй, редактируй и удаляй структурированные условия. Сравни чипы с фильтрами-чекбоксами, определи логику И и сохрани понятные счётчики и фокус.</span></a><a href="/ru/docs/articles/command-palette-search/"><strong>Поиск в палитре команд: найти действие без знания сочетаний клавиш</strong><span>Настрой поиск быстрых действий, понятный выбор клавиатурой и состояние без результатов. Раздели выбор команды и выполнение настоящей операции.</span></a><a href="/ru/docs/articles/pagination-controls/"><strong>Пагинация: текущая страница, границы списка и история переходов</strong><span>Согласуй номера страниц, Previous и Next с видимыми строками. Обработай границы и фильтры, отличай пагинацию списка от локальной истории посещений.</span></a><a href="/ru/docs/articles/archive-confirmation-undo/"><strong>Подтверждение архивации: когда спросить, а когда предложить Undo</strong><span>Выбирай подтверждение или восстановление по последствиям. Попробуй Archive draft, Keep draft и Undo archive и свяжи решение с настоящей операцией.</span></a><a class="all-articles" href="/ru/docs/articles/">Все статьи</a></section><!-- article-links:end --></main>
+  <!-- article-links:start --><section id="articles" class="article-list"><span class="lui-ledge" data-lui-slot aria-hidden="true"></span><h2>Статьи</h2><p>Практические разборы с настоящими компонентами библиотеки.</p><a href="/ru/docs/articles/button-states/"><i aria-hidden="true"><svg class="guide-icon icon-button-states" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 10l4.5 11 1.6-4.9L21 14.5ZM10 2v3M4 4l2 2m-4 4h3m1 4-2 2M14 6l2-2"/></svg></i><div><strong>Состояния кнопки: наведение, фокус, загрузка, успех и ошибка</strong><span>Как продумать состояния кнопки: интерактивный пример, клавиатурный фокус, ожидание ответа и понятная обратная связь.</span></div><svg class="guide-icon icon-next" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a href="/ru/docs/articles/animated-buttons/"><i aria-hidden="true"><svg class="guide-icon icon-animated-buttons" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m11 3 2.4 6.6L20 12l-6.6 2.4L11 21l-2.4-6.6L2 12l6.6-2.4Zm8 0v4m-2-2h4"/></svg></i><div><strong>Анимированные кнопки на HTML, CSS и JavaScript</strong><span>Как сделать осмысленную анимацию кнопки: CSS-переходы, управление состояниями, обратимое движение и режим reduced motion.</span></div><svg class="guide-icon icon-next" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a href="/ru/docs/articles/ai-ui-components/"><i aria-hidden="true"><svg class="guide-icon icon-ai-ui-components" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8l4 4-4 4m6 0h4M5 4h14a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Z"/></svg></i><div><strong>Как добавлять UI-компоненты в проект через нейросеть</strong><span>Как поставить AI-агенту понятную задачу, выбрать готовый UI-компонент, сохранить его исходники и проверить результат в проекте.</span></div><svg class="guide-icon icon-next" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a href="/ru/docs/articles/customize-ui-components/"><i aria-hidden="true"><svg class="guide-icon icon-customize-ui-components" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h4m6 0h10M2 17h10m6 0h4M12 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM18 17a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg></i><div><strong>Как настроить готовый UI-компонент под свой дизайн</strong><span>Адаптация UI-компонента через цвета, типографику, интервалы и проверку состояний с сохранением поведения и доступности.</span></div><svg class="guide-icon icon-next" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a href="/ru/docs/articles/toggle-checkbox-button/"><i aria-hidden="true"><svg class="guide-icon icon-toggle-checkbox-button" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5h8a6.5 6.5 0 0 1 0 13H8a6.5 6.5 0 1 1 0-13Z M19 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg></i><div><strong>Переключатель, чекбокс или кнопка: что выбрать?</strong><span>Как выбрать switch, чекбокс, кнопку с выбранным состоянием или обычную кнопку по задаче и ожидаемому поведению.</span></div><svg class="guide-icon icon-next" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="all-articles" href="/ru/docs/articles/">Все статьи</a></section><!-- article-links:end --></main>
 </div>
-<script type="module" src="/articles/docs-enhancement.mjs"></script></body></html>
+<template id="lui-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 90" fill="none" role="img">
+  <title>Lui, the SL UI Library mascot</title>
+  <defs>
+    <radialGradient id="sl-peek-suit" cx=".35" cy=".12" r=".84">
+      <stop stop-color="#4689ff"/><stop offset=".48" stop-color="#184aff"/><stop offset=".88" stop-color="#112fd8"/><stop offset="1" stop-color="#091b9d"/>
+    </radialGradient>
+    <radialGradient id="sl-peek-mitt" cx=".4" cy=".16" r=".88">
+      <stop stop-color="#72aaff"/><stop offset=".5" stop-color="#356bff"/><stop offset="1" stop-color="#1339db"/>
+    </radialGradient>
+    <clipPath id="sl-peek-hideaway"><path d="M-10 -30H110V70H67Q50 83 33 70H-10Z"/></clipPath>
+    <g id="sl-peek-finger">
+      <path d="M-10 1C-10 -6 -5 -10 0 -10S10 -6 10 1V4C10 7.6 7.2 9.7 3.5 8.2Q0 10.8 -3.5 8.2C-7.2 9.7 -10 7.6 -10 4Z" fill="url(#sl-peek-mitt)" stroke="none"/>
+      <path d="M-3.5 8Q-3.8 6 -3.4 4M3.5 8Q3.8 6 3.4 4" stroke="#0b2399" stroke-width="1.3" stroke-linecap="round" opacity=".56"/>
+    </g>
+  </defs>
+  <g class="peek" data-mascot="Lui">
+    <g clip-path="url(#sl-peek-hideaway)">
+      <g class="head">
+        <path d="M15 65C15 38 26 22 50 22S85 38 85 65V94H15Z" fill="url(#sl-peek-suit)"/>
+        <path d="M23 42C28 30 39 25 51 25" stroke="#b3ddff" stroke-width="2" opacity=".5" stroke-linecap="round"/>
+        <g class="look">
+          <g transform="translate(36 47)">
+            <g class="lid"><ellipse rx="11.6" ry="13.85" fill="white"/>
+              <g class="pupil"><ellipse rx="6.4" ry="8.7" fill="#101833"/><circle cx="1.9" cy="-3.6" r="2.45" fill="white"/></g>
+            </g>
+          </g>
+          <g transform="translate(64 47)">
+            <g class="lid"><ellipse rx="11.6" ry="13.85" fill="white"/>
+              <g class="pupil"><ellipse rx="6.4" ry="8.7" fill="#101833"/><circle cx="1.9" cy="-3.6" r="2.45" fill="white"/></g>
+            </g>
+          </g>
+          <path class="laugh" d="M29 49Q36 38 43 49 M57 49Q64 38 71 49" stroke="white" fill="none" stroke-linecap="round" stroke-width="4.7" opacity="0"/>
+        </g>
+      </g>
+    </g>
+    <use href="#sl-peek-finger" transform="translate(26.5 69) rotate(-10) scale(.94)"/>
+    <use href="#sl-peek-finger" transform="translate(73.5 69) rotate(10) scale(.94)"/>
+  </g>
+</svg>
+</template></body></html>

@@ -1,3 +1,4 @@
+import {inflateRawSync} from 'node:zlib';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile, mkdtemp, mkdir, writeFile, access} from 'node:fs/promises';
@@ -22,13 +23,13 @@ test('portable and host manifests identify the same self-contained plugin', asyn
  assert.equal(marketplace.name, 'sl-ui-library');
  await assert.rejects(() => access(new URL('.agents/plugins/marketplace.json', root)), {code:'ENOENT'});
  const readme = await readFile(new URL('README.md', root), 'utf8');
- for (const command of ['claude plugin marketplace add SLtowl/sl-ui-library && claude plugin install sl-ui-library@sl-ui-library', 'codex plugin marketplace add SLtowl/sl-ui-library && codex plugin add sl-ui-library@sl-ui-library']) assert.ok(readme.includes(command));
+ for (const command of ['claude plugin marketplace add SLtowl/sl-ui-library && claude plugin install sl-ui-library@sl-ui-library', 'codex plugin marketplace add SLtowl/sl-ui-library && codex plugin add sl-ui-library@sl-ui-library']) assert.ok(readme.includes(command.replace(' && ', '\n')));
  assert.equal(marketplace.plugins[0].source, './plugins/' + portable.name);
  assert.ok(marketplace.plugins[0].description.includes(portable.homepage));
  const skill = await readFile(new URL('plugins/sl-ui-library/skills/use-sl-ui/SKILL.md', root), 'utf8');
  for (const requirement of ['Required source gate', 'SHA-256', 'needs-review', 'similar reconstruction']) assert.ok(skill.includes(requirement), requirement);
  const files = await pluginFiles();
- for (const name of ['skills/use-sl-ui/SKILL.md','scripts/library.mjs','scripts/updates.mjs','scripts/integration.mjs','scripts/integration-guide.md','assets/catalog.json','assets/source-bundle.json','assets/update-policy.json']) assert.ok(files.has(name), name);
+ for (const name of ['skills/use-sl-ui/SKILL.md','scripts/library.mjs','scripts/updates.mjs','scripts/integration.mjs','scripts/integration-guide.md','assets/catalog.json','assets/source-bundle.json','assets/update-policy.json','assets/motion.json','assets/motion-source-bundle.json','scripts/components.mjs']) assert.ok(files.has(name), name);
  assert.equal(JSON.parse(files.get('assets/update-policy.json')).published, false);
  assert.ok(!files.has('.mcp.json') && !files.has('hooks/hooks.json'));
 });
@@ -40,13 +41,16 @@ test('downloadable plugin contains only exact package files and runs after extra
  const names = new Set();
  let offset = 0;
  while (bytes.readUInt32LE(offset) === 0x04034b50) {
-  assert.equal(bytes.readUInt16LE(offset + 8), 0);
+  const method = bytes.readUInt16LE(offset + 8);
+  assert.ok(method === 0 || method === 8);
   const size = bytes.readUInt32LE(offset + 18), length = bytes.readUInt16LE(offset + 26), extra = bytes.readUInt16LE(offset + 28);
   const name = bytes.subarray(offset + 30, offset + 30 + length).toString();
   assert.ok(expected.has(name) && !names.has(name), name);
   assert.ok(!name.startsWith('/') && !name.includes('..') && !name.includes('\\\\'));
   names.add(name);
-  const start = offset + 30 + length + extra, content = bytes.subarray(start, start + size);
+  const start = offset + 30 + length + extra, stored = bytes.subarray(start, start + size);
+  const content = method === 8 ? inflateRawSync(stored) : stored;
+  assert.equal(content.length, bytes.readUInt32LE(offset + 22));
   assert.deepEqual(content, expected.get(name), name);
   const destination = join(plugin, name);
   await mkdir(dirname(destination), {recursive:true});

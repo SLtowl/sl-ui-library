@@ -22,8 +22,8 @@ test('patch metadata is consistent without losing the complete catalog',async()=
  for(const file of ['plugins/sl-ui-library/plugin.json','plugins/sl-ui-library/.claude-plugin/plugin.json','plugins/sl-ui-library/.codex-plugin/plugin.json'])assert.equal((await json(file)).version,pkg.version,file);
 });
 test('README and integration guide explain complete source-preserving exports',async()=>{
- const readme=await text('README.md');five(readme.split('\n')[2],'README opening');
- for(const file of ['README.md','docs/integration.md','plugins/sl-ui-library/skills/use-sl-ui/SKILL.md']){
+ const readme=await text('README.md');five(readme.split('\n').find(line=>line.startsWith('[**Components**]')),'README Components');
+ for(const file of ['docs/releases/v1.4.0.md','docs/integration.md','plugins/sl-ui-library/skills/use-sl-ui/SKILL.md']){
   const value=await text(file);for(const name of ['Component.jsx','NextClient.jsx','react-controller.mjs','react-font.mjs'])assert.ok(value.includes(name),file+' must explain '+name);
   assert.ok(/client[- ](?:only|widget)/i.test(value),file+' must disclose client-widget rendering');
  }
@@ -33,8 +33,15 @@ test('website discovery metadata and help mention React and Next.js',async()=>{
  for(const file of ['index.html','catalog.html','docs.html','intro.html','category.html','component.html','showcase.html','studio-motion.html']){
   const html=await text('public/'+file);
   for(const key of ['og:description','twitter:description'])five(html.match(new RegExp('<meta (?:property|name)="'+key+'" content="([^"]+)"'))?.[1]||'',file+' '+key);
-  if(['catalog.html','intro.html','category.html'].includes(file)){
-   const help=(file==='catalog.html'?html.match(/<dialog\b[^>]*id="help"[\s\S]*?<\/dialog>/):html.match(/<dialog\b[\s\S]*?<\/dialog>/))?.[0]||'';
+  if(['intro.html','catalog.html','docs.html'].includes(file)){
+   const target=file==='intro.html' ? '/' : '/'+file.slice(0,-5)+'/';
+   assert.ok(html.includes('content="0;url='+target+'"'), file+' redirect');
+   const page=await text('public'+target+'index.html');
+   five(page,file+' destination');
+   if(file==='catalog.html')assert.match(page,/<dialog\b[^>]*id="help"[\s\S]*?React[\s\S]*?Next\.js/);
+  }
+  if(file==='category.html'){
+   const help=html.match(/<dialog\b[\s\S]*?<\/dialog>/)?.[0]||'';
    assert.ok(help.includes('React')&&help.includes('Next.js'),file+' help');
   }
  }

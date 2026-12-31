@@ -1,5 +1,225 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SL UI Library</title>
-<meta name="description" content="Interactive UI components with HTML, CSS, JavaScript, React and Next.js exports, plus tools for coding agents.">
+<!doctype html>
+<html lang="en"><head><meta name="color-scheme" content="only light"><style>
+html{color-scheme:only light;background:#fff}
+body,body .sheet{-webkit-user-select:none;user-select:none}
+input,textarea,[contenteditable]:not([contenteditable=false]),
+.card .foot b,#sheet-title,#sheet-code,.docs :is(pre,code){
+ -webkit-user-select:text;user-select:text
+}
+.card .foot b,#sheet-title{cursor:text}
+::selection{background:#dce4ed;color:#2e3b49;text-shadow:none}
+@media (hover:hover) and (pointer:fine) and (forced-colors:none){
+ :root{
+  --site-arrow-cursor:url("/kit/pointer-arrow.svg") 2 2,auto;
+  --site-action-cursor:url("/kit/pointer-action.svg") 2 2,pointer;
+  --site-pressed-cursor:url("/kit/pointer-press.svg") 2 2,pointer;
+  cursor:var(--site-arrow-cursor)
+ }
+
+ :root .art{cursor:var(--site-arrow-cursor)}
+ :root :where(a[href],button:not(:disabled),summary,[role=link],[role=button],[role=tab],[role=option],[role=checkbox],[role=switch],[role=radio],label[for],input:is([type=button],[type=submit],[type=checkbox],[type=radio],[type=color],[type=range]),.art .unit,.art .hit,.find .erase){cursor:var(--site-action-cursor)!important}
+ :root :is(textarea,input:is(:not([type]),[type=text],[type=search],[type=email],[type=url],[type=tel],[type=password],[type=number]),[contenteditable]:not([contenteditable=false]),#sheet-code,#sheet-title,.card .foot b,.docs pre,.docs code){cursor:text}
+ :root .art .control .hit{cursor:grab!important}
+ :root .art .control:is([data-dragging],:active) .hit{cursor:grabbing!important}
+ :root :is(:disabled,[aria-disabled=true]){cursor:not-allowed!important}
+ :root :is([aria-busy=true]:is(button,[role=button]),.example-button[aria-disabled=true]){cursor:progress!important}
+ @media (prefers-reduced-motion:no-preference){
+  :is(a[href],button:not(:disabled),summary,[role=link],[role=button],[role=tab],[role=option],[role=checkbox],[role=switch],[role=radio],label[for],input:is([type=button],[type=submit],[type=checkbox],[type=radio],[type=color],[type=range]),.art .unit,.art .hit,.find .erase):active{--site-action-cursor:var(--site-pressed-cursor)}
+ }
+}
+</style><link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/instrument-sans-variable.woff2"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SL UI Library · Component kit</title>
+<style>
+@font-face{font-family:Instrument;src:url('/assets/instrument-sans-variable.woff2') format('woff2');font-weight:400 700;font-display:swap}
+*{box-sizing:border-box}body{margin:0;color:#111218;background:#fff;font:500 16px/1.45 "Instrument Sans",Arial,sans-serif;--accent:#133ef5;-webkit-font-smoothing:antialiased}a{text-decoration:none;color:inherit}a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}a:focus-visible,button:focus-visible{outline:3px solid #2e66ff;outline-offset:5px}
+.corner{position:absolute;top:clamp(22px,3.8vh,56px);left:max(4%,(100% - 1640px)/2);right:max(4%,(100% - 1640px)/2);display:flex;justify-content:space-between;align-items:center;z-index:1;pointer-events:none}.id,.social,.social a,.actions,.actions a,.docs{display:flex;align-items:center}.id{font-size:clamp(20px,1.5vw,26px);font-weight:660;letter-spacing:-.032em;word-spacing:.05em;gap:.48em}.id img{width:1.66em;height:1.66em}.social{gap:8px;pointer-events:auto}.social a{width:42px;height:42px;justify-content:center;border-radius:50%;transition:background-color .2s,color .2s}.social a:hover{background:#eef4ff;color:var(--accent)}.social svg{width:24px;height:24px;fill:currentColor}
+.stage{overflow:clip}main{position:relative;min-height:100svh;margin:auto;width:min(86%,1480px);padding:100px 0 60px;display:grid;grid-template-columns:46fr 51fr;gap:3%;align-items:center}.copy{container-type:inline-size;position:relative;z-index:1}h1,p{margin:0}h1{margin-left:-.042em;font-size:13.5cqw;line-height:1.04;font-weight:600;letter-spacing:-.045em;word-spacing:.052em;color:#0c0d11}p{font-size:clamp(16px,3.77cqw,26px);font-weight:435;letter-spacing:-.008em;line-height:1.46;color:#545c69;margin-top:4.55cqw}
+h1{position:relative}
+.character{position:absolute;display:block;pointer-events:none;overflow:visible;left:-.15em;top:-.55em;width:1em;height:.9em}
+body[data-detail=orbit] .character{top:-.551em;left:-.117em;width:.936em;height:.8424em}
+body[data-detail=orbit] .peek,body[data-detail=peek] .orbit{display:none}
+.actions{margin-top:7cqw;gap:clamp(12px,2.4cqw,18px)}.docs{width:fit-content;font-size:clamp(14px,2.67cqw,17px);letter-spacing:-.006em;font-weight:500;color:#495263;gap:.6em;padding:10px 0;margin-top:calc(4.6cqw - 10px);transition:color .2s}.docs:hover{color:var(--accent)}.docs svg{width:1.24em;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linejoin:round}
+
+.art{position:relative;display:block;padding:0;border:0;border-radius:10%;width:100%;max-width:max(330px,calc(97svh - 156px));justify-self:center;aspect-ratio:680/700;background:none;overflow:visible;user-select:none;-webkit-user-select:none;color:inherit;cursor:pointer}
+body{isolation:isolate;position:relative;--field-x:calc(50% + min(21.1vw,363px));--field-y:calc(50% + 20px)}
+.backdrop{--pitch:56px;position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.backdrop:before,.backdrop:after{position:absolute;inset:0;content:"";opacity:0;transition:opacity .35s}
+.backdrop:before{background:radial-gradient(circle,#9baed382 .86px,transparent 1.1px) center/24px 24px;mask-image:radial-gradient(ellipse 47% 45% at 26% 51%,transparent 18%,#0003 60%,#000b 100%)}
+.backdrop:after{background:url("/kit/paper-grid.svg") calc(var(--field-x) - var(--pitch)) calc(var(--field-y) - var(--pitch)/2)/calc(2 * var(--pitch)) var(--pitch),radial-gradient(ellipse 30% 41% at var(--field-x) var(--field-y),#edf4ff90,transparent);mask-image:radial-gradient(ellipse min(39vw,710px) 60% at var(--field-x) var(--field-y),#000 0%,#000a 49%,transparent 88%)}
+.backdrop i{position:absolute;background:#215eff;pointer-events:none;opacity:0;z-index:1;border-radius:3px}
+body[data-paper="grid"] .backdrop i{border-radius:0;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+body[data-paper="dots"] .backdrop:before,body[data-paper="grid"] .backdrop:after{opacity:1}
+@media(max-width:760px){
+ body{--field-x:50%;--field-y:75%}.backdrop:before{mask-image:radial-gradient(ellipse 77% 35% at 32% 33%,transparent 15%,#0009)}
+ .backdrop:after{mask-image:radial-gradient(ellipse 74% 37% at var(--field-x) var(--field-y),#000,#0008 64%,transparent)}
+ .compare{bottom:max(6px,env(safe-area-inset-bottom))}.compare button{padding:0 11px;font-size:13px}
+ body:has(.compare) main{padding-bottom:58px}
+ body:has(.compare) .art{width:min(100%,40svh)}
+}
+@media(max-width:1000px){main{width:90%;grid-template-columns:48fr 49fr}.actions a{padding:0 1.38em}}
+@media(max-width:760px){.corner{left:6%;right:5%;top:17px}.social{gap:0}.social svg{width:21px;height:21px}.id{font-size:18px}main{width:min(87%,475px);padding:94px 0 24px;display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,2.5svh,30px)}.copy{width:100%}.art{width:min(100%,42svh);min-width:76%}h1{font-size:13.9cqw;letter-spacing:-.048em}p{font-size:clamp(15px,4.70cqw,20px);margin-top:5.2cqw}.actions{gap:3.3cqw}.actions a{flex:1;padding:0 .8em}.actions a:first-child{flex:1.18}.docs{font-size:15px;margin-top:8px}.guides{opacity:.68}}
+@media(max-width:350px){.id{font-size:16px}p{font-size:4.73cqw}.actions a{min-width:0!important;font-size:15px}}
+@media(min-width:761px) and (max-height:630px){body:has(.compare) main{padding-bottom:76px}}
+@media(max-width:760px) and (max-height:720px){main{padding:74px 0 9px;gap:10px}.art{min-width:62%;width:39svh}.actions{margin-top:5cqw}.docs{margin-top:3px}.corner{top:12px}}
+@media(max-width:760px) and (max-height:720px){
+ body:has(.compare) main{padding-block:68px 52px;gap:4px}
+ body:has(.compare) .art{width:34svh;min-width:58%}
+ body:has(.compare) .docs{margin-top:0}
+}
+@media(max-width:760px) and (max-height:720px){
+  main{padding-top:max(77px,calc(57px + 7.4vw))}
+  .art{width:38svh}
+}
+@media(max-width:760px) and (min-height:721px) and (max-height:790px){
+  main{gap:10px}
+  .actions{margin-top:5cqw}.docs{margin-top:3px}
+  .art{width:min(100%,38svh);min-width:62%}
+  body:has(.compare) .art{width:min(100%,34svh);min-width:58%}
+}
+@media(min-width:761px) and (max-height:640px){
+  main{padding-top:clamp(86px,7.45vw,110px)}
+  .art{max-width:max(296px,calc(97svh - 177px))}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+
+/* Interactive construction study. All controls share a 680 × 700 coordinate space. */
+.art{font-size:clamp(8px,1.04vw,18px);container-type:inline-size;cursor:default;isolation:isolate}
+.art *{box-sizing:border-box}
+.art button,.art input{font-family:inherit;appearance:none;-webkit-appearance:none}
+.art button{background:transparent;padding:0;margin:0;color:inherit;border:0}
+.art button:focus{outline:0}
+.layer,.sheet{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none;overflow:visible}
+.layer{transform-origin:50% 50%}
+.unit{position:absolute;display:block;cursor:pointer;pointer-events:none;overflow:visible}
+.unit svg{overflow:visible;display:block;width:100%;height:100%}
+.hit{pointer-events:visiblePainted;cursor:pointer}
+.control .hit{touch-action:none;cursor:grab}
+.control[data-dragging] .hit{cursor:grabbing}
+.ring,.shine{opacity:0}
+.shine{transition:opacity .32s cubic-bezier(.2,0,0,1)}
+.unit:is(:hover,:focus-visible) .shine,.art[data-preview] .tile .shine{opacity:.82}
+.unit:focus-visible .ring{opacity:1}
+button.control{touch-action:none}
+.under{position:absolute;top:31.714%;left:15.588%;width:68.824%;height:36.572%;transform:matrix(.91,-.37,.666,.54,0,0);border-radius:9.2% / 16.8%;background:#1f45c91f;box-shadow:-1em 1.8em 3.2em .05em #295fe249,-1em 1.1em 1em .1em #0626a836}
+.under.underblue{background:#0f34d62e;box-shadow:-1.85em 2.1em 3.8em .16em #062bdc50}
+.find{position:absolute;top:43.142857%;height:13.714286%;width:62.058824%;left:18.970588%;pointer-events:auto;margin:0;border-radius:999px;cursor:text;transform-origin:center;transform:translate(-9%,-234%) matrix(.91,-.37,.666,.54,0,0)}
+.find .shell{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+/* Project the idle mark, lens, text, caret and clear glyph onto the same face.
+   Retain a little extra letter height for small screens. */
+.find{--ink-plane:matrix(1,0,-.09,1.115,0,0)}
+.find .ink,.find input,.find .erase svg{transform:var(--ink-plane);transform-origin:center}
+.find .lip{transform-origin:0 0;pointer-events:visiblePainted}
+.find input{position:absolute;left:20%;width:62%;top:12%;height:76%;padding:0 1%;border:none;outline:0;background:transparent;caret-color:#1646ff;color:#122045;font-size:clamp(16px,3.95cqw,30px);font-weight:520;letter-spacing:-.02em;user-select:text;-webkit-user-select:text}
+.find input:not(:focus){text-overflow:ellipsis}
+.find input::placeholder{color:#68799b;opacity:1}
+/* The mask only touches the hint. Real text and composition have no reveal delay. */
+.find input:placeholder-shown{width:71%;mask-image:linear-gradient(90deg,#000 44%,transparent 50%);mask-size:230% 100%;mask-position:100% 0}
+.find input:placeholder-shown:not(.caret-ready){caret-color:transparent}
+.find .erase{position:absolute;width:18%;right:1%;top:0;height:100%;cursor:pointer;color:#526583;border-radius:999px}
+.find .erase:hover{color:#1346ed}
+.find .erase:focus-visible{outline:2px solid #2254fc;outline-offset:-4px}
+.find .erase svg{display:block;width:46%;margin:auto;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;fill:none}
+.find .find-outline{opacity:0;transition:opacity .18s}
+.find:focus-within .find-outline{opacity:.53}
+.find.filled .sample{visibility:hidden}
+.find .sample,.find .glint{pointer-events:none}
+.find.filled:not(:focus-within) .erase{visibility:hidden}
+.flyer{filter:drop-shadow(0px 3px 3px #0c258233)}
+.art .unit .hit{transition:stroke .2s}
+.art .tile .shine{fill-opacity:.16}
+.unit:focus-visible .ring{stroke-width:4.2;paint-order:stroke fill}
+@media(prefers-reduced-motion:reduce){.art .moving{will-change:auto}}
+.art.ready .moving,.art.ready .find,.art.ready .flyer{will-change:transform}
+.flyer,.flight-line,.done{pointer-events:none}
+.flight-line,.done{opacity:0}
+.a11y{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(forced-colors:active){.unit:focus-visible,.find:focus-within{outline:3px solid Highlight}}
+
+
+@media (min-width:480px) and (max-width:760px) and (max-height:790px){
+ main{width:min(87%,57svh,475px);padding:86px 0 9px;gap:8px}
+ .art{min-width:0;width:min(100%,38svh)}
+ .copy p{margin-top:4cqw}
+}
+@container (max-width:415px){
+ .find .erase svg{width:54%}
+ .find input{font-weight:500}
+}
+
+
+/* A fixed hit area with a moving face keeps release and focus in the same place. */
+.actions a{
+ justify-content:center;height:clamp(48px,9.25cqw,62px);padding:0;
+ border-radius:.66em;font-size:clamp(16px,3.12cqw,20px);line-height:1;
+ letter-spacing:-.009em;font-weight:575;user-select:none;-webkit-user-select:none;
+ --lift:0px;--press:1;--ease:cubic-bezier(.2,.74,.25,1)
+}
+.actions .action-face{
+ position:relative;display:flex;flex:1;align-items:center;justify-content:center;
+ gap:.47em;padding:0 .92em;height:100%;pointer-events:none;border-radius:inherit;white-space:nowrap;
+ transform:translateY(var(--lift)) scale(var(--press));
+ transition:transform .36s var(--ease),box-shadow .32s var(--ease),color .28s ease;
+}
+.actions .action-sign{
+ display:block;flex:none;width:1.13em;height:1.13em;overflow:visible;
+ transition:transform .36s var(--ease);
+}
+.components-link{color:#fff}
+.components-link .action-face{
+ background:linear-gradient(172deg,#2d5afe -8%,#1644fc 46%,#1238e9);
+ --rim:inset 0 0 0 1px #0a30df6e,inset 0 2px 1px #ffffff38,inset 0 -2px 2px #051ebd30;
+ box-shadow:var(--rim),0 2px 3px -1px #0625a838,0 5px 13px -6px #1543f957
+}
+
+
+
+.actions a[data-preview]{--lift:-2px}
+.components-link[data-preview] .action-face{
+ box-shadow:var(--rim),0 3px 5px -2px #0625a83b,0 9px 20px -8px #1749ff80
+}
+
+.actions a:active{--lift:1px;--press:.982}
+.actions a:active .action-face{
+ box-shadow:var(--rim),inset 0 3px 5px #07238013;
+ transition-duration:.1s
+}
+.actions a:active .action-sign{transform:scale(.86);transition-duration:.1s}
+@media(max-width:760px){
+ .actions .action-face{padding-inline:0}
+
+}
+@media(max-width:350px){
+ .actions a{font-size:15px}
+ .actions .action-face{gap:.4em}
+}
+@media(prefers-reduced-motion:reduce){
+ .actions .action-face,.actions a:active .action-sign{transform:none}
+}
+@media(forced-colors:active){
+ .actions .action-face{border:1px solid LinkText}
+}
+body[data-off] .backdrop::after{opacity:.26}
+.art .tile .shine{fill-opacity:.18}
+
+
+ @media(min-width:480px) and (max-width:760px) and (max-height:790px){
+   .stage main{width:min(87%,max(320px,57svh),475px)}
+ }
+ .copy .actions .action-face{padding-inline:1.55em}
+ @container(max-width:420px){
+   .copy p{font-size:clamp(13px,4.42cqw,17px)}
+ }
+ @media(max-width:760px){
+   .copy .actions a:first-child{flex:0 1 auto;width:auto;min-width:0}
+   .copy .actions .action-face{padding-inline:1.4em}
+ }
+
+@media(prefers-reduced-motion:no-preference){
+ @keyframes kit-copy-appear{from{opacity:.64;translate:0 5px}}
+ @keyframes kit-art-appear{from{opacity:.62}}
+ :root:not([data-restored]) .stage main>.copy{animation:kit-copy-appear .27s cubic-bezier(.22,.72,.18,1)}
+ :root:not([data-restored]) .stage main>.art{animation:kit-art-appear .28s ease-out}
+}
+</style><script type="module" blocking="render" src="/kit/cde9d5f96f5c608158b5/position.mjs"></script><script type="module" src="/kit/cde9d5f96f5c608158b5/navigation.mjs"></script><script type="module" blocking="render" data-kit-entrypoint src="/kit/home-f0d3ca9657b9ef57de0f.mjs"></script><style data-kit-font>@font-face{font-family:"Instrument Sans";src:url("/assets/instrument-sans-variable.woff2") format("woff2");font-weight:400 700;font-display:swap}</style><script type="module" src="/kit/cde9d5f96f5c608158b5/pointer.mjs"></script><meta name="description" content="Interactive UI components with HTML, CSS, JavaScript, React and Next.js exports, plus tools for coding agents.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SL UI Library">
 <meta property="og:title" content="SL UI Library">
@@ -11,50 +231,184 @@
 <meta name="twitter:description" content="Interactive UI components with HTML, CSS, JavaScript, React and Next.js exports, plus tools for coding agents.">
 <meta name="twitter:image" content="https://sltowl.com/assets/social-preview-v1.jpg">
 <link rel="canonical" href="https://sltowl.com/">
-<link rel="stylesheet" href="./site-shell/site.css"><link rel="stylesheet" href="./site-shell/tokens.css"><style>
-body{background:var(--page)}
-#field{position:fixed;inset:0;z-index:0;width:100%;height:100%}
-/* Title on the left; on the right, the catalog with two real components lifted off it. */
-.split{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);align-items:center;gap:clamp(28px,4vw,72px);min-height:100dvh;padding:96px clamp(24px,5vw,88px) 48px;pointer-events:none}
-.split>*{pointer-events:auto}
-h1{margin:0;font-size:clamp(42px,5.2vw,80px);font-weight:600;line-height:1.02;letter-spacing:-.045em;text-wrap:balance}
-.lead{margin:22px 0 34px;max-width:29em;font-size:clamp(16px,1.3vw,18.5px);line-height:1.55;color:var(--muted);text-wrap:pretty}
-.go{display:flex;flex-wrap:wrap;gap:10px}
-.go .btn{height:52px;padding:0 26px;border-radius:15px}
-.go .btn-main{box-shadow:0 8px 20px -10px var(--accent)}
-.scene{position:relative;justify-self:center;width:100%;max-width:860px}
-/* The catalog in a plain window with a thin light bezel and a soft, deep shadow. */
-.window{display:block;padding:7px;border-radius:var(--radius-panel,24px);background:linear-gradient(var(--surface),var(--n3));box-shadow:0 0 0 1px var(--line-hi),inset 0 1px 0 #fff,0 2px 4px oklch(22% .016 260 / .06),0 24px 48px -16px oklch(22% .016 260 / .22),0 60px 100px -40px oklch(22% .016 260 / .28)}
-.screen{display:block;overflow:hidden;border-radius:17px;background:var(--surface);box-shadow:0 0 0 1px var(--line)}
-.bar{display:flex;align-items:center;gap:6px;height:34px;padding:0 14px;background:var(--n2);box-shadow:inset 0 -1px 0 var(--line)}
-.bar i{width:10px;height:10px;border-radius:50%;background:var(--n6)}
-/* A still of the Glass Buttons collection, sized to the browser frame. */
-.view{position:relative;display:block;overflow:hidden;aspect-ratio:1440/860;background:var(--n2)}
-.view img{display:block;width:100%;height:auto}
-/* Mount the catalog controllers inside floating instances of their own glass surfaces. */
-.float{position:absolute;width:var(--w);height:72px;pointer-events:none;transform:translate(var(--px,0),var(--py,0));transition:transform 1s var(--out)}
-.f1{left:-4%;bottom:-7%;--w:236px}
-.f2{right:-5%;top:-6%;--w:220px}
-@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr);align-content:start;padding-top:104px}.scene{margin-top:28px}.f1{left:-2%}.f2{right:-2%}}
-@media(max-width:560px){.float{display:none}}
-/* The home page is for looking, not for selecting text. */
-body{-webkit-user-select:none;user-select:none}
-/* Browse components: the whole page zooms down and away, then the catalog builds itself in. */
-/* A sharp dive: the page accelerates down and shrinks, like a camera dropping into the catalog. */
-.split,.top,#field{transition:transform .42s cubic-bezier(.6,0,.85,.3),opacity .32s cubic-bezier(.6,0,.85,.3) .08s}
-html.going .split{transform:translateY(16vh) scale(.78);opacity:0}
-html.going .top{transform:translateY(-40px);opacity:0}
-html.going #field{opacity:0}
-@media(prefers-reduced-motion:reduce){.float{transform:none}}
-</style>
-<script type="module" src="./analytics/site-analytics.mjs"></script><script src="./site-shell/legacy-route.js"></script><link rel="stylesheet" href="./site-shell/review-header.css" data-review-header><link rel="icon" type="image/png" sizes="180x180" href="/apple-touch-icon.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"></head><body data-journey="hero">
-<canvas id="field" aria-hidden="true"></canvas>
-<main class="split">
-  <section><h1>UI components for you and your AI agent</h1><p class="lead">529 interactive components with HTML, CSS, JavaScript, React and Next.js exports</p><div class="go"><a class="btn btn-main" id="browse" href="./catalog/">Browse components</a><a class="btn btn-soft" href="./docs/">Docs</a></div></section>
-  <div class="scene"><div>
-    <a class="window" id="shot" href="./catalog/?cat=buttons&amp;coll=glass" aria-label="Open Glass Buttons in the catalog"><span class="screen"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span><span class="view"><img src="./assets/home-catalog-preview.webp" width="1440" height="860" alt="" fetchpriority="high"></span></span></a>
-    <div class="float f1" id="f1"></div>
-    <div class="float f2" id="f2"></div>
-  </div></div>
-</main>
-<script type="module" src="./home-page.mjs"></script></body></html>
+<link rel="icon" type="image/png" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<script type="module" src="/analytics/site-analytics.mjs"></script></head><body data-paper="grid" data-detail="peek">
+<div class="backdrop" aria-hidden="true"></div>
+<div class="corner"><div class="id"><img width="40" height="40" alt="" src="/apple-touch-icon.png">SL UI Library</div>
+<div class="social">
+<a href="https://github.com/SLtowl/sl-ui-library" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.11.78-.25.78-.56l-.01-2.14c-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.27-1.68-1.27-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a11.05 11.05 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.42.36.78 1.06.78 2.14l-.01 3.14c0 .31.21.68.79.56A11.5 11.5 0 0 0 12 .8Z"/></svg></a>
+<a href="https://t.me/SLtowl" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 10.45 21.1 3c1.14-.44 1.88.1 1.62 1.49l-3.23 15.14c-.22 1.1-.87 1.43-1.78.79l-5.59-4.1-2.76 2.66c-.3.28-.48.46-1 .46l.4-5.69L19.08 4.5 6.36 12.85 2 11.49c-.98-.33-.98-.69 0-1.04Z" fill-rule="evenodd"/></svg></a></div></div>
+<div class="stage"><main><section class="copy"><h1>UI components<br>and motion<svg class="character" viewBox="0 0 100 90" aria-hidden="true" fill="none">
+  <defs>
+    <radialGradient id="suit" cx=".35" cy=".12" r=".84">
+      <stop stop-color="#4689ff"/><stop offset=".48" stop-color="#184aff"/><stop offset=".88" stop-color="#112fd8"/><stop offset="1" stop-color="#091b9d"/>
+    </radialGradient>
+    <radialGradient id="mitt" cx=".4" cy=".16" r=".88">
+      <stop stop-color="#72aaff"/><stop offset=".5" stop-color="#356bff"/><stop offset="1" stop-color="#1339db"/>
+    </radialGradient>
+    <clipPath id="hideaway"><path d="M-10 -30H110V70H67Q50 83 33 70H-10Z"/></clipPath>
+    <g id="finger">
+      <path d="M-10 1C-10 -6 -5 -10 0 -10S10 -6 10 1V4C10 7.6 7.2 9.7 3.5 8.2Q0 10.8 -3.5 8.2C-7.2 9.7 -10 7.6 -10 4Z" fill="url(#mitt)" stroke="none"/>
+      <path d="M-3.5 8Q-3.8 6 -3.4 4M3.5 8Q3.8 6 3.4 4" stroke="#0b2399" stroke-width="1.3" stroke-linecap="round" opacity=".56"/>
+    </g>
+    <radialGradient id="porcelain" cx=".32" cy=".24" r=".8">
+      <stop stop-color="#fff"/><stop offset=".44" stop-color="#fafcff"/><stop offset=".69" stop-color="#e2eafa"/><stop offset=".90" stop-color="#bccae6"/><stop offset="1" stop-color="#92a9d2"/>
+    </radialGradient>
+    <radialGradient id="iris" cx=".6" cy=".85" r=".75">
+      <stop stop-color="#5378ff"/><stop offset=".55" stop-color="#103dff"/><stop offset="1" stop-color="#0a228a"/>
+    </radialGradient>
+    <radialGradient id="ground"><stop stop-color="#0e227a" stop-opacity=".27"/><stop offset="1" stop-color="#2a46bf" stop-opacity="0"/></radialGradient>
+    <g id="shine"><path d="M0 -9C1 -2 2 -1 8 0 2 1 1 2 0 9 -1 2 -2 1 -8 0 -2 -1 -1 -2 0 -9Z" fill="#2156ff"/></g>
+  </defs>
+  <g class="peek" data-mascot="Lui">
+    <g clip-path="url(#hideaway)">
+      <g class="head">
+        <path d="M15 65C15 38 26 22 50 22S85 38 85 65V94H15Z" fill="url(#suit)"/>
+        <path d="M23 42C28 30 39 25 51 25" stroke="#b3ddff" stroke-width="2" opacity=".5" stroke-linecap="round"/>
+        <g class="look">
+          <g transform="translate(36 47)">
+            <g class="lid"><ellipse rx="11.6" ry="13.85" fill="white"/>
+              <g class="pupil"><ellipse rx="6.4" ry="8.7" fill="#101833"/><circle cx="1.9" cy="-3.6" r="2.45" fill="white"/></g>
+            </g>
+          </g>
+          <g transform="translate(64 47)">
+            <g class="lid"><ellipse rx="11.6" ry="13.85" fill="white"/>
+              <g class="pupil"><ellipse rx="6.4" ry="8.7" fill="#101833"/><circle cx="1.9" cy="-3.6" r="2.45" fill="white"/></g>
+            </g>
+          </g>
+          <path class="laugh" d="M29 49Q36 38 43 49 M57 49Q64 38 71 49" stroke="white" fill="none" stroke-linecap="round" stroke-width="4.7" opacity="0"/>
+        </g>
+      </g>
+    </g>
+    <use href="#finger" transform="translate(26.5 69) rotate(-10) scale(.94)"/>
+    <use href="#finger" transform="translate(73.5 69) rotate(10) scale(.94)"/>
+  </g>
+</svg></h1>
+<p>529 components and 133 animations<br>Ready-to-use code for you and your AI agents</p>
+<div class="actions">
+ <a href="/catalog/" class="components-link">
+  <span class="action-face"><svg class="action-sign" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+   <g class="modules" fill="currentColor">
+    <rect x="1.6" y="1.6" width="8.9" height="8.9" rx="2.35"/>
+    <rect class="loose" x="13.5" y="1.6" width="8.9" height="8.9" rx="2.35" transform="rotate(45 17.95 6.05)"/>
+    <rect x="1.6" y="13.5" width="8.9" height="8.9" rx="2.35"/>
+    <rect x="13.5" y="13.5" width="8.9" height="8.9" rx="2.35"/>
+   </g>
+  </svg>Open library</span>
+ </a>
+ 
+</div>
+<a class="docs" href="/docs/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1Zm0 0v14"/></svg>Docs &amp; plugin setup</a>
+</section>
+<section class="art" aria-label="Interactive component kit">
+<span class="a11y" id="kit-help">Press the blue base to fit the pieces together or separate them. Drag the switch or tap it. Enter a component name and launch the plane to search the library.</span>
+<svg aria-hidden="true" focusable="false" height="0" width="0" style="position:absolute"><defs>
+<linearGradient id="frost" x2="0.68" y2="1"><stop offset="0%" stop-color="#ffffff" stop-opacity="1"/><stop offset="32%" stop-color="#f5f7ff" stop-opacity="1"/><stop offset="68%" stop-color="#ffffff" stop-opacity="1"/><stop offset="100%" stop-color="#e2e8f8" stop-opacity="1"/></linearGradient>
+<linearGradient id="milkEdge" x2="1" y2="0"><stop offset="0%" stop-color="#e6ecff" stop-opacity="1"/><stop offset="2%" stop-color="#f3f6ff" stop-opacity="1"/><stop offset="10%" stop-color="#d1daf4" stop-opacity="1"/><stop offset="21%" stop-color="#d8def2" stop-opacity="1"/><stop offset="29%" stop-color="#f0f3ff" stop-opacity="1"/><stop offset="32%" stop-color="#ffffff" stop-opacity="1"/><stop offset="37%" stop-color="#edf1ff" stop-opacity="1"/><stop offset="62%" stop-color="#c6d1eb" stop-opacity="1"/><stop offset="81%" stop-color="#e5e9f8" stop-opacity="1"/><stop offset="96%" stop-color="#c9d3f0" stop-opacity="1"/><stop offset="100%" stop-color="#e9edff" stop-opacity="1"/></linearGradient>
+<linearGradient id="glassEdge" x2="1" y2="0"><stop offset="0%" stop-color="#8aaeff" stop-opacity="1"/><stop offset="1%" stop-color="#effaff" stop-opacity="1"/><stop offset="3%" stop-color="#80a4fe" stop-opacity="1"/><stop offset="7%" stop-color="#b8d0ff" stop-opacity="1"/><stop offset="13%" stop-color="#e9f7ff" stop-opacity="1"/><stop offset="21%" stop-color="#9cb9ff" stop-opacity="1"/><stop offset="26%" stop-color="#ecf3ff" stop-opacity="1"/><stop offset="31%" stop-color="#ffffff" stop-opacity="1"/><stop offset="35%" stop-color="#afcbff" stop-opacity="1"/><stop offset="38%" stop-color="#638ff3" stop-opacity="1"/><stop offset="40%" stop-color="#82abff" stop-opacity="1"/><stop offset="55%" stop-color="#d9ebff" stop-opacity="1"/><stop offset="63%" stop-color="#bad5ff" stop-opacity="1"/><stop offset="80%" stop-color="#6398ff" stop-opacity="1"/><stop offset="95%" stop-color="#acc9ff" stop-opacity="1"/><stop offset="98%" stop-color="#ffffff" stop-opacity="1"/><stop offset="100%" stop-color="#82aaff" stop-opacity="1"/></linearGradient>
+<linearGradient id="glassTop" x2="0.75" y2="1"><stop offset="0%" stop-color="#91bdff" stop-opacity=".75"/><stop offset="25%" stop-color="#9cc3ff" stop-opacity=".6"/><stop offset="52%" stop-color="#ddeaff" stop-opacity=".71"/><stop offset="67%" stop-color="#adcaff" stop-opacity=".6"/><stop offset="88%" stop-color="#85b1fd" stop-opacity=".53"/><stop offset="100%" stop-color="#e4f1ff" stop-opacity=".64"/></linearGradient>
+<linearGradient id="flash" x2="0.92" y2="0.4"><stop offset="0%" stop-color="#ffffff" stop-opacity="0"/><stop offset="27%" stop-color="#ffffff" stop-opacity="0"/><stop offset="39%" stop-color="#ffffff" stop-opacity=".4"/><stop offset="53%" stop-color="#ffffff" stop-opacity="0"/><stop offset="78%" stop-color="#ffffff" stop-opacity="0"/><stop offset="87%" stop-color="#ffffff" stop-opacity=".18"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+<linearGradient id="cobalt" x2="0.65" y2="1"><stop offset="0%" stop-color="#497aff" stop-opacity="1"/><stop offset="12%" stop-color="#204cff" stop-opacity="1"/><stop offset="37%" stop-color="#123af1" stop-opacity="1"/><stop offset="52%" stop-color="#194fff" stop-opacity="1"/><stop offset="84%" stop-color="#1036ea" stop-opacity="1"/><stop offset="100%" stop-color="#0622cc" stop-opacity="1"/></linearGradient>
+<linearGradient id="edgeBlue" x2="1" y2="0"><stop offset="0%" stop-color="#5d8bff" stop-opacity="1"/><stop offset="2%" stop-color="#214cf9" stop-opacity="1"/><stop offset="8%" stop-color="#0629cc" stop-opacity="1"/><stop offset="25%" stop-color="#083ffa" stop-opacity="1"/><stop offset="28%" stop-color="#154aff" stop-opacity="1"/><stop offset="31%" stop-color="#215cfe" stop-opacity="1"/><stop offset="34%" stop-color="#0738de" stop-opacity="1"/><stop offset="37%" stop-color="#0526bf" stop-opacity="1"/><stop offset="56%" stop-color="#052cca" stop-opacity="1"/><stop offset="72%" stop-color="#0731bd" stop-opacity="1"/><stop offset="94%" stop-color="#0321bf" stop-opacity="1"/><stop offset="98%" stop-color="#1646ee" stop-opacity="1"/><stop offset="100%" stop-color="#4167ff" stop-opacity="1"/></linearGradient>
+<linearGradient id="sunk" x2="0.38" y2="0.95"><stop offset="0%" stop-color="#001680" stop-opacity="1"/><stop offset="30%" stop-color="#0726ac" stop-opacity="1"/><stop offset="65%" stop-color="#133ad6" stop-opacity="1"/><stop offset="100%" stop-color="#1e50f6" stop-opacity="1"/></linearGradient>
+<linearGradient id="wellLine" x2="0" y2="1"><stop offset="0%" stop-color="#001c8b" stop-opacity=".56"/><stop offset="30%" stop-color="#1f45ee" stop-opacity=".1"/><stop offset="96%" stop-color="#9abfff" stop-opacity=".8"/></linearGradient>
+<linearGradient id="key" x2="0.92" y2="0.75"><stop offset="0%" stop-color="#6095ff" stop-opacity="1"/><stop offset="22%" stop-color="#2f64ff" stop-opacity="1"/><stop offset="55%" stop-color="#1e52ff" stop-opacity="1"/><stop offset="86%" stop-color="#1647f2" stop-opacity="1"/><stop offset="100%" stop-color="#123ada" stop-opacity="1"/></linearGradient>
+<linearGradient id="keyEdge" x2="1" y2="0"><stop offset="0%" stop-color="#769bff" stop-opacity="1"/><stop offset="3%" stop-color="#2656ff" stop-opacity="1"/><stop offset="19%" stop-color="#174aff" stop-opacity="1"/><stop offset="32%" stop-color="#2059ff" stop-opacity="1"/><stop offset="37%" stop-color="#3871ff" stop-opacity="1"/><stop offset="47%" stop-color="#1042f6" stop-opacity="1"/><stop offset="64%" stop-color="#092cd4" stop-opacity="1"/><stop offset="92%" stop-color="#0929cb" stop-opacity="1"/><stop offset="100%" stop-color="#4774ff" stop-opacity="1"/></linearGradient>
+<linearGradient id="slot" x2="0.3" y2="0.9"><stop offset="0%" stop-color="#031ba8" stop-opacity="1"/><stop offset="33%" stop-color="#1034d9" stop-opacity="1"/><stop offset="70%" stop-color="#1d53ff" stop-opacity="1"/><stop offset="95%" stop-color="#3268fe" stop-opacity="1"/></linearGradient>
+<linearGradient id="slate" x2="0.25" y2="0.95"><stop offset="0%" stop-color="#768bb8" stop-opacity="1"/><stop offset="29%" stop-color="#95acda" stop-opacity="1"/><stop offset="100%" stop-color="#cad7f1" stop-opacity="1"/></linearGradient>
+<linearGradient id="knobFace" x2="0.5" y2="0.94"><stop offset="0%" stop-color="#ffffff" stop-opacity="1"/><stop offset="56%" stop-color="#fafcff" stop-opacity="1"/><stop offset="83%" stop-color="#edf2ff" stop-opacity="1"/><stop offset="100%" stop-color="#dfe6fe" stop-opacity="1"/></linearGradient>
+<linearGradient id="knobRim" x2="1" y2="0"><stop offset="0%" stop-color="#778ace" stop-opacity="1"/><stop offset="6%" stop-color="#f2f7ff" stop-opacity="1"/><stop offset="26%" stop-color="#acbff6" stop-opacity="1"/><stop offset="49%" stop-color="#dfebff" stop-opacity="1"/><stop offset="77%" stop-color="#b0c3ea" stop-opacity="1"/><stop offset="94%" stop-color="#7e93d9" stop-opacity="1"/><stop offset="100%" stop-color="#b2ceff" stop-opacity="1"/></linearGradient>
+<pattern id="engraving" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 32V0H32" fill="none" stroke="white" stroke-width="1.6" opacity=".85"/></pattern>
+<radialGradient id="contact"><stop stop-color="#001166" stop-opacity=".67"/><stop offset=".65" stop-color="#001776" stop-opacity=".46"/><stop offset="1" stop-color="#00146d" stop-opacity="0"/></radialGradient>
+<radialGradient id="keyLight"><stop stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#9ad9ff" stop-opacity="0"/></radialGradient>
+<clipPath id="chassis"><rect x="-234" y="-128" width="468" height="256" rx="43" /></clipPath>
+<clipPath id="knobSlot"><rect x="-63" y="-30.5" width="126" height="61" rx="30.5" /></clipPath>
+<g id="pockets"><rect x="-211.5" y="-49" width="423" height="98" rx="43" transform="translate(0 -58)"/><rect x="-100.5" y="-48.5" width="201" height="97" rx="34" transform="translate(-112 59)"/><rect x="-100.5" y="-48.5" width="201" height="97" rx="34" transform="translate(112 59)"/></g>
+<g id="planeGlyph"><path d="M-26 2 22-22 7 24 -3 9 -26 2Z M-3 9 22-22" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/></g>
+</defs></svg><button type="button" class="base unit" style="left:8.823529%;top:24.142857%;width:82.352941%;height:70.000000%" aria-pressed="false" aria-label="Assemble the controls" aria-describedby="kit-help">
+<span class="layer ground moving" style="transform:translateY(17.142857%)">
+<span class="under" style="left:8.2143%;top:23.87755%;width:83.57143%;height:52.2449%"></span>
+<svg class="sheet" aria-hidden="true" viewBox="-280 -245 560 490">
+<path class="hit" d="M-278.91,23.05 -278.9,23.73 -278.85,24.41 -278.78,25.1 -278.68,25.78 -278.55,26.46 -278.4,27.14 -278.21,27.82 -278,28.5 -277.76,29.17 -277.49,29.84 -277.19,30.51 -276.86,31.17 -276.51,31.83 -276.13,32.48 -275.72,33.13 -275.29,33.78 -274.83,34.41 -274.35,35.04 -273.83,35.67 -273.3,36.29 -272.73,36.9 -272.14,37.5 -271.53,38.1 -270.9,38.68 -270.23,39.26 -269.55,39.83 -156.33,131.63 -154.53,133 -152.59,134.31 -150.53,135.55 -148.34,136.72 -146.04,137.82 -143.63,138.83 -141.13,139.76 -138.54,140.6 -135.87,141.35 -133.14,142 -130.34,142.56 -127.5,143.03 -124.62,143.39 -121.71,143.65 -118.79,143.81 -115.86,143.87 -112.94,143.82 -110.03,143.67 -107.14,143.42 -104.3,143.07 -101.5,142.62 -98.76,142.07 -96.08,141.43 -93.49,140.69 -90.98,139.86 -88.56,138.94 259.06,-2.4 260.45,-2.99 261.81,-3.61 263.12,-4.26 264.39,-4.93 265.62,-5.63 266.8,-6.36 267.94,-7.12 269.02,-7.9 270.05,-8.7 271.04,-9.52 271.97,-10.36 272.84,-11.23 273.66,-12.11 274.43,-13.01 275.13,-13.93 275.78,-14.86 276.37,-15.81 276.9,-16.77 277.37,-17.74 277.78,-18.72 278.12,-19.71 278.41,-20.7 278.63,-21.71 278.78,-22.72 278.88,-23.73 278.91,-24.75 L278.91,-7.9 278.88,-6.88 278.78,-5.87 278.63,-4.86 278.41,-3.85 278.12,-2.86 277.78,-1.87 277.37,-0.89 276.9,0.08 276.37,1.04 275.78,1.99 275.13,2.92 274.43,3.84 273.66,4.74 272.84,5.62 271.97,6.49 271.04,7.33 270.05,8.15 269.02,8.95 267.94,9.73 266.8,10.49 265.62,11.22 264.39,11.92 263.12,12.59 261.81,13.24 260.45,13.86 259.06,14.45 -88.56,155.79 -90.98,156.71 -93.49,157.54 -96.08,158.28 -98.76,158.92 -101.5,159.47 -104.3,159.92 -107.14,160.27 -110.03,160.52 -112.94,160.67 -115.86,160.72 -118.79,160.66 -121.71,160.5 -124.62,160.24 -127.5,159.88 -130.34,159.41 -133.14,158.85 -135.87,158.2 -138.54,157.45 -141.13,156.61 -143.63,155.68 -146.04,154.67 -148.34,153.57 -150.53,152.4 -152.59,151.16 -154.53,149.85 -156.33,148.48 -269.55,56.68 -270.23,56.11 -270.9,55.53 -271.53,54.95 -272.14,54.35 -272.73,53.75 -273.3,53.14 -273.83,52.52 -274.35,51.89 -274.83,51.26 -275.29,50.63 -275.72,49.98 -276.13,49.33 -276.51,48.68 -276.86,48.02 -277.19,47.36 -277.49,46.69 -277.76,46.02 -278,45.35 -278.21,44.67 -278.4,43.99 -278.55,43.31 -278.68,42.63 -278.78,41.95 -278.85,41.26 -278.9,40.58 -278.91,39.9Z" fill="url(#glassEdge)"/>
+<g transform="matrix(0.91 -0.37 0.666 0.54 0 0)">
+<rect x="-234" y="-128" width="468" height="256" rx="43" class="hit" fill="url(#glassTop)" stroke="white" stroke-width="2.8"/>
+<g clip-path="url(#chassis)">
+<rect x="-234" y="-128" width="468" height="256" rx="43" fill="url(#engraving)"/>
+<use href="#pockets" fill="none" stroke="white" stroke-width="2.1"/>
+<path d="M-216 -96h22m-11 -11v22 M194 -96h22m-11 -11v22 M194 96h22m-11 -11v22 M-216 96h22m-11 -11v22" stroke="#fff" stroke-width="2.4"/>
+<rect x="-234" y="-128" width="468" height="256" rx="43" fill="url(#flash)"/>
+</g>
+<rect x="-231" y="-125" width="462" height="250" rx="40" fill="none" stroke="#c4d8ff" stroke-width="1.3"/>
+</g></svg></span>
+<svg class="sheet lowLines" aria-hidden="true" viewBox="-280 -181 560 490"><path stroke="#477dff" stroke-dasharray="5.5 6" stroke-width="1.4" fill="none"/></svg>
+<span class="layer tray moving" style="transform:translateY(-20.000000%)">
+<span class="under underblue" style="left:8.2143%;top:31.3%;width:83.57143%;height:52.2449%"></span>
+<svg class="sheet" aria-hidden="true" viewBox="-280 -245 560 490"><path class="hit" d="M-278.91,23.05 -278.9,23.73 -278.85,24.41 -278.78,25.1 -278.68,25.78 -278.55,26.46 -278.4,27.14 -278.21,27.82 -278,28.5 -277.76,29.17 -277.49,29.84 -277.19,30.51 -276.86,31.17 -276.51,31.83 -276.13,32.48 -275.72,33.13 -275.29,33.78 -274.83,34.41 -274.35,35.04 -273.83,35.67 -273.3,36.29 -272.73,36.9 -272.14,37.5 -271.53,38.1 -270.9,38.68 -270.23,39.26 -269.55,39.83 -156.33,131.63 -154.53,133 -152.59,134.31 -150.53,135.55 -148.34,136.72 -146.04,137.82 -143.63,138.83 -141.13,139.76 -138.54,140.6 -135.87,141.35 -133.14,142 -130.34,142.56 -127.5,143.03 -124.62,143.39 -121.71,143.65 -118.79,143.81 -115.86,143.87 -112.94,143.82 -110.03,143.67 -107.14,143.42 -104.3,143.07 -101.5,142.62 -98.76,142.07 -96.08,141.43 -93.49,140.69 -90.98,139.86 -88.56,138.94 259.06,-2.4 260.45,-2.99 261.81,-3.61 263.12,-4.26 264.39,-4.93 265.62,-5.63 266.8,-6.36 267.94,-7.12 269.02,-7.9 270.05,-8.7 271.04,-9.52 271.97,-10.36 272.84,-11.23 273.66,-12.11 274.43,-13.01 275.13,-13.93 275.78,-14.86 276.37,-15.81 276.9,-16.77 277.37,-17.74 277.78,-18.72 278.12,-19.71 278.41,-20.7 278.63,-21.71 278.78,-22.72 278.88,-23.73 278.91,-24.75 L278.91,14.1 278.88,15.12 278.78,16.13 278.63,17.14 278.41,18.15 278.12,19.14 277.78,20.13 277.37,21.11 276.9,22.08 276.37,23.04 275.78,23.99 275.13,24.92 274.43,25.84 273.66,26.74 272.84,27.62 271.97,28.49 271.04,29.33 270.05,30.15 269.02,30.95 267.94,31.73 266.8,32.49 265.62,33.22 264.39,33.92 263.12,34.59 261.81,35.24 260.45,35.86 259.06,36.45 -88.56,177.79 -90.98,178.71 -93.49,179.54 -96.08,180.28 -98.76,180.92 -101.5,181.47 -104.3,181.92 -107.14,182.27 -110.03,182.52 -112.94,182.67 -115.86,182.72 -118.79,182.66 -121.71,182.5 -124.62,182.24 -127.5,181.88 -130.34,181.41 -133.14,180.85 -135.87,180.2 -138.54,179.45 -141.13,178.61 -143.63,177.68 -146.04,176.67 -148.34,175.57 -150.53,174.4 -152.59,173.16 -154.53,171.85 -156.33,170.48 -269.55,78.68 -270.23,78.11 -270.9,77.53 -271.53,76.95 -272.14,76.35 -272.73,75.75 -273.3,75.14 -273.83,74.52 -274.35,73.89 -274.83,73.26 -275.29,72.63 -275.72,71.98 -276.13,71.33 -276.51,70.68 -276.86,70.02 -277.19,69.36 -277.49,68.69 -277.76,68.02 -278,67.35 -278.21,66.67 -278.4,65.99 -278.55,65.31 -278.68,64.63 -278.78,63.95 -278.85,63.26 -278.9,62.58 -278.91,61.9Z" fill="url(#edgeBlue)"/>
+<g transform="matrix(0.91 -0.37 0.666 0.54 0 0)"><rect x="-234" y="-128" width="468" height="256" rx="43" class="hit" fill="url(#cobalt)" stroke="#7eacff" stroke-width="2.3"/>
+<rect x="-231.5" y="-125.5" width="463" height="251" rx="41" fill="none" stroke="#c3ddff" opacity=".23" stroke-width="2"/>
+<use href="#pockets" stroke="url(#wellLine)" stroke-width="2.7" fill="url(#sunk)"/>
+<use href="#pockets" transform="translate(4 -6)" stroke="#031991" stroke-width="6" opacity=".09" fill="none"/>
+<g clip-path="url(#chassis)">
+<rect x="-234" y="-128" width="468" height="256" rx="43" fill="url(#flash)" opacity=".23"/>
+<use href="#pockets" fill="none" stroke="#8acbff" stroke-width="3" class="shine"/>
+</g>
+<rect x="-240.5" y="-134.5" width="481" height="269" rx="49.5" class="ring" stroke="#1748fb" stroke-width="4" fill="none"/>
+</g></svg></span></button><svg class="sheet upperLines" viewBox="-340 -350 680 700" aria-hidden="true"><path stroke="#6899ff" stroke-dasharray="5 5" stroke-width="1.45" fill="none"/></svg><form class="find moving" role="search" aria-label="Find a component" action="/catalog/" method="get" autocomplete="off">
+ <svg class="shell" viewBox="-211 -48 422 96" aria-hidden="true">
+ <defs>
+  <path id="search-wall" d="M-204.7,57.74 -204.69,58.42 -204.64,59.1 -204.57,59.79 -204.47,60.47 -204.34,61.15 -204.19,61.83 -204,62.51 -203.79,63.19 -203.55,63.86 -203.28,64.53 -202.98,65.2 -202.65,65.86 -202.3,66.52 -201.92,67.17 -201.51,67.82 -201.08,68.47 -200.62,69.1 -200.14,69.73 -199.62,70.36 -199.09,70.98 -198.52,71.59 -197.93,72.19 -197.32,72.79 -196.69,73.37 -196.02,73.95 -195.34,74.52 -188.68,79.92 -186.88,81.29 -184.94,82.6 -182.88,83.84 -180.69,85.01 -178.39,86.11 -175.98,87.12 -173.48,88.05 -170.89,88.89 -168.22,89.64 -165.49,90.29 -162.69,90.85 -159.85,91.32 -156.97,91.68 -154.06,91.94 -151.14,92.1 -148.21,92.16 -145.29,92.11 -142.38,91.96 -139.49,91.71 -136.65,91.36 -133.85,90.91 -131.11,90.36 -128.43,89.72 -125.84,88.98 -123.33,88.15 -120.91,87.23 184.85,-37.09 186.24,-37.68 187.6,-38.3 188.91,-38.95 190.18,-39.62 191.41,-40.32 192.59,-41.05 193.73,-41.81 194.81,-42.59 195.84,-43.39 196.83,-44.21 197.76,-45.05 198.63,-45.92 199.45,-46.8 200.22,-47.7 200.92,-48.62 201.57,-49.55 202.16,-50.5 202.69,-51.46 203.16,-52.43 203.57,-53.41 203.91,-54.4 204.2,-55.39 204.42,-56.4 204.57,-57.41 204.67,-58.42 204.7,-59.44 L204.7,-32.59 204.67,-31.57 204.57,-30.56 204.42,-29.55 204.2,-28.54 203.91,-27.55 203.57,-26.56 203.16,-25.58 202.69,-24.61 202.16,-23.65 201.57,-22.7 200.92,-21.77 200.22,-20.85 199.45,-19.95 198.63,-19.07 197.76,-18.2 196.83,-17.36 195.84,-16.54 194.81,-15.74 193.73,-14.96 192.59,-14.2 191.41,-13.47 190.18,-12.77 188.91,-12.1 187.6,-11.45 186.24,-10.83 184.85,-10.24 -120.91,114.08 -123.33,115 -125.84,115.83 -128.43,116.57 -131.11,117.21 -133.85,117.76 -136.65,118.21 -139.49,118.56 -142.38,118.81 -145.29,118.96 -148.21,119.01 -151.14,118.95 -154.06,118.79 -156.97,118.53 -159.85,118.17 -162.69,117.7 -165.49,117.14 -168.22,116.49 -170.89,115.74 -173.48,114.9 -175.98,113.97 -178.39,112.96 -180.69,111.86 -182.88,110.69 -184.94,109.45 -186.88,108.14 -188.68,106.77 -195.34,101.37 -196.02,100.8 -196.69,100.22 -197.32,99.64 -197.93,99.04 -198.52,98.44 -199.09,97.83 -199.62,97.21 -200.14,96.58 -200.62,95.95 -201.08,95.32 -201.51,94.67 -201.92,94.02 -202.3,93.37 -202.65,92.71 -202.98,92.05 -203.28,91.38 -203.55,90.71 -203.79,90.04 -204,89.36 -204.19,88.68 -204.34,88 -204.47,87.32 -204.57,86.64 -204.64,85.95 -204.69,85.27 -204.7,84.59Z"/>
+  <clipPath id="search-edge"><use href="#search-wall"/></clipPath>
+  <linearGradient id="glint" x2="1" y2="0.08"><stop offset="0%" stop-color="#4978ff" stop-opacity="0"/><stop offset="23%" stop-color="#4978ff" stop-opacity=".28"/><stop offset="43%" stop-color="#acc8ff" stop-opacity=".78"/><stop offset="54%" stop-color="#ffffff" stop-opacity=".98"/><stop offset="66%" stop-color="#b5ccff" stop-opacity=".76"/><stop offset="86%" stop-color="#4978ff" stop-opacity=".24"/><stop offset="100%" stop-color="#4978ff" stop-opacity="0"/></linearGradient>
+ </defs>
+ <g class="lip" transform="matrix(0.7318858258111735 0.501477325092841 -0.902659185167114 1.2333631509040146 0 0)">
+  <use href="#search-wall" fill="url(#milkEdge)"/>
+  <g clip-path="url(#search-edge)" pointer-events="none">
+   <rect class="glint" x="-114" y="-120" width="228" height="270" fill="url(#glint)" transform="translate(-326 0)"/>
+  </g>
+ </g>
+ <rect x="-211" y="-48" width="422" height="96" rx="43" fill="url(#frost)" stroke="white" stroke-width="2.4"/>
+ <rect x="-209" y="-46" width="418" height="92" rx="41" fill="url(#flash)" stroke="#e8edfc" stroke-width="1.5"/>
+ <rect x="-211" y="-48" width="422" height="96" rx="43" fill="none" stroke="#537dfe" class="find-outline" stroke-width="2.5"/>
+ <g class="ink"><g class="lens" transform="rotate(15 -157 -4)" stroke="#1244ff" stroke-width="5.4" fill="none" stroke-linecap="round"><circle cx="-157" cy="-4" r="16"/><path d="M-145 8l13 13"/></g>
+ <g class="sample"><rect x="-82" y="-7.3" width="101" height="14.6" rx="7.3" fill="#cdd5e9"/><path d="M0 -19V19" transform="translate(33 0)" stroke="#1c52ff" stroke-width="3.5" stroke-linecap="round"/></g>
+ </g></svg><input name="q" aria-label="Search components" type="text" enterkeyhint="search" spellcheck="false" maxlength="100" autocapitalize="off">
+ <button class="erase" type="button" aria-label="Clear search" hidden><svg viewBox="0 0 24 24"><path d="M9 5.25l6 13.5M19.5 6 4.5 18"/></svg></button></form><div class="layer control-wrap moving" style="transform:translateY(-20.000000%)">
+ <button role="switch" aria-checked="true" aria-label="Toggle the switch" type="button" class="unit tile control" style="left:24.834412%;top:52.400000%;width:31.911765%;height:19.571429%">
+ <svg aria-hidden="true" viewBox="-108.5 -56.5 217 137"><path class="hit" d="M-106.6,15.34 -106.59,15.86 -106.55,16.39 -106.5,16.91 -106.42,17.44 -106.32,17.96 -106.2,18.48 -106.06,19 -105.9,19.52 -105.71,20.04 -105.5,20.55 -105.28,21.07 -105.03,21.57 -104.76,22.08 -104.46,22.58 -104.15,23.08 -103.82,23.57 -103.47,24.06 -103.09,24.55 -102.7,25.03 -102.29,25.5 -101.86,25.97 -101.41,26.43 -100.94,26.89 -100.45,27.34 -99.94,27.78 -99.41,28.22 -80.77,43.34 -79.38,44.39 -77.9,45.4 -76.31,46.35 -74.63,47.25 -72.87,48.09 -71.02,48.87 -69.1,49.58 -67.11,50.22 -65.07,50.8 -62.97,51.3 -60.82,51.73 -58.64,52.09 -56.43,52.36 -54.2,52.57 -51.96,52.69 -49.71,52.73 -47.46,52.7 -45.23,52.58 -43.02,52.39 -40.83,52.12 -38.69,51.78 -36.58,51.35 -34.53,50.86 -32.54,50.29 -30.61,49.65 -28.76,48.95 91.36,0.11 92.43,-0.34 93.47,-0.82 94.48,-1.31 95.46,-1.83 96.4,-2.37 97.3,-2.93 98.17,-3.51 99.01,-4.11 99.8,-4.72 100.56,-5.35 101.27,-6 101.94,-6.67 102.57,-7.34 103.16,-8.03 103.7,-8.74 104.2,-9.45 104.65,-10.18 105.05,-10.91 105.41,-11.66 105.73,-12.41 105.99,-13.17 106.21,-13.94 106.38,-14.71 106.5,-15.48 106.57,-16.26 106.6,-17.04 L106.6,9.81 106.57,10.59 106.5,11.37 106.38,12.14 106.21,12.91 105.99,13.68 105.73,14.44 105.41,15.19 105.05,15.94 104.65,16.67 104.2,17.4 103.7,18.11 103.16,18.82 102.57,19.51 101.94,20.18 101.27,20.85 100.56,21.5 99.8,22.13 99.01,22.74 98.17,23.34 97.3,23.92 96.4,24.48 95.46,25.02 94.48,25.54 93.47,26.03 92.43,26.51 91.36,26.96 -28.76,75.8 -30.61,76.5 -32.54,77.14 -34.53,77.71 -36.58,78.2 -38.69,78.63 -40.83,78.97 -43.02,79.24 -45.23,79.43 -47.46,79.55 -49.71,79.58 -51.96,79.54 -54.2,79.42 -56.43,79.21 -58.64,78.94 -60.82,78.58 -62.97,78.15 -65.07,77.65 -67.11,77.07 -69.1,76.43 -71.02,75.72 -72.87,74.94 -74.63,74.1 -76.31,73.2 -77.9,72.25 -79.38,71.24 -80.77,70.19 -99.41,55.07 -99.94,54.63 -100.45,54.19 -100.94,53.74 -101.41,53.28 -101.86,52.82 -102.29,52.35 -102.7,51.88 -103.09,51.4 -103.47,50.91 -103.82,50.42 -104.15,49.93 -104.46,49.43 -104.76,48.93 -105.03,48.42 -105.28,47.92 -105.5,47.4 -105.71,46.89 -105.9,46.37 -106.06,45.85 -106.2,45.33 -106.32,44.81 -106.42,44.29 -106.5,43.76 -106.55,43.24 -106.59,42.71 -106.6,42.19Z" fill="url(#milkEdge)"/>
+ <g transform="matrix(0.91 -0.37 0.666 0.54 0 0)">
+ <rect x="-99" y="-47" width="198" height="94" rx="33" class="hit" fill="url(#frost)" stroke="#fff" stroke-width="2.4"/>
+ <rect x="-97" y="-45" width="194" height="90" rx="31" fill="none" stroke="#d7e1f8" opacity=".34" stroke-width="2.4"/>
+ <rect x="-98" y="-46" width="196" height="92" rx="32" fill="url(#flash)" opacity=".13"/>
+ <rect x="-93.5" y="-41.5" width="187" height="83" rx="29" class="shine" fill="url(#keyLight)" opacity=".3"/>
+ <rect x="-105.5" y="-53.5" width="211" height="107" rx="39.5" class="ring" stroke="#164afa" stroke-width="4" fill="none"/>
+ </g>
+ 
+ <g transform="matrix(0.91 -0.37 0.666 0.54 0 0)">
+ <rect x="-63" y="-30.5" width="126" height="61" rx="30.5" fill="url(#slate)" stroke="#fff" stroke-width="3"/>
+ <rect x="-63" y="-30.5" width="126" height="61" rx="30.5" class="activeColor" fill="url(#slot)"/>
+ <g clip-path="url(#knobSlot)">
+ <rect x="-63" y="-30.5" width="126" height="61" rx="30.5" transform="translate(4 -5)" fill="none" stroke="#001871" stroke-width="10" opacity=".14"/>
+ </g></g>
+ <g class="disc" transform="translate(28 -11.5)">
+ <ellipse cy="3.5" rx="38" ry="23" fill="url(#contact)"/>
+ <g transform="matrix(0.91 -0.37 0.666 0.54 0 0)"><circle r="24.3" fill="url(#knobRim)" stroke="#b8d7ff" stroke-width=".9"/></g>
+ <g transform="translate(0 -3.7) matrix(0.91 -0.37 0.666 0.54 0 0)"><circle r="24" fill="url(#knobFace)" stroke="#fff" stroke-width="1.45"/></g></g>
+ </svg></button></div><div class="layer launch-wrap moving" style="transform:translateY(-20.000000%)">
+ <button aria-label="Fly the paper plane" type="button" class="unit tile launch" style="left:54.810882%;top:40.560000%;width:31.911765%;height:19.571429%">
+ <svg aria-hidden="true" viewBox="-108.5 -56.5 217 137"><path class="hit" d="M-106.6,15.34 -106.59,15.86 -106.55,16.39 -106.5,16.91 -106.42,17.44 -106.32,17.96 -106.2,18.48 -106.06,19 -105.9,19.52 -105.71,20.04 -105.5,20.55 -105.28,21.07 -105.03,21.57 -104.76,22.08 -104.46,22.58 -104.15,23.08 -103.82,23.57 -103.47,24.06 -103.09,24.55 -102.7,25.03 -102.29,25.5 -101.86,25.97 -101.41,26.43 -100.94,26.89 -100.45,27.34 -99.94,27.78 -99.41,28.22 -80.77,43.34 -79.38,44.39 -77.9,45.4 -76.31,46.35 -74.63,47.25 -72.87,48.09 -71.02,48.87 -69.1,49.58 -67.11,50.22 -65.07,50.8 -62.97,51.3 -60.82,51.73 -58.64,52.09 -56.43,52.36 -54.2,52.57 -51.96,52.69 -49.71,52.73 -47.46,52.7 -45.23,52.58 -43.02,52.39 -40.83,52.12 -38.69,51.78 -36.58,51.35 -34.53,50.86 -32.54,50.29 -30.61,49.65 -28.76,48.95 91.36,0.11 92.43,-0.34 93.47,-0.82 94.48,-1.31 95.46,-1.83 96.4,-2.37 97.3,-2.93 98.17,-3.51 99.01,-4.11 99.8,-4.72 100.56,-5.35 101.27,-6 101.94,-6.67 102.57,-7.34 103.16,-8.03 103.7,-8.74 104.2,-9.45 104.65,-10.18 105.05,-10.91 105.41,-11.66 105.73,-12.41 105.99,-13.17 106.21,-13.94 106.38,-14.71 106.5,-15.48 106.57,-16.26 106.6,-17.04 L106.6,9.81 106.57,10.59 106.5,11.37 106.38,12.14 106.21,12.91 105.99,13.68 105.73,14.44 105.41,15.19 105.05,15.94 104.65,16.67 104.2,17.4 103.7,18.11 103.16,18.82 102.57,19.51 101.94,20.18 101.27,20.85 100.56,21.5 99.8,22.13 99.01,22.74 98.17,23.34 97.3,23.92 96.4,24.48 95.46,25.02 94.48,25.54 93.47,26.03 92.43,26.51 91.36,26.96 -28.76,75.8 -30.61,76.5 -32.54,77.14 -34.53,77.71 -36.58,78.2 -38.69,78.63 -40.83,78.97 -43.02,79.24 -45.23,79.43 -47.46,79.55 -49.71,79.58 -51.96,79.54 -54.2,79.42 -56.43,79.21 -58.64,78.94 -60.82,78.58 -62.97,78.15 -65.07,77.65 -67.11,77.07 -69.1,76.43 -71.02,75.72 -72.87,74.94 -74.63,74.1 -76.31,73.2 -77.9,72.25 -79.38,71.24 -80.77,70.19 -99.41,55.07 -99.94,54.63 -100.45,54.19 -100.94,53.74 -101.41,53.28 -101.86,52.82 -102.29,52.35 -102.7,51.88 -103.09,51.4 -103.47,50.91 -103.82,50.42 -104.15,49.93 -104.46,49.43 -104.76,48.93 -105.03,48.42 -105.28,47.92 -105.5,47.4 -105.71,46.89 -105.9,46.37 -106.06,45.85 -106.2,45.33 -106.32,44.81 -106.42,44.29 -106.5,43.76 -106.55,43.24 -106.59,42.71 -106.6,42.19Z" fill="url(#keyEdge)"/>
+ <g transform="matrix(0.91 -0.37 0.666 0.54 0 0)">
+ <rect x="-99" y="-47" width="198" height="94" rx="33" class="hit" fill="url(#key)" stroke="#6398ff" stroke-width="2.4"/>
+ <rect x="-97" y="-45" width="194" height="90" rx="31" fill="none" stroke="#9bcaff" opacity=".34" stroke-width="2.4"/>
+ <rect x="-98" y="-46" width="196" height="92" rx="32" fill="url(#flash)" opacity=".13"/>
+ <rect x="-93.5" y="-41.5" width="187" height="83" rx="29" class="shine" fill="url(#keyLight)" opacity=".3"/>
+ <rect x="-105.5" y="-53.5" width="211" height="107" rx="39.5" class="ring" stroke="#072ab2" stroke-width="4" fill="none"/>
+ </g>
+ 
+ <g class="launch-icon" color="white"><g transform="matrix(1.09 -.22 .19 .84 0 0)"><use href="#planeGlyph"/></g></g>
+ <g class="done" transform="matrix(.98 -.25 .32 .74 0 0)"><path d="M-22 1 -7 15 23 -15" pathLength="1" stroke-dasharray="1" fill="none" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+ </svg></button></div>
+<svg class="sheet sky" viewBox="-340 -350 680 700" aria-hidden="true"><path class="flight-line" fill="none" stroke="#4875ff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 8"/><g class="flyer" opacity="0" color="#1246ff"><path d="M-26 2 22-22 7 24 -3 9 -26 2Z M-3 9 22-22" stroke="currentColor" fill="white" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/></g></svg>
+</section>
+</main></div>
+</body></html>

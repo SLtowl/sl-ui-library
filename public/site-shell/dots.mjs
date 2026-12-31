@@ -1,25 +1,124 @@
-// The interactive dot field shared by the home page and Docs. Call it with the page's full-screen canvas.
+// Preserve the Docs field's spring and click wave, but repaint only the
+// cells under the pointer, their settling neighbours and any live waves.
 export function mountDots(canvas){
-const calm=matchMedia('(prefers-reduced-motion:reduce)');
-// Dots in the palette's grey; near the pointer they part and take the accent blue. A click sends a ring through them. It draws only while something moves.
-const probe=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
-const rgb=name=>{probe.fillStyle=getComputedStyle(document.documentElement).getPropertyValue(name).trim();probe.fillRect(0,0,1,1);return [...probe.getImageData(0,0,1,1).data].slice(0,3)};
-const BASE=rgb('--n8'),HOT=rgb('--b9');
-const ctx=canvas.getContext('2d'),GAP=26,REACH=200,PUSH=18;
-let W=0,H=0,dpr=1,dots=[],raf=0,mx=-9999,my=-9999,rings=[];
-function layout(){W=innerWidth;H=innerHeight;dpr=Math.min(devicePixelRatio||1,2);canvas.width=W*dpr;canvas.height=H*dpr;dots=[];for(let y=GAP/2;y<H+GAP;y+=GAP)for(let x=GAP/2;x<W+GAP;x+=GAP)dots.push({x,y,ox:0,oy:0,vx:0,vy:0,e:0});draw()}
-function draw(){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);ctx.fillStyle=`rgba(${BASE},.55)`;ctx.beginPath();for(const d of dots){if(d.e>.02)continue;ctx.moveTo(d.x+1.1,d.y);ctx.arc(d.x,d.y,1.1,0,6.283)}ctx.fill();
-  for(const d of dots){if(d.e<=.02)continue;const m=(a,b)=>a+(b-a)*d.e|0;ctx.fillStyle=`rgba(${m(BASE[0],HOT[0])},${m(BASE[1],HOT[1])},${m(BASE[2],HOT[2])},${(.55+.45*d.e).toFixed(3)})`;ctx.beginPath();ctx.arc(d.x+d.ox,d.y+d.oy,1.1+2.4*d.e,0,6.283);ctx.fill()}}
-function step(now){raf=0;let busy=false;rings=rings.filter(r=>now-r.t<900);
-  for(const d of dots){let tx=0,ty=0,te=0;const dx=d.x-mx,dy=d.y-my,dist=Math.hypot(dx,dy);if(dist<REACH){const f=1-dist/REACH,k=f*f;tx=dx/(dist||1)*PUSH*k;ty=dy/(dist||1)*PUSH*k;te=k}
-    for(const r of rings){const rx=d.x-r.x,ry=d.y-r.y,rd=Math.hypot(rx,ry),w=Math.abs(rd-(now-r.t)*.75);if(w<60){const a=(1-w/60)*(1-(now-r.t)/900);tx+=rx/(rd||1)*14*a;ty+=ry/(rd||1)*14*a;te=Math.max(te,a)}}
-    d.vx=(d.vx+(tx-d.ox)*.12)*.76;d.vy=(d.vy+(ty-d.oy)*.12)*.76;d.ox+=d.vx;d.oy+=d.vy;d.e+=(te-d.e)*.14;if(d.e<.002)d.e=0;
-    if(Math.abs(d.ox-tx)>.05||Math.abs(d.oy-ty)>.05||Math.abs(d.vx)>.05||Math.abs(d.vy)>.05||Math.abs(d.e-te)>.01)busy=true}
-  draw();if(busy||rings.length)wake()}
-function wake(){if(!raf&&!document.hidden&&!calm.matches)raf=requestAnimationFrame(step)}
-addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;mx=e.clientX;my=e.clientY;wake()},{passive:true});
-document.documentElement.addEventListener('pointerleave',()=>{mx=my=-9999;wake()});
-addEventListener('pointerdown',e=>{if(e.target.closest('a,button,sl-preview'))return;rings.push({x:e.clientX,y:e.clientY,t:performance.now()});wake()},{passive:true});
-let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(layout,160)},{passive:true});
-layout();
+  const ctx=canvas.getContext('2d')
+  const calm=matchMedia('(prefers-reduced-motion: reduce)')
+  const styles=getComputedStyle(document.documentElement)
+  const probe=document.createElement('canvas').getContext('2d',{willReadFrequently:true})
+  function rgb(name){
+    probe.fillStyle=styles.getPropertyValue(name).trim()
+    probe.fillRect(0,0,1,1)
+    return probe.getImageData(0,0,1,1).data.slice(0,3)
+  }
+  const gap=26,reach=200,base=rgb('--n8'),blue=rgb('--b9')
+  const colors=Array.from({length:101},(_,i)=>{
+    const c=base.map((n,k)=>Math.round(n+(blue[k]-n)*i/100))
+    return 'rgba('+c+','+(.55+.0045*i)+')'
+  })
+  let cols,rows,dpr,offsetX,offsetY,vx,vy,energy,dirty,frame=0,pointer,resize
+  const waves=[]
+  function include(x,y,r){
+    const l=Math.floor((x-r)/gap),t=Math.floor((y-r)/gap)
+    const b=Math.ceil((y+r)/gap),right=Math.ceil((x+r)/gap)
+    if(!dirty)dirty={l,t,b,right}
+    else{
+      dirty.l=Math.min(l,dirty.l);dirty.t=Math.min(t,dirty.t)
+      dirty.b=Math.max(b,dirty.b);dirty.right=Math.max(right,dirty.right)
+    }
+  }
+  function wake(){
+    if(!frame&&!document.hidden&&!calm.matches)frame=requestAnimationFrame(draw)
+  }
+  function draw(now){
+    frame=0
+    while(waves.length&&now-waves[0].start>=900)waves.shift()
+    for(const wave of waves){
+      wave.age=now-wave.start
+      wave.radius=wave.age*.75
+      include(wave.x,wave.y,wave.radius+60)
+    }
+    if(pointer)include(pointer.x,pointer.y,reach)
+    if(!dirty)return
+    const left=Math.max(0,dirty.l),top=Math.max(0,dirty.t)
+    const right=Math.min(cols,dirty.right),bottom=Math.min(rows,dirty.b)
+    dirty=null
+    ctx.clearRect(left*gap,top*gap,(right-left)*gap,(bottom-top)*gap)
+    ctx.fillStyle=colors[0]
+    ctx.beginPath()
+    let busy=false
+    for(let row=top;row<bottom;row++)for(let col=left;col<right;col++){
+      const i=row*cols+col,x=(col+.5)*gap,y=(row+.5)*gap
+      let tx=0,ty=0,power=0
+      if(pointer){
+        const dx=x-pointer.x,dy=y-pointer.y,sq=dx*dx+dy*dy
+        if(sq<reach*reach){
+          const dist=Math.sqrt(sq)
+          power=(1-dist/reach)**2
+          const push=18*power/(dist||1)
+          tx=dx*push;ty=dy*push
+        }
+      }
+      for(const wave of waves){
+        const dx=x-wave.x,dy=y-wave.y,dist=Math.sqrt(dx*dx+dy*dy)
+        const delta=Math.abs(dist-wave.radius)
+        if(delta>=60)continue
+        const k=(1-delta/60)*(1-wave.age/900),push=14*k/(dist||1)
+        tx+=dx*push;ty+=dy*push;power=Math.max(power,k)
+      }
+      if(power||energy[i]){
+        vx[i]=(vx[i]+(tx-offsetX[i])*.12)*.76
+        vy[i]=(vy[i]+(ty-offsetY[i])*.12)*.76
+        offsetX[i]+=vx[i];offsetY[i]+=vy[i]
+        energy[i]+=(power-energy[i])*.14
+        if(!power&&energy[i]<.002){
+          energy[i]=vx[i]=vy[i]=offsetX[i]=offsetY[i]=0
+        }else{
+          if(Math.abs(offsetX[i]-tx)>.05||Math.abs(offsetY[i]-ty)>.05||
+             Math.abs(vx[i])>.05||Math.abs(vy[i])>.05||Math.abs(power-energy[i])>.01)busy=true
+          // Include the previous displaced pixels in the next clear.
+          include(x,y,Math.max(Math.abs(offsetX[i]),Math.abs(offsetY[i]))+4)
+        }
+      }
+      if(energy[i]<=.02){
+        ctx.moveTo(x+1.1,y)
+        ctx.arc(x,y,1.1,0,2*Math.PI)
+      }
+    }
+    ctx.fill()
+    for(let row=top;row<bottom;row++)for(let col=left;col<right;col++){
+      const i=row*cols+col,e=energy[i]
+      if(e<=.02)continue
+      ctx.fillStyle=colors[Math.round(e*100)]
+      ctx.beginPath()
+      ctx.arc((col+.5)*gap+offsetX[i],(row+.5)*gap+offsetY[i],1.1+2.4*e,0,2*Math.PI)
+      ctx.fill()
+    }
+    if(busy||waves.length)wake()
+  }
+  function layout(){
+    cancelAnimationFrame(frame)
+    frame=0;waves.length=0;pointer=null
+    dpr=Math.min(devicePixelRatio||1,2)
+    canvas.width=innerWidth*dpr;canvas.height=innerHeight*dpr
+    ctx.setTransform(dpr,0,0,dpr,0,0)
+    cols=Math.ceil(innerWidth/gap+.5);rows=Math.ceil(innerHeight/gap+.5)
+    const buffer=()=>new Float32Array(cols*rows)
+    offsetX=buffer();offsetY=buffer();vx=buffer();vy=buffer();energy=buffer()
+    dirty={l:0,t:0,right:cols,b:rows}
+    draw(performance.now())
+  }
+  addEventListener('pointermove',e=>{
+    if(calm.matches||e.pointerType==='touch')return
+    pointer={x:e.clientX,y:e.clientY};wake()
+  },{passive:true})
+  document.documentElement.addEventListener('pointerleave',()=>{pointer=null;wake()})
+  addEventListener('pointerdown',e=>{
+    if(calm.matches||e.target.closest('a,button,sl-preview'))return
+    if(waves.length>=4)waves.shift()
+    waves.push({x:e.clientX,y:e.clientY,start:performance.now()})
+    wake()
+  },{passive:true})
+  addEventListener('resize',()=>{clearTimeout(resize);resize=setTimeout(layout,160)},{passive:true})
+  calm.addEventListener('change',layout)
+  layout()
 }

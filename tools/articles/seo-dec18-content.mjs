@@ -50,7 +50,7 @@ export function improveExistingArticles(articles) {
  'button-states':['animated-buttons','password-inputs'],
  'animated-buttons':['button-states','customize-ui-components'],
  'ai-ui-components':['customize-ui-components','command-palette-search'],
- 'customize-ui-components':['ai-ui-components','typography-sliders'],
+ 'customize-ui-components':['ai-ui-components','typography-sliders','animated-buttons'],
  'toggle-checkbox-button':['removable-filter-chips','button-states'],
  'password-inputs':['input-labels-placeholders','button-states'],
  'file-upload-feedback':['skeleton-empty-states','undo-status-feedback'],

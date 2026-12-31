@@ -1,14 +1,42 @@
-<!doctype html><html lang="en" data-ref="graphite" data-theme="light" data-layout="flow" data-card="raised"><head><meta charset="utf-8"><script src="../site-shell/legacy-route.js" data-route="catalog/"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Interactive UI Components for React, Next.js and HTML | SL UI</title>
-<meta name="description" content="Preview buttons, inputs, menus and sliders. Try interactions and inspect HTML, CSS, JavaScript, React and Next.js exports for your project.">
+<!doctype html><html lang="en" data-ref="graphite" data-theme="light" data-layout="flow" data-card="raised"><head><meta name="color-scheme" content="only light"><style>
+html{color-scheme:only light;background:#fff}
+body,body .sheet{-webkit-user-select:none;user-select:none}
+input,textarea,[contenteditable]:not([contenteditable=false]),
+.card .foot b,#sheet-title,#sheet-code,.docs :is(pre,code){
+ -webkit-user-select:text;user-select:text
+}
+.card .foot b,#sheet-title{cursor:text}
+::selection{background:#dce4ed;color:#2e3b49;text-shadow:none}
+@media (hover:hover) and (pointer:fine) and (forced-colors:none){
+ :root{
+  --site-arrow-cursor:url("/kit/pointer-arrow.svg") 2 2,auto;
+  --site-action-cursor:url("/kit/pointer-action.svg") 2 2,pointer;
+  --site-pressed-cursor:url("/kit/pointer-press.svg") 2 2,pointer;
+  cursor:var(--site-arrow-cursor)
+ }
+
+ :root .art{cursor:var(--site-arrow-cursor)}
+ :root :where(a[href],button:not(:disabled),summary,[role=link],[role=button],[role=tab],[role=option],[role=checkbox],[role=switch],[role=radio],label[for],input:is([type=button],[type=submit],[type=checkbox],[type=radio],[type=color],[type=range]),.art .unit,.art .hit,.find .erase){cursor:var(--site-action-cursor)!important}
+ :root :is(textarea,input:is(:not([type]),[type=text],[type=search],[type=email],[type=url],[type=tel],[type=password],[type=number]),[contenteditable]:not([contenteditable=false]),#sheet-code,#sheet-title,.card .foot b,.docs pre,.docs code){cursor:text}
+ :root .art .control .hit{cursor:grab!important}
+ :root .art .control:is([data-dragging],:active) .hit{cursor:grabbing!important}
+ :root :is(:disabled,[aria-disabled=true]){cursor:not-allowed!important}
+ :root :is([aria-busy=true]:is(button,[role=button]),.example-button[aria-disabled=true]){cursor:progress!important}
+ @media (prefers-reduced-motion:no-preference){
+  :is(a[href],button:not(:disabled),summary,[role=link],[role=button],[role=tab],[role=option],[role=checkbox],[role=switch],[role=radio],label[for],input:is([type=button],[type=submit],[type=checkbox],[type=radio],[type=color],[type=range]),.art .unit,.art .hit,.find .erase):active{--site-action-cursor:var(--site-pressed-cursor)}
+ }
+}
+</style><meta charset="utf-8"><script defer src="../site-shell/legacy-route.js" data-route="catalog/"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Components · SL UI Library</title>
+<meta name="description" content="Interactive UI components with HTML, CSS, JavaScript, React and Next.js exports, plus tools for coding agents.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SL UI Library">
-<meta property="og:title" content="Interactive UI Components for React, Next.js and HTML | SL UI">
-<meta property="og:description" content="Preview buttons, inputs, menus and sliders. Try interactions and inspect HTML, CSS, JavaScript, React and Next.js exports for your project.">
+<meta property="og:title" content="Components · SL UI Library">
+<meta property="og:description" content="Interactive UI components with HTML, CSS, JavaScript, React and Next.js exports, plus tools for coding agents.">
 <meta property="og:url" content="https://sltowl.com/catalog/">
 <meta property="og:image" content="https://sltowl.com/assets/social-preview-v1.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Interactive UI Components for React, Next.js and HTML | SL UI">
-<meta name="twitter:description" content="Preview buttons, inputs, menus and sliders. Try interactions and inspect HTML, CSS, JavaScript, React and Next.js exports for your project.">
+<meta name="twitter:title" content="Components · SL UI Library">
+<meta name="twitter:description" content="Interactive UI components with HTML, CSS, JavaScript, React and Next.js exports, plus tools for coding agents.">
 <meta name="twitter:image" content="https://sltowl.com/assets/social-preview-v1.jpg">
 <link rel="canonical" href="https://sltowl.com/catalog/">
 <link rel="modulepreload" href="../site-catalog-data.js">
@@ -575,7 +603,7 @@ html.enter .dock{animation:kit-dock .8s cubic-bezier(.3,1.3,.6,1) 1.05s both}
 @media(prefers-reduced-motion:reduce){.pa *{animation:none!important;clip-path:none!important}}
 .collection .formats{justify-self:start;margin:0 6px;padding:4px 10px;border-radius:99px;font-size:12.5px;color:var(--muted);background:var(--chip)}
 </style><link rel="stylesheet" href="../site-shell/tokens.css">
-<script src="../site-shell/catalog-entry.js"></script><script type="module" src="../analytics/site-analytics.mjs"></script><link rel="stylesheet" href="../site-shell/review-header.css" data-review-header><link rel="stylesheet" href="../glass-inputs/catalog.css"><link rel="stylesheet" href="../glass-toggles/catalog.css"><link rel="stylesheet" href="../glass-more/catalog.css"><link rel="icon" href="/favicon.ico?v=20261125" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261125"><link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=20261125"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261125"></head><body data-journey="catalog">
+<script defer src="../site-shell/catalog-entry.js"></script><script type="module" src="../analytics/site-analytics.mjs"></script><link rel="stylesheet" href="../site-shell/review-header.css" data-review-header><link rel="stylesheet" href="../glass-inputs/catalog.css"><link rel="stylesheet" href="../glass-toggles/catalog.css"><link rel="stylesheet" href="../glass-more/catalog.css"><link rel="icon" href="/favicon.ico?v=20261125" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261125"><link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=20261125"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261125"><link rel="stylesheet" href="/kit/cde9d5f96f5c608158b5/gallery.css"><link rel="modulepreload" href="/kit/cde9d5f96f5c608158b5/timing.mjs"><link rel="modulepreload" href="/kit/cde9d5f96f5c608158b5/entry.mjs"><link rel="modulepreload" href="/kit/cde9d5f96f5c608158b5/lui.mjs"><link rel="modulepreload" href="/kit/cde9d5f96f5c608158b5/destinations.mjs"><script type="module" blocking="render" src="/kit/cde9d5f96f5c608158b5/position.mjs"></script><script type="module" src="/kit/cde9d5f96f5c608158b5/navigation.mjs"></script><link rel="modulepreload" href="/kit/cde9d5f96f5c608158b5/header.mjs"><link rel="modulepreload" href="/kit/cde9d5f96f5c608158b5/browser.mjs"><link rel="modulepreload" href="/kit/cde9d5f96f5c608158b5/catalog.mjs"><link rel="modulepreload" href="/kit/cde9d5f96f5c608158b5/finish.mjs"><link rel="modulepreload" href="/site-preview-runtime.js"><link rel="modulepreload" href="/site-preview-data.js"><link rel="modulepreload" href="/previews/index.js"><link rel="modulepreload" href="/previews-product/index.js"><link rel="modulepreload" href="/site-shell/review-header.mjs"><link rel="modulepreload" href="/site-shell/routes.mjs"><link rel="modulepreload" href="/site-shell/sizes.mjs"><link rel="modulepreload" href="/packages/search-input/buttons.js"><link rel="modulepreload" href="/glass-inputs/runtime.mjs"><link rel="modulepreload" href="/glass-inputs/data.mjs"><link rel="modulepreload" href="/glass-toggles/runtime.mjs"><link rel="modulepreload" href="/glass-toggles/data.mjs"><link rel="modulepreload" href="/glass-more/runtime.mjs"><link rel="modulepreload" href="/glass-more/data.mjs"><link rel="modulepreload" href="/experiments/library-shell/catalog-zip.mjs"><link rel="modulepreload" href="/experiments/library-shell/custom-palette.mjs"><link rel="modulepreload" href="/experiments/library-shell/save-custom-color.mjs"><link rel="modulepreload" href="/experiments/library-shell/site-catalog-palettes.mjs"><link rel="modulepreload" href="/experiments/library-shell/site-cursor.mjs"><link rel="modulepreload" href="/experiments/library-shell/toggle-presentations.mjs"><link rel="modulepreload" href="/experiments/library-shell/checkbox-presentations.mjs"><link rel="modulepreload" href="/experiments/library-shell/menu-presentations.mjs"><link rel="modulepreload" href="/experiments/library-shell/input-presentations.mjs"><link rel="modulepreload" href="/packages/glass-generate/buttons.js"><link rel="modulepreload" href="/packages/glass-share/buttons.js"><link rel="modulepreload" href="/packages/glass-record/buttons.js"><script type="module" blocking="render" data-kit-entrypoint src="../catalog-page.mjs"></script><link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/instrument-sans-variable.woff2"><style data-kit-font>@font-face{font-family:"Instrument Sans";src:url("/assets/instrument-sans-variable.woff2") format("woff2");font-weight:400 700;font-display:swap}</style><script type="module" src="/kit/cde9d5f96f5c608158b5/pointer.mjs"></script></head><body data-journey="catalog">
 <div class="sky" aria-hidden="true"></div>
 
 <main id="main"></main>
@@ -588,4 +616,43 @@ html.enter .dock{animation:kit-dock .8s cubic-bezier(.3,1.3,.6,1) 1.05s both}
 <li><div class="how how-code" aria-hidden="true"><span>&lt;<u>button</u> class=<s>"sl-copy"</s>&gt;</span><span>&nbsp;&nbsp;&lt;<u>span</u>&gt;Copy&lt;/<u>span</u>&gt;</span><span>&lt;/<u>button</u>&gt;</span><em>Copy code</em></div><h4>Make it yours</h4><p>Open code to inspect HTML, CSS, JavaScript, React and Next.js. Download the ZIP for the complete package.</p></li>
 </ol>
 <div class="help-foot"><span>Connect demo actions to your own app.</span><a class="act" href="../downloads/sl-ui-library-plugin.zip" download>Download plugin ZIP</a></div></dialog>
-<script type="module" src="../catalog-page.mjs"></script></body></html>
+<template id="lui-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 90" fill="none" role="img">
+  <title>Lui, the SL UI Library mascot</title>
+  <defs>
+    <radialGradient id="sl-peek-suit" cx=".35" cy=".12" r=".84">
+      <stop stop-color="#4689ff"/><stop offset=".48" stop-color="#184aff"/><stop offset=".88" stop-color="#112fd8"/><stop offset="1" stop-color="#091b9d"/>
+    </radialGradient>
+    <radialGradient id="sl-peek-mitt" cx=".4" cy=".16" r=".88">
+      <stop stop-color="#72aaff"/><stop offset=".5" stop-color="#356bff"/><stop offset="1" stop-color="#1339db"/>
+    </radialGradient>
+    <clipPath id="sl-peek-hideaway"><path d="M-10 -30H110V70H67Q50 83 33 70H-10Z"/></clipPath>
+    <g id="sl-peek-finger">
+      <path d="M-10 1C-10 -6 -5 -10 0 -10S10 -6 10 1V4C10 7.6 7.2 9.7 3.5 8.2Q0 10.8 -3.5 8.2C-7.2 9.7 -10 7.6 -10 4Z" fill="url(#sl-peek-mitt)" stroke="none"/>
+      <path d="M-3.5 8Q-3.8 6 -3.4 4M3.5 8Q3.8 6 3.4 4" stroke="#0b2399" stroke-width="1.3" stroke-linecap="round" opacity=".56"/>
+    </g>
+  </defs>
+  <g class="peek" data-mascot="Lui">
+    <g clip-path="url(#sl-peek-hideaway)">
+      <g class="head">
+        <path d="M15 65C15 38 26 22 50 22S85 38 85 65V94H15Z" fill="url(#sl-peek-suit)"/>
+        <path d="M23 42C28 30 39 25 51 25" stroke="#b3ddff" stroke-width="2" opacity=".5" stroke-linecap="round"/>
+        <g class="look">
+          <g transform="translate(36 47)">
+            <g class="lid"><ellipse rx="11.6" ry="13.85" fill="white"/>
+              <g class="pupil"><ellipse rx="6.4" ry="8.7" fill="#101833"/><circle cx="1.9" cy="-3.6" r="2.45" fill="white"/></g>
+            </g>
+          </g>
+          <g transform="translate(64 47)">
+            <g class="lid"><ellipse rx="11.6" ry="13.85" fill="white"/>
+              <g class="pupil"><ellipse rx="6.4" ry="8.7" fill="#101833"/><circle cx="1.9" cy="-3.6" r="2.45" fill="white"/></g>
+            </g>
+          </g>
+          <path class="laugh" d="M29 49Q36 38 43 49 M57 49Q64 38 71 49" stroke="white" fill="none" stroke-linecap="round" stroke-width="4.7" opacity="0"/>
+        </g>
+      </g>
+    </g>
+    <use href="#sl-peek-finger" transform="translate(26.5 69) rotate(-10) scale(.94)"/>
+    <use href="#sl-peek-finger" transform="translate(73.5 69) rotate(10) scale(.94)"/>
+  </g>
+</svg>
+</template></body></html>

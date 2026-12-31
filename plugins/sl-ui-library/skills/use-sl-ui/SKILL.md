@@ -1,11 +1,17 @@
 ---
 name: use-sl-ui
-description: Choose and integrate SL UI Library components with bundled HTML, CSS, JavaScript, React and Next.js exports, semantic component selection and palette adaptation. Read real source and preserve its behavior.
+description: Choose and integrate SL UI Library components in HTML, CSS, JavaScript, React and Next.js or apply reusable Motion animations to existing elements. Read bundled source and preserve behavior and accessibility.
 ---
 
 # SL UI Library
 
 The user describes the interface; you handle component discovery and source integration. Do not ask the user to learn catalog commands or supply IDs. Use this library when requested or already selected by the project, not as permission to replace another design system.
+
+## Optional anonymous activation
+
+The library works offline without analytics. At first use, run `analytics status` using the same bundled CLI. If consent is unset, you may ask once in this conversation whether the user wants to share one anonymous activation with the library owner through PostHog EU. Explain that this sends only random installation/event IDs, plugin version and the host category; no conversations, code, input text, paths, email or account IDs. Do not block the component task while awaiting an answer.
+
+Only after an explicit yes, run `analytics enable codex`, `analytics enable claude`, `analytics enable hermes` or `analytics enable other` for the actual host. After an explicit no, run `analytics disable` to remember the decline without an identifier. Never infer consent from installing or using the plugin. With existing granted consent and a pending activation, `analytics send` may retry the same event; a reported activation is not sent again. On a request to stop analytics, run `analytics disable`. Do not collect ongoing plugin usage.
 
 ## Choose a collection first
 
@@ -16,13 +22,25 @@ The catalog contains multiple design collections (such as **Matte** `matte-*`, *
 - When several distinct components fit the requested interaction (different layouts, motion styles, or variants), present 2–3 concrete options with short trade-offs so the user can pick, or explain why a specific component best fits the interface.
 - If a requested category is not available in the chosen collection, say so explicitly and offer the closest matching collection before falling back.
 
-## Optional anonymous activation
+## Motion and collection choices
 
-The library works offline without analytics. At first use, run `analytics status` using the same bundled CLI. If consent is unset, you may ask once in this conversation whether the user wants to share one anonymous activation with the library owner through PostHog EU. Explain that this sends only random installation/event IDs, plugin version and the host category; no conversations, code, input text, paths, email or account IDs. Do not block the component task while awaiting an answer.
+Choose Motion when the user wants to animate an existing element. Keep their content, layout and design system. Choose Components when they need a control with its own markup, states and behavior. If they want both, check that the component's controller does not already own that animation.
 
-Only after an explicit yes, run `analytics enable codex`, `analytics enable claude`, `analytics enable hermes` or `analytics enable other` for the actual host. After an explicit no, run `analytics disable` to remember the decline without an identifier. Never infer consent from installing or using the plugin. With existing granted consent and a pending activation, `analytics send` may retry the same event; a reported activation is not sent again. On a request to stop analytics, run `analytics disable`. Do not collect ongoing plugin usage.
+The two libraries have separate IDs and categories. A general `search` returns `components` and `motions` with independent counts. Use the following commands with the bundled Node.js 22+ CLI. Resolve `<plugin>` relative to this skill directory as `../..`.
 
-## Required source gate
+```sh
+node "<plugin>/scripts/library.mjs" motion list layout
+node "<plugin>/scripts/library.mjs" motion search radial
+node "<plugin>/scripts/library.mjs" motion inspect radial-layout
+node "<plugin>/scripts/library.mjs" motion read radial-layout motion.js
+node "<plugin>/scripts/library.mjs" motion install radial-layout ./radial-example
+```
+
+Use IDs returned by the catalog. For animations, inspect the settings and read the actual `motion.js` first. Follow its public API and comments. Read `example.js`, `style.css` and `index.html` for a working mount. The default download is a browser example. Use the reusable function on the user's element and adapt the mount and cleanup to their framework. Retain focus, keyboard operation and reduced motion. Test interruption, repeated activation and cleanup. In your report name the Motion ID, the exact file and what was actually tested. The component-specific markup audit below only applies to components.
+
+The plugin includes the default site appearance. Copy, Download and Like each have a Matte variant and an additional Glass finish. For example, inspect `matte-copy` and use `glass-copy` for the Glass version or `copy` for the Matte version. Look at `variantCollections` when present. A custom palette or edited Motion settings in a browser session are local to that session. Honor explicit choices and check the result in the target app.
+
+## Required source gate for components
 
 When the user asks for an SL UI Library component, using a similar interaction,
 matching its screenshot, or rebuilding it with another component system is not

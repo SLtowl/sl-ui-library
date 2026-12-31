@@ -18,7 +18,15 @@ for(const engine of ['chromium','firefox']){const b=await(engine==='chromium'?ch
  }
  await p.goto(base+'/docs/articles/button-states/');const gen=p.locator('[data-glass-component=glass-generate]'),share=p.locator('[data-glass-component=glass-share]');await share.locator('.mx.ready').waitFor();await p.waitForTimeout(1700);await p.locator('[data-glass-scene=blue]').click();await share.getByRole('button',{name:'Share',exact:true}).click();await p.evaluate(()=>{window.originalHost=document.querySelector('[data-glass-component=glass-share]');window.originalMx=window.originalHost.shadowRoot.querySelector('.mx');});
  await switchTo('ru');check(tag+' original demo nodes/state/theme preserved',await p.evaluate(()=>window.originalHost===document.querySelector('[data-glass-component=glass-share]')&&window.originalMx===window.originalHost.shadowRoot.querySelector('.mx')&&window.originalMx.dataset.s==='b'&&window.originalHost.shadowRoot.querySelector('.tile').style.getPropertyValue('--c1')==='#6f96ff'));
- await p.locator('#code-tab').click();await p.locator('#code-panel [data-docs-copy]').click();await p.waitForFunction(()=>window.lastCopy);check(tag+' Copy still uses literal complete source',await p.evaluate(()=>window.lastCopy===document.querySelector('#code-panel code').textContent));check(tag+' Copy feedback uses new language',await p.locator('#code-panel [data-copy-label]').textContent()==='Скопировано');
+ await p.locator('#code-tab').click();
+ for(const id of ['glass-generate','glass-share']){
+  await p.locator('[data-component-tab='+id+']').click();
+  const panel=p.locator('#panel-'+id);
+  await panel.locator('[data-docs-copy]').click();
+  await p.waitForFunction(id=>window.lastCopy===document.querySelector('#panel-'+id+' code').textContent,id);
+  check(tag+id+' Copy uses selected component',await p.evaluate(id=>window.lastCopy.includes(id+'/buttons.js'),id));
+  check(tag+id+' Copy feedback uses new language',await panel.locator('[data-copy-label]').textContent()==='Скопировано');
+ }
  await switchTo('en');await p.goBack();await p.waitForFunction(()=>document.documentElement.lang==='ru');await idle();check(tag+' Back restores language without remount',await p.evaluate(()=>window.originalMx===document.querySelector('[data-glass-component=glass-share]').shadowRoot.querySelector('.mx')));
  await p.goForward();await p.waitForFunction(()=>document.documentElement.lang==='en');await idle();
  const para=p.locator('#reading article>section:not(.first-demo)>p').nth(3);await para.scrollIntoViewIfNeeded();await p.waitForTimeout(800);const top=await para.evaluate(e=>e.getBoundingClientRect().top);await p.evaluate(()=>document.querySelector('.language [lang=ru]').click());await p.waitForFunction(()=>document.documentElement.lang==='ru');await idle();check(tag+' reading anchor retained',Math.abs(await para.evaluate(e=>e.getBoundingClientRect().top)-top)<2,{top,after:await para.evaluate(e=>e.getBoundingClientRect().top)});

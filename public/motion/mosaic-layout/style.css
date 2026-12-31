@@ -1,0 +1,155 @@
+@font-face{font-family:Instrument;src:url(font.woff2);font-weight:400 800;font-display:swap}
+body{margin:0;display:grid;place-items:center;min-height:100svh;grid-template-columns:minmax(0,1fr)}
+.demo,.demo *{box-sizing:border-box;user-select:none;-webkit-user-select:none}
+.demo{
+ --ease:cubic-bezier(.22,.75,.16,1);
+ --blue:#245ff5;
+ --muted:#626e83;
+ color:#161a24;
+ font:500 15px/1.3 Instrument,Arial,sans-serif;
+ width:min(460px,calc(100% - clamp(26px,10vw,64px)));
+ background:white;border-radius:24px;
+ border:1px solid #dce1ec;
+ padding:18px;
+ box-shadow:0 10px 25px -12px #17284926,0 2px 5px #23315a0a
+}
+.demo :is(h2,p,figure,dl,dd){margin:0}
+.demo h2{font-size:21px;letter-spacing:-.045em;font-weight:630}
+.demo header,.demo footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.demo button{font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;background:none;padding:0;color:inherit;cursor:pointer}
+.demo button:where(:not(.surface)){transition:color .2s,background .2s,box-shadow .25s}
+.demo button:disabled{cursor:default}
+.demo button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.demo button svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
+@media(max-width:600px){.demo{padding:14px;font-size:14px}.demo h2{font-size:18px}}
+@media(max-width:390px),(max-height:405px){.demo{width:min(460px,calc(100% - 16px));padding:12px}}
+@media(max-height:300px){.demo{padding:9px 12px;border-radius:18px}}
+.demo[data-motion-off],.demo[data-motion-off] *,.demo[data-motion-off] *::before,.demo[data-motion-off] *::after{transition:none!important;animation:none!important}
+@media(prefers-reduced-motion:reduce){.demo *,.demo *::before,.demo *::after{transition:none!important;animation:none!important}}
+
+.demo.sequence{
+  width:min(90vw,145svh,462px);height:min(89vw,calc(100svh - 26px),365px);
+  padding:clamp(9px,2.8vw,14px);border-radius:clamp(17px,5.8vw,25px);
+  --gap:clamp(6px,1.95vw,10px);--radius:clamp(9px,3.45vw,16px);
+  --soft:#f3f6fa;--active:#e6efff;--paint:280ms;
+  --small:clamp(13px,3.65vw,16px);
+  display:grid;gap:var(--gap);isolation:isolate
+}
+.sequence button{touch-action:manipulation}
+.sequence .piece{
+  position:relative;display:grid;place-items:center;min-width:0;min-height:0;
+  border-radius:var(--radius);background:var(--soft);color:#55657f;
+  transition:background-color var(--paint),color var(--paint)
+}
+.sequence .piece[data-lit]{background:var(--active);color:var(--blue)}
+.sequence .piece:focus-visible{outline-offset:1px}
+.sequence .art{display:grid;place-items:center;container-type:size;width:100%;height:100%;pointer-events:none}
+.sequence .art>*{grid-area:1/1;opacity:0;transition:opacity var(--paint);pointer-events:none}
+.sequence .label-stack{display:grid;text-align:center;pointer-events:none}
+.sequence .label-stack>span{grid-area:1/1;visibility:hidden}
+.sequence .label-stack>span[data-current]{visibility:visible}
+.sequence .sculpture{position:relative;width:var(--size,81cqmin);height:var(--size,81cqmin);filter:drop-shadow(0 3px 3px #0c308716)}
+.sequence .sculpture::before,.sequence .sculpture::after{
+ content:"";position:absolute;inset:0;isolation:isolate;background:var(--form,none) no-repeat center top /100% 200%
+}
+.sequence .sculpture::after{background-position:center bottom;opacity:0;transition:opacity var(--paint)}
+.sequence [data-lit] .sculpture::after{opacity:1}
+.sequence:not([data-target=Objects]) .art .sculpture::before,
+.sequence:not([data-target=Objects]) .art .sculpture::after{transition:none}
+/* Artwork can move outside its button, for example into the Snap canvas. */
+.sequence .art svg{
+ width:var(--glyph,42cqmin);height:var(--glyph,42cqmin);
+ fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round
+}
+.sequence .letter{font-size:var(--glyph,42cqmin);line-height:1;letter-spacing:-.07em;padding-right:.07em;font-weight:650}
+.sequence .serif{font-family:Georgia,serif;font-weight:500}
+.sequence .italic{font-style:italic}
+.sequence[data-target=Objects] .sculpture,.sequence[data-target=Type] .letter,
+.sequence[data-target=Icons] .art svg,.sequence[data-target=Numbers] .number,.sequence[data-target=Photos] .photo{opacity:1}
+/* Keep unused artwork out of the rendering tree. During a target change
+   both layers stay visible until the crossfade finishes. */
+@supports (transition-behavior:allow-discrete){
+ .sequence .art>*{display:none;transition:opacity var(--paint),display var(--paint) allow-discrete}
+ .sequence[data-target=Objects] .sculpture,.sequence[data-target=Type] .letter,
+ .sequence[data-target=Icons] .art svg,.sequence[data-target=Numbers] .number,
+ .sequence[data-target=Photos] .photo{display:block}
+ @starting-style{.demo.sequence[data-switched] .art>*{opacity:0}}
+}
+.sequence .photo{width:100%;height:100%;inset:0;position:absolute;object-fit:cover}
+.sequence .number{font-variant-numeric:tabular-nums;font-size:clamp(14px,33cqmin,28px);letter-spacing:-.04em;font-weight:610}
+.sequence button:focus-visible{outline-offset:1px}
+@media(hover:hover){
+ .sequence .piece:not([data-lit]):hover{background:#eaf0fb;color:#2e5aba}
+ .sequence .piece[data-lit]:hover{background:#ddeaff}
+}
+@media(max-width:360px) and (min-height:335px){.demo.sequence{height:min(117vw,100svh - 22px)}}
+@media(max-height:285px){.demo.sequence{height:calc(100svh - 15px);--gap:6px;padding:8px;border-radius:17px;--radius:10px}}
+@media(prefers-reduced-motion:reduce){.demo.sequence{--paint:0ms!important}}
+
+.sequence.interactive{
+ position:relative;container-type:size;grid-template:100%/100%;place-items:center;
+ --lift:0 5px 13px -4px #245ff570,inset 0 1px 1px #ffffff42;
+ --instant:min(150ms,var(--paint));--ease-out:cubic-bezier(.2,.76,.22,1)
+}
+.interactive .field{
+ position:relative;width:100%;height:100%;grid-area:1/1;
+ touch-action:pan-y;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none
+}
+.interactive .piece{
+ position:absolute;top:50%;left:50%;translate:-50% -50%;touch-action:inherit;
+ background:#f1f4f9;color:#4e607e;
+ transition:background-color var(--instant),color var(--instant),box-shadow var(--instant)
+}
+.interactive .art{position:absolute;inset:0}
+.interactive .piece .sculpture{filter:none}
+.interactive .piece[data-lit]{background:var(--active);color:var(--blue)}
+.interactive[data-target=Icons] .piece[data-lit],.interactive[data-target=Type] .piece[data-lit]{
+ color:white;background:var(--blue);box-shadow:var(--lift)
+}
+.interactive .piece:focus-visible{outline-offset:2px}
+.interactive .piece:disabled{opacity:1}
+.interactive [aria-hidden=true]{pointer-events:none}
+
+.mosaic .stage{
+ --bar:clamp(36px,14cqh,48px);
+ --space:clamp(9px,4.5cqh,17px);
+ grid-area:1/1;width:100%;height:min(100%,82cqw + var(--bar) + var(--space));
+ display:grid;grid-template:minmax(0,1fr) var(--bar)/100%;gap:var(--space);justify-items:center
+}
+.mosaic .field{overflow:clip;cursor:pointer;border-radius:var(--radius);touch-action:pan-y}
+.mosaic .field:active,.mosaic .field:active .piece{cursor:grabbing}
+.mosaic .field .piece:focus-visible{outline:0}
+.mosaic .field .piece:focus-visible::after{
+ content:"";position:absolute;left:50%;top:50%;translate:-50% -50%;width:var(--focus-w);height:var(--focus-h);
+ border-radius:var(--radius);box-shadow:inset 0 0 0 2px white,inset 0 0 0 4px var(--blue)
+}
+.mosaic .field .piece{
+ width:100%;height:100%;border-radius:0;pointer-events:auto;cursor:pointer;transition:none;
+ background:#f0f4fa;color:#506380;--glyph:47cqmin;--size:90cqmin
+}
+.mosaic[data-target=Photos] .piece .art{container-type:normal}
+.mosaic .field .piece:nth-child(odd){background:#e6eeff;color:var(--blue)}
+.mosaic .piece .photo{
+ inset:50% auto auto 0;width:100%;height:auto;translate:0 -50%
+}
+.mosaic .piece .letter{font-size:41cqmin}
+.mosaic .arrangements{
+ position:relative;display:flex;height:var(--bar);align-items:center;
+ --slot:clamp(42px,13cqw,53px);
+ background:#f0f3f8;border-radius:99px;padding:3px;isolation:isolate
+}
+.mosaic .arrangements button{
+ height:100%;width:var(--slot);border-radius:99px;
+ color:#6c7d98;-webkit-tap-highlight-color:transparent;
+ transition:color var(--instant) var(--ease-out)
+}
+.mosaic .arrangements button:focus-visible{outline-offset:1px}
+.mosaic .arrangements button[data-lit]{color:var(--blue)}
+.mosaic .arrangements svg{width:clamp(18px,6cqw,22px);height:auto;fill:currentColor;stroke:none}
+.mosaic .marker{
+ position:absolute;left:3px;inset-block:3px;width:var(--slot);z-index:-1;
+ background:white;border-radius:99px;box-shadow:0 2px 5px #1b2d481a,0 0 0 1px #20325408
+}
+@media(hover:hover){
+ .mosaic .arrangements button:not([data-lit]):hover{color:#263e6b}
+}

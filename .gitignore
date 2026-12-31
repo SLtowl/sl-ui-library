@@ -10,3 +10,4 @@ Thumbs.db
 /.local/
 /public/analytics/config.json
 /plugins/sl-ui-library/assets/analytics-config.json
+/public/motion/*.zip

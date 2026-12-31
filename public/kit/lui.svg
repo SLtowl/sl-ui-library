@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 90" fill="none" role="img">
+  <title>Lui, the SL UI Library mascot</title>
+  <defs>
+    <radialGradient id="sl-peek-suit" cx=".35" cy=".12" r=".84">
+      <stop stop-color="#4689ff"/><stop offset=".48" stop-color="#184aff"/><stop offset=".88" stop-color="#112fd8"/><stop offset="1" stop-color="#091b9d"/>
+    </radialGradient>
+    <radialGradient id="sl-peek-mitt" cx=".4" cy=".16" r=".88">
+      <stop stop-color="#72aaff"/><stop offset=".5" stop-color="#356bff"/><stop offset="1" stop-color="#1339db"/>
+    </radialGradient>
+    <clipPath id="sl-peek-hideaway"><path d="M-10 -30H110V70H67Q50 83 33 70H-10Z"/></clipPath>
+    <g id="sl-peek-finger">
+      <path d="M-10 1C-10 -6 -5 -10 0 -10S10 -6 10 1V4C10 7.6 7.2 9.7 3.5 8.2Q0 10.8 -3.5 8.2C-7.2 9.7 -10 7.6 -10 4Z" fill="url(#sl-peek-mitt)" stroke="none"/>
+      <path d="M-3.5 8Q-3.8 6 -3.4 4M3.5 8Q3.8 6 3.4 4" stroke="#0b2399" stroke-width="1.3" stroke-linecap="round" opacity=".56"/>
+    </g>
+  </defs>
+  <g class="peek" data-mascot="Lui">
+    <g clip-path="url(#sl-peek-hideaway)">
+      <g class="head">
+        <path d="M15 65C15 38 26 22 50 22S85 38 85 65V94H15Z" fill="url(#sl-peek-suit)"/>
+        <path d="M23 42C28 30 39 25 51 25" stroke="#b3ddff" stroke-width="2" opacity=".5" stroke-linecap="round"/>
+        <g class="look">
+          <g transform="translate(36 47)">
+            <g class="lid"><ellipse rx="11.6" ry="13.85" fill="white"/>
+              <g class="pupil"><ellipse rx="6.4" ry="8.7" fill="#101833"/><circle cx="1.9" cy="-3.6" r="2.45" fill="white"/></g>
+            </g>
+          </g>
+          <g transform="translate(64 47)">
+            <g class="lid"><ellipse rx="11.6" ry="13.85" fill="white"/>
+              <g class="pupil"><ellipse rx="6.4" ry="8.7" fill="#101833"/><circle cx="1.9" cy="-3.6" r="2.45" fill="white"/></g>
+            </g>
+          </g>
+          <path class="laugh" d="M29 49Q36 38 43 49 M57 49Q64 38 71 49" stroke="white" fill="none" stroke-linecap="round" stroke-width="4.7" opacity="0"/>
+        </g>
+      </g>
+    </g>
+    <use href="#sl-peek-finger" transform="translate(26.5 69) rotate(-10) scale(.94)"/>
+    <use href="#sl-peek-finger" transform="translate(73.5 69) rotate(10) scale(.94)"/>
+  </g>
+</svg>

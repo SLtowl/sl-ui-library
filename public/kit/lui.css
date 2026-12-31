@@ -1,0 +1,132 @@
+.lui-figure,.lui-figure *{pointer-events:none!important;user-select:none}
+.lui-figure,.lui-figure svg{display:block;width:100%;height:auto}
+.book-art .guide-lui{position:absolute}
+.book-art .guide-lui img{width:100%}
+.lui-figure .lid,.lui-figure .mitt{transform-box:fill-box;transform-origin:center}
+.lui-figure .head{transform-origin:50px 69px;transition:transform .4s var(--kit-ease)}
+.lui-figure .pupil{transition:transform .32s var(--kit-ease)}
+.lui-figure .lid,.lui-figure .laugh{transition:opacity .12s}
+.lui-figure.happy .lid{opacity:0}
+.lui-figure.happy .laugh{opacity:1}
+.guide-lui .lui-figure .head{transition:translate .38s var(--kit-ease)}
+.guide-lui .lui-figure.shy .head{translate:0 72px}
+.guide-lui .mitt{transition:transform .34s var(--kit-ease)}
+/* The two hands hold the page even when the eyes disappear. */
+.guide-lui .lui-figure.shy .mitt{transform:translateY(1.4px) scaleY(.94)}
+.lui-figure:is(.scurry,.catchable,.carried){touch-action:none;-webkit-touch-callout:none}
+/* Leave the paws and the controls under the ledge click-through. */
+.lui-figure:is(.scurry,.catchable,.carried:not(.returning))::after{
+ content:'';position:absolute;inset:21% 15% 24%;border-radius:48%;
+ pointer-events:auto;touch-action:none;cursor:grab
+}
+.lui-figure.carried{
+ position:fixed;left:0;top:0;z-index:1000;--lui-delay:0ms;aspect-ratio:10/9
+}
+.lui-figure.carried:not(.returning)::after{cursor:grabbing}
+.lui-figure.scurry:hover .mitt{animation-play-state:running,paused}
+.lui-figure.scurry:hover .peek{animation-play-state:paused}
+/* The transparent area above the ledge only becomes a handle once the
+   face is visible. Underlying controls stay reachable during the entrance. */
+@keyframes lui-handle{from{visibility:hidden}to{visibility:visible}}
+.lui-figure.scurry::after{animation:lui-handle .28s step-end}
+/* Fold each limb behind the dome, never crop the whole character.
+   Both poses share the coordinates of the eyes and the grip on the rim. */
+.lui-figure .lui-full{
+ position:absolute;inset:0 auto auto 0;overflow:visible;scale:1;rotate:var(--lean,0deg);
+ --tuck:0ms;--unfold:cubic-bezier(.25,.65,.27,1)
+}
+.lui-full .peek{transform-origin:50px 69px}
+/* Both paths share the dome above the hands. Round the belly as the
+   arms release. Older SVG engines use a curved aperture instead. */
+@supports (d:path("M0 0H1")){
+ .carried:not(.held) .lui-belly{
+  d:path("M15 65C15 38 26 22 50 22S85 38 85 65C85 69 85 70 67 70C61 74.3 55.7 76.5 50 76.5S39 74.3 33 70C15 70 15 69 15 65Z")
+ }
+}
+@supports not (d:path("M0 0H1")){
+ .lui-full .lui-suit{clip-path:ellipse(68% 41.67% at 50% 22.09%)}
+ .held .lui-suit{clip-path:ellipse(68% 64% at 50% 22.09%)}
+}
+.lui-full .lui-boot{transform-origin:35px 90px;transform:translateY(-36px) rotate(-15deg) scale(.5)}
+.lui-full .lui-arm{transform-origin:13px 79px;transform:translate(13.5px,-10px) rotate(-28deg) scale(.96)}
+.lui-full .lui-sleeve{transform-origin:13px 79px;transform:scale(.36)}
+.carried.held .lui-full{scale:1.22}
+.held :is(.lui-boot,.lui-arm,.lui-sleeve){transform:none}
+@media(prefers-reduced-motion:no-preference){
+ .carried .lui-full{
+  transition:scale .34s var(--unfold) var(--tuck),rotate .2s var(--kit-ease)
+ }
+ .carried .lui-suit{transition:clip-path .31s var(--unfold) var(--tuck)}
+ .carried .lui-belly{transition:d .31s var(--unfold) var(--tuck)}
+ .carried :is(.lui-arm,.lui-sleeve,.lui-boot){transition:transform .3s var(--unfold) var(--tuck)}
+ .held .lui-arm{transition-delay:34ms}
+ .held .lui-arm:last-child{transition-delay:62ms}
+ .held .lui-boot{transition:transform .32s cubic-bezier(.22,.69,.32,1.12) 52ms}
+ .held .lui-boot:last-child{transition-delay:87ms}
+ .returning .lui-full{
+  --tuck:var(--land-in);--unfold:cubic-bezier(.36,0,.29,1);transition-duration:.29s,.23s
+ }
+ .returning :is(.lui-suit,.lui-belly){transition-duration:.29s}
+ .returning :is(.lui-boot,.lui-sleeve){transition-duration:.21s}
+}
+/* Five equally wide layers captured from the same approved SVG. The
+   dome is clipped at the ledge as it rises. The paws sit over the dock. */
+.lui-print{position:relative;display:block;aspect-ratio:10/9}
+.lui-print span{position:absolute;inset:0}
+.lui-print .lui-edge{bottom:15%;overflow:clip;border-radius:0 0 20% 20%/0 0 12% 12%}
+.lui-print :is(.head,.lid,.pupil,.mitt){
+ background:url('/kit/lui-dock.webp') no-repeat 0 0/500% 100%
+}
+.lui-print .head{height:calc(100% / .85);transform-origin:50% 76.67%}
+.lui-print .lid{background-position-x:25%;transform-origin:50% 52.22%}
+.lui-print .pupil{background-position-x:50%}
+.lui-print .mitt{background-position-x:75%;transform-origin:26.5% 76.67%}
+.lui-print .mitt:last-child{background-position-x:100%;transform-origin:73.5% 76.67%}
+.lui-ledge{display:block;pointer-events:none;position:absolute;height:1px;top:-1px;left:10%;right:10%;z-index:2}
+#dock>.lui-ledge{inset:-1px calc(var(--trim)/2 + 38px) auto}
+#dock:has(.dock-hint.shown)>.lui-ledge,body:has(dialog[open]) #dock>.lui-ledge{visibility:hidden}
+.docs section:has(>.lui-ledge){position:relative}
+.lui-ledge .lui-figure{
+ position:absolute;top:0;left:50%;width:60px;translate:-50% -76.67%;
+ --lui-delay:0ms
+}
+.docs .lui-ledge .lui-figure{width:62px;left:75%}
+.docs .lui-ledge[data-side=left] .lui-figure{left:25%}
+.guide-lui .lui-figure{--lui-delay:.4s}
+@media(max-width:650px){
+ .lui-ledge .lui-figure,.docs .lui-ledge .lui-figure{width:52px}
+}
+/* First one paw hooks the edge, then the other. The dome follows in a
+   single rise. Percentages keep the dock sprite and the Docs SVG in sync. */
+@keyframes lui-up{
+ 0%{transform:translateY(65%) rotate(-6deg);animation-timing-function:cubic-bezier(.23,.45,.2,1)}
+ 72%{transform:translateY(-2%) rotate(1deg);animation-timing-function:ease-in-out}
+ 100%{transform:none}
+}
+@keyframes lui-grip{
+ 0%{transform:translateY(4px) scale(.66);opacity:0}
+ 65%{transform:translateY(-1.6px) scale(1);opacity:1}
+ 100%{transform:none;opacity:1}
+}
+@keyframes lui-duck{to{transform:translateY(65%) rotate(3deg)}}
+@keyframes lui-release{to{transform:translateY(3px) scale(.76);opacity:0}}
+@keyframes lui-shuffle{
+ 0%,100%{transform:none}
+ 50%{transform:translateY(-3%) rotate(2deg)}
+}
+@keyframes lui-paw{0%,100%{transform:none}50%{transform:translateY(-3px) rotate(-8deg)}}
+@media(prefers-reduced-motion:no-preference){
+ .lui-figure.peeking .head{animation:lui-up .6s linear calc(var(--lui-delay) + .11s) backwards}
+ .lui-figure.peeking .mitt{animation:lui-grip .28s var(--kit-ease) var(--lui-delay) backwards}
+ .lui-figure.peeking .mitt:last-child{animation-delay:calc(var(--lui-delay) + 75ms)}
+ .lui-figure.scurry .peek{animation:lui-shuffle .25s ease-in-out 1.31s 4;transform-origin:50% 76.67%}
+ .lui-figure.scurry .mitt{animation:lui-grip .28s var(--kit-ease) backwards,lui-paw .46s ease-in-out 1.3s 2}
+ .lui-figure.scurry .mitt:last-child{animation-delay:.075s,1.53s}
+ .lui-figure.leaving .head{animation:lui-duck .22s ease-in both}
+ .lui-figure.leaving .mitt{animation:lui-release .15s ease-in .08s both}
+ .lui-figure.leaving .mitt:last-child{animation-delay:.13s}
+}
+@media(prefers-reduced-motion:reduce){
+ .lui-ledge{display:none}
+ .lui-figure *{animation:none!important;transition:none!important}
+}

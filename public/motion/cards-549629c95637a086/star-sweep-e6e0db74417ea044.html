@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Star Sweep</title>
+<style>@font-face{font-family:Instrument;src:url(../../assets/instrument-sans-variable.woff2);font-weight:400 800;font-display:swap}
+body{margin:0;display:grid;place-items:center;min-height:100svh;grid-template-columns:minmax(0,1fr)}
+.demo,.demo *{box-sizing:border-box;user-select:none;-webkit-user-select:none}
+.demo{
+ --ease:cubic-bezier(.22,.75,.16,1);
+ --blue:#245ff5;
+ --muted:#626e83;
+ color:#161a24;
+ font:500 15px/1.3 Instrument,Arial,sans-serif;
+ width:min(460px,calc(100% - clamp(26px,10vw,64px)));
+ background:white;border-radius:24px;
+ border:1px solid #dce1ec;
+ padding:18px;
+ box-shadow:0 10px 25px -12px #17284926,0 2px 5px #23315a0a
+}
+.demo :is(h2,p,figure,dl,dd){margin:0}
+.demo h2{font-size:21px;letter-spacing:-.045em;font-weight:630}
+.demo header,.demo footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.demo button{font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;background:none;padding:0;color:inherit;cursor:pointer}
+.demo button:where(:not(.surface)){transition:color .2s,background .2s,box-shadow .25s}
+.demo button:disabled{cursor:default}
+.demo button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.demo button svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
+@media(max-width:600px){.demo{padding:14px;font-size:14px}.demo h2{font-size:18px}}
+@media(max-width:390px),(max-height:405px){.demo{width:min(460px,calc(100% - 16px));padding:12px}}
+@media(max-height:300px){.demo{padding:9px 12px;border-radius:18px}}
+.demo[data-motion-off],.demo[data-motion-off] *,.demo[data-motion-off] *::before,.demo[data-motion-off] *::after{transition:none!important;animation:none!important}
+@media(prefers-reduced-motion:reduce){.demo *,.demo *::before,.demo *::after{transition:none!important;animation:none!important}}
+
+
+.demo.study{
+ --ink:#171e2c;--line:#546687;--accent:#245ff5;--fog:#f2f5fa;--tint:#e6efff;--rule:#d6dfed;
+ width:min(90vw,145svh,462px);height:min(89vw,calc(100svh - 26px),365px);
+ padding:clamp(9px,2.8vw,14px);border-radius:clamp(17px,5.8vw,25px);
+ display:grid;grid-template:100%/100%;color:var(--ink);container-type:size;
+}
+.demo.study .surface{
+ position:relative;display:block;width:100%;height:100%;border-radius:16px;
+ -webkit-tap-highlight-color:transparent;touch-action:pan-y;outline:0;contain:layout style;
+ font:inherit;color:inherit;isolation:isolate;cursor:pointer
+}
+.demo.study .surface:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.demo.study .surface[data-action="hover"]{cursor:default}
+.demo.study .surface[data-action="drag"]{cursor:grab}
+.demo.study .surface[data-action="drag"]:active{cursor:grabbing}
+.demo.study .surface[data-axis="y"]{touch-action:pan-x}
+.demo.study .surface[data-axis="turn"]{touch-action:none}
+.study .motion-root{
+ position:absolute;inset:0;pointer-events:none;display:block;overflow:clip;
+ border-radius:inherit;isolation:isolate;container-type:size;
+}
+.study .motion-root>svg:first-child{position:absolute;inset:0;width:100%;height:100%;
+ display:block;fill:none;stroke:none;stroke-width:1;stroke-linejoin:round;stroke-linecap:round}
+.study .motion-root text{font-family:Instrument,Arial,sans-serif;letter-spacing:-.035em;font-weight:590;font-variant-numeric:tabular-nums}
+.study .motion-root .normal{letter-spacing:0;font-weight:530}
+.study .surface[data-action="scroll"]{overflow-y:auto;scrollbar-width:none;overflow-anchor:none;overscroll-behavior:auto;touch-action:pan-y}
+.study .surface[data-action="scroll"]::-webkit-scrollbar{display:none}
+.study [data-action="scroll"] .motion-root{position:sticky;inset:0;height:100%}
+.study .spacer{display:block;height:140%;pointer-events:none}
+@media(max-width:360px) and (min-height:335px){.demo.study{height:min(117vw,100svh - 22px)}}
+@media(max-height:285px){.demo.study{height:calc(100svh - 15px);padding:8px;border-radius:17px}}
+@media(forced-colors:active){.demo.study .surface:focus-visible{outline-color:Highlight}}
+
+.study .surface[data-map]{container-type:size;cursor:default}
+.study .hotspot{
+ --px:min(.3125cqw,.4166667cqh);
+ position:absolute;left:calc(50% + (var(--u) - 160)*var(--px));top:calc(50% + (var(--v) - 120)*var(--px));
+ width:calc(var(--w)*var(--px));height:calc(var(--h)*var(--px));transform:translate(-50%,-50%);
+ border-radius:12px;-webkit-tap-highlight-color:transparent
+}
+.study .hotspot:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.study [data-map] .motion-root,.study [data-map] .motion-root *{pointer-events:none}
+@media(forced-colors:active){.study .hotspot[aria-pressed=true]{outline:2px solid Highlight}}</style>
+
+
+</head>
+<body>
+<div class="demo study">
+  <div class="surface" data-map data-action="hover" data-axis="x" role="group" aria-label="Star Sweep">
+    <span class="motion-root" aria-hidden="true"></span>
+  </div>
+</div>
+<script>// Star Sweep
+// Use effect.select(index), effect.toggle(index), or effect.clear(). Coordinates in the artwork are 320 by 240.
+// const effect = starSweep(element)
+// effect.to(1) animates forward. effect.to(0) reverses. Call effect.destroy() on removal.
+
+function starSweep(host, config){
+  if(config !== starSweep.defaults) config = {...starSweep.defaults, ...config}
+  function recipe(g){
+    const marks=series(5,i=>[46+i*57,113,56,(i+1)+(i?' stars':' star'),88])
+    const stars=marks.map(([x,y],i)=>{
+     const holder=group(g,x,y)
+     const shape=place(group(holder),-21.6,-21.6,1.8)
+     const base=path(shape,icons[4],edge,1.85,soft)
+     const fill=path(shape,icons[4],'#dc8816',1.65,'#ffbd43')
+     fill.style.transformBox='fill-box'
+     const accents=series(3,j=>place(path(holder,'M0 -1V-7','#ed9519',2.4),0,0,1,(j-1)*42))
+     return {x,y,holder,base,fill,accents}
+    })
+    const notch=path(g,'M-6 4L0 -2L6 4',blue,2.35)
+    return {marks,initial:3,scrub:true,paint(v,f){
+     const value=(f.i+1)*f.p
+     stars.forEach((star,i)=>{
+      const p=unit(value-i)
+      if(star.prev===p&&star.selected===v[i])return
+      star.prev=p;star.selected=v[i]
+      const {x,y,holder,fill,accents}=star
+      const t=arc(p)
+      fill.style.clipPath='inset(-9% '+fixed((1-p)*117-8)+'% -9% -9%)'
+      show(fill,unit(p*9))
+      place(holder,x,y-7*t-3*v[i],1+.087*t+.062*v[i],-12*t)
+      accents.forEach((el,j)=>{
+       const a=(j-1)*.65,d=24+p*9
+       show(place(el,d*Math.sin(a),-d*Math.cos(a),.7+.3*t,(j-1)*37),t)
+      })
+     })
+     show(place(notch,f.x,158+6*(1-f.p)),f.p)
+    }}
+   }
+
+  function unit(v){return Math.min(1,Math.max(0,v))}
+  function arc(p){return Math.sin(p*Math.PI)}
+  function series(n,make){return Array.from({length:n},(_,i)=>make(i))}
+  function fixed(v){return Math.round(v*1000)/1000}
+  const ink='#171e2c',blue='#245ff5',line='#556989',muted='#93a4bf',edge='#d9e2f1',soft='#f1f5fa',sky='#e6efff',paper='#fff'
+  const painted=Symbol('svg attributes')
+  function put(node,key,value){
+   const previous=node[painted]??=Object.create(null)
+   if(previous[key]===value)return
+   previous[key]=value
+   node.setAttribute(key,value)
+  }
+  function attrs(node,values){
+   for(const key in values)if(Object.hasOwn(values,key))put(node,key,values[key])
+   return node
+  }
+  function svg(parent,name,values={}){
+   const node=document.createElementNS('http://www.w3.org/2000/svg',name)
+   parent.append(node)
+   return attrs(node,values)
+  }
+  function canvas(host){
+   const node=svg(host,'svg',{viewBox:'0 0 320 240','aria-hidden':'true',width:'100%',height:'100%',fill:'none',stroke:'none','stroke-linecap':'round','stroke-linejoin':'round'})
+   node.style.display='block'
+   return node
+  }
+  function group(parent,x=0,y=0){return place(svg(parent,'g'),x,y)}
+  function place(node,x=0,y=0,scale=1,angle=0){
+   put(node,'transform','translate('+fixed(x)+' '+fixed(y)+') rotate('+fixed(angle)+') scale('+fixed(scale)+')')
+   return node
+  }
+  function show(node,alpha){put(node,'opacity',fixed(unit(alpha)));return node}
+  function box(g,x,y,width,height,rx=6,fill=soft){return svg(g,'rect',{x,y,width,height,rx,fill})}
+  function stroke(node,color=blue,width=3){return attrs(node,{stroke:color,'stroke-width':width})}
+  function path(g,d,color=blue,width=3,fill='none'){return stroke(svg(g,'path',{d,fill}),color,width)}
+  const icons=[
+   'M12 3 22 8.5 12 14 2 8.5 12 3 M2.5 13 12 18 21.5 13 M2.5 17 12 22 21.5 17',
+   'M12 20.5 4.1 13a5.6 5.6 0 0 1 7.9-8 5.6 5.6 0 0 1 7.9 8Z',
+   'M12 2.8C13.4 9.6 14.4 10.6 21.2 12 14.4 13.4 13.4 14.4 12 21.2 10.6 14.4 9.6 13.4 2.8 12 9.6 10.6 10.6 9.6 12 2.8Z',
+   'M3 12a9 9 0 1 1 18 0 9 9 0 1 1-18 0M3 12h18M8 12a4 9 0 1 1 8 0 4 9 0 1 1-8 0',
+   'm12 2.7 3.04 6.15 6.8.99-4.92 4.8 1.16 6.77L12 18.2l-6.08 3.21 1.16-6.77-4.92-4.8 6.8-.99Z',
+   'M20.9 14A9 9 0 0 1 10 3.1 9.05 9.05 0 1 0 20.9 14Z',
+   'M5 20.5V5.7A2.7 2.7 0 0 1 7.7 3h8.6A2.7 2.7 0 0 1 19 5.7v14.8L12 16Z',
+   'M5 5h14q3 0 3 3v8q0 3-3 3H5q-3 0-3-3V8q0-3 3-3ZM2.8 6.4 12 13l9.2-6.6',
+   'M5 7h2L9 4h6l2 3h2q3 0 3 3v7q0 3-3 3H5q-3 0-3-3v-7q0-3 3-3Zm3.5 6a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0',
+   'M3 12a9 9 0 1 1 18 0 9 9 0 1 1-18 0M12 7v5l3 2',
+   'm12 2 9 5v10l-9 5-9-5V7Zm-9 5 9 5 9-5m-9 5v10M7.5 4.5l9 5',
+   'M9 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0V5l11-2v13a3 3 0 1 1-6 0 3 3 0 1 1 6 0'
+  ]
+  function focusStage(host,o,recipe){
+   const prior=Array.from(host.childNodes)
+   host.replaceChildren()
+   const art=recipe(canvas(host),o,host)
+   let marks=art.marks
+   if(!marks?.length)throw Error('Provide selectable targets')
+   const n=marks.length,rotary=Number.isFinite(art.neutral)
+   let index=art.initial??0,alive=true,goal=0,position=0,skin=o.target
+   let aims=Array(n).fill(0),live=aims.slice()
+   let focus={x:0,y:0,i:0,p:0,turn:0}
+   const values=aims.slice()
+   const paint=data=>{
+    if(rotary)focus.bearing=data[n+1]
+    const q=position=data[0]
+    live=values
+    let s=0,x=0,y=0,j=0,largest=0
+    for(let i=0;i<n;i++){
+     const v=values[i]=data[i+1];s+=v;x+=marks[i][0]*v;y+=marks[i][1]*v;j+=i*v
+     largest=Math.max(v,largest)
+    }
+    focus.x=s>0?x/s:marks[index][0];focus.y=s>0?y/s:marks[index][1]
+    focus.index=index
+    focus.i=s>0?j/s:index
+    focus.p=unit(s);focus.turn=s>0?unit((1-largest/s)*2):0
+    if(art.sequence)live=art.sequence(focus)
+    art.paint(live,focus)
+    o.onProgress?.(q)
+   }
+   const timing=Object.create(o)
+   const driver=layoutDriver(host,rotary?[0,...live,art.neutral]:[0,...live],paint,timing,{independent:!!art.multiple})
+   function move(mode){
+    const vector=[goal,...aims]
+    if(rotary){
+     // Keep a continuous angle, even on the seam or a third quick turn.
+     const delta=goal?index-art.neutral:0
+     const bearing=art.neutral+(delta-n*Math.round(delta/n))*goal
+     const current=focus.bearing??art.neutral
+     vector.push(bearing+n*Math.round((current-bearing)/n))
+    }
+    driver.move(vector,mode)
+   }
+   function apply(i,v,mode,exclusive){
+    if(!alive||!Number.isInteger(i)||i<0||i>=n||!Number.isFinite(v))return
+    const changed=i!==index
+    const active=aims.some(value=>value>0)
+    if(exclusive)aims.fill(0)
+    index=i;aims[i]=unit(v);goal=aims[i]
+    timing.duration=o.duration*(changed&&active&&!art.multiple ? art.transfer??.68 : 1)
+    move(mode)
+   }
+   function clear(mode){
+    if(!alive)return
+    aims.fill(0);goal=0;timing.duration=o.duration*.78
+    move(mode)
+   }
+   function restore(state,mode='instant'){
+    if(!alive)return
+    if(!Array.isArray(state)){apply(art.initial??0,state?1:0,mode,true);return}
+    if(state.length!==n+1||!state.every(Number.isFinite))return
+    index=Math.max(0,Math.min(n-1,Math.round(state[0])))
+    aims=state.slice(1).map(unit)
+    goal=aims[index];move(mode)
+   }
+   function hit(x,y,radius=0){
+    if(art.hit)return art.hit(x,y)
+    if(art.overlay){
+     const pick=art.overlay(x,y)
+     if(pick>=0)return pick
+    }
+    let result=-1,best=Infinity
+    for(let i=0;i<n;i++){
+     const [cx,cy,size,,height=size]=marks[i]
+     const dx=Math.abs(x-cx),dy=Math.abs(y-cy)
+     if(dx>size/2+radius||dy>height/2+radius)continue
+     const cost=dx*dx+dy*dy
+     if(cost<best){result=i;best=cost}
+    }
+    return result
+   }
+   return {
+    to(v,mode){apply(index,v,mode,true)},
+    select(i,mode){if(i===-1)clear(mode);else apply(i,1,mode,!art.multiple)},
+    toggle(i,mode){
+     if(art.sequence&&goal>.5&&Number.isInteger(i)&&i>=0&&i<n)clear(mode)
+     else apply(i,aims[i]>.5?0:1,mode,!art.multiple)
+    },
+    hit,restore,clear,get controls(){return art},get index(){return index},
+    get position(){return position},get goal(){return goal},get selected(){return goal>0?index:-1},
+    get state(){return [index,...aims]},get values(){return live.slice()},
+    refresh(){
+     if(!alive)return
+     if(skin!==o.target){
+      skin=o.target
+      art.destroy?.();host.replaceChildren()
+      Object.assign(art,recipe(canvas(host),o,host))
+      marks=art.marks
+      paint(rotary?[position,...live,focus.bearing]:[position,...live])
+     }
+     if(!o.enabled)driver.stop()
+    },
+    destroy(){
+     if(!alive)return
+     alive=false;driver.destroy();art.destroy?.()
+     host.replaceChildren(...prior)
+    }}
+  }
+
+  // Tween a small set of layout coordinates together. Interruptions start
+  // from the last painted values, including a reversal during a release.
+  function layoutDriver(host,initial,paint,options,{damped=false,reference,followRate=12,independent=false}={}){
+   const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+   // Each tween has fixed dimensions. Reuse the buffers, including on reversal.
+   const current=initial.slice(),origin=initial.slice(),guide=initial.slice()
+   // A second checkbox, loader, or reaction has its own start time.
+   const since=independent?initial.map(()=>0):null
+   const spans=independent?initial.map(()=>0):null
+   let target=initial,frame=0,start=0,length=0,ease,easing,following=false,last=0
+   let width=0,height=0,itemWidth=0,itemHeight=0
+   function draw(){if(width&&height)paint(current,width,height,itemWidth,itemHeight)}
+   function measure(){
+    // Read untransformed geometry together, only when the layout changes.
+    const w=host.clientWidth,h=host.clientHeight
+    // A hidden category has no box. Retain the last useful measurement.
+    if(!w||!h){if(frame)stop();return}
+    const iw=reference?.offsetWidth||0,ih=reference?.offsetHeight||0
+    if(width===w&&height===h&&itemWidth===iw&&itemHeight===ih)return
+    width=w;height=h;itemWidth=iw;itemHeight=ih
+    draw()
+   }
+   function curve(value){
+    if(value==='linear')return t=>t
+    const [a,b,c,d]=value.slice(13,-1).split(',').map(Number)
+    const cubic=(t,x,y)=>3*t*(1-t)*((1-t)*x+t*y)+t*t*t
+    return x=>{
+     let low=0,high=1
+     for(let i=0;i<14;i++){
+      const t=(low+high)/2
+      if(cubic(t,a,c)<x)low=t
+      else high=t
+     }
+     return cubic((low+high)/2,b,d)
+    }
+   }
+   function stop(){
+    cancelAnimationFrame(frame)
+    frame=0
+    for(let i=0;i<current.length;i++)current[i]=target[i]
+    draw()
+   }
+   // Follow with critical damping. Cap the lead on long sweeps so a single
+   // frame cannot flash through the entire strip. Keep velocity on retarget.
+   function follow(dt){
+    const step=damped?Math.min(dt,48)*followRate*options.speed/options.duration:dt/32
+    const decay=Math.exp(-step)
+    let settled=true
+    for(let i=0;i<current.length;i++){
+     const end=target[i]
+     if(damped){
+      const goal=guide[i]+Math.max(-.8,Math.min(.8,end-guide[i]))
+      const distance=guide[i]-goal
+      guide[i]=goal+distance*decay
+      current[i]=goal+(current[i]-goal+distance*step)*decay
+     }else current[i]=end+(current[i]-end)*decay
+     if(Math.abs(end-current[i])>=.0005||(damped&&Math.abs(end-guide[i])>=.0005))settled=false
+    }
+    return settled
+   }
+   function tick(time){
+    if(reduce.matches||!options.enabled)return stop()
+    if(following){
+     const settled=follow(Math.max(1,time-last))
+     last=time
+     if(settled)return stop()
+    }else if(independent){
+     let settled=true
+     for(let i=0;i<current.length;i++){
+      if(current[i]===target[i])continue
+      const k=spans[i]>0?(time-since[i])/spans[i]:1
+      if(k>=1){current[i]=target[i];continue}
+      current[i]=origin[i]+(target[i]-origin[i])*ease(Math.max(0,k))
+      settled=false
+     }
+     if(settled)return stop()
+    }else{
+     const progress=Math.max(0,(time-start)/length)
+     if(progress>=1)return stop()
+     const p=ease(progress)
+     for(let i=0;i<current.length;i++)current[i]=origin[i]+(target[i]-origin[i])*p
+    }
+    draw()
+    frame=requestAnimationFrame(tick)
+   }
+   function move(next,mode='move'){
+    const instant=mode==='instant'||reduce.matches||!options.enabled
+    if((!instant||!frame)&&next.every((n,i)=>n===target[i]))return
+    if(instant){target=next;stop();return}
+    if(independent){
+     const now=performance.now()
+     for(let i=0;i<current.length;i++){
+      if(target[i]===next[i])continue
+      origin[i]=current[i]
+      since[i]=now
+      spans[i]=options.duration/options.speed*Math.max(.25,Math.sqrt(Math.abs(next[i]-current[i])))
+     }
+    }
+    target=next
+    if(mode==='track'&&(!following||!frame)){
+     last=performance.now()-(damped?0:12)
+     if(damped)for(let i=0;i<current.length;i++)guide[i]=current[i]
+    }
+    following=mode==='track'
+    if(!following){
+     if(!independent)for(let i=0;i<current.length;i++)origin[i]=current[i]
+     length=options.duration/options.speed
+     if(easing!==options.easing){
+      easing=options.easing
+      ease=curve(easing)
+     }
+     start=performance.now()
+    }
+    if(!frame)frame=requestAnimationFrame(tick)
+   }
+   const observer=new ResizeObserver(measure)
+   observer.observe(host)
+   if(reference)observer.observe(reference,{box:'border-box'})
+   reduce.addEventListener('change',stop)
+   measure()
+   return {move,stop,measure,get running(){return !!frame},destroy(){
+    cancelAnimationFrame(frame)
+    observer.disconnect()
+    reduce.removeEventListener('change',stop)
+   }}
+  }
+
+
+  return focusStage(host,config,recipe)
+}
+
+starSweep.defaults = {
+  "enabled": true,
+  "duration": 760,
+  "speed": 1,
+  "easing": "cubic-bezier(.37,.05,.24,1)"
+}
+</script>
+<script>// Move across the stars to preview a rating. Click to hold it, click another rating to change or press Escape to clear.
+
+const title="Star Sweep"
+
+const scene=document.querySelector('.demo')
+const surface=scene.querySelector('.surface')
+const host=surface.querySelector('.motion-root')
+const settings=starSweep.defaults
+const sample=starSweep(host,settings)
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+let resting=0
+
+
+// These hooks are optional. A standalone example waits for user input.
+// The offline example also respects the motion switch for CSS feedback.
+if(!settings.enabled)scene.setAttribute('data-motion-off','')
+let cue, seen, dequeue, touched=false
+function stopCue(){
+  if(touched)return
+  touched=true
+  dequeue?.()
+  clearTimeout(cue)
+  seen?.disconnect()
+}
+function startLayoutPreview(delay,schedule){
+  if(touched||!settings.enabled||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+  function play(){
+    if(touched||document.hidden||!settings.enabled||matchMedia('(prefers-reduced-motion: reduce)').matches)return 0
+    // Leave an informative resting frame while the page is scrolling or
+    // other demos have priority. Prepare only the demo about to play.
+    if(typeof preparePreview==='function')preparePreview()
+    stopCue()
+    demonstrate()
+    const stagger=(settings.delay||0)*Math.max(0,scene.querySelectorAll('.piece').length-1)
+    return (settings.duration+stagger)/settings.speed
+  }
+  seen=new IntersectionObserver(([entry])=>{
+    clearTimeout(cue)
+    dequeue?.()
+    if(entry.intersectionRatio<.48 || touched)return
+    cue=setTimeout(()=>{
+      if(schedule)dequeue=schedule(play)
+      else play()
+    },delay)
+  },{threshold:.48})
+  seen.observe(scene)
+}
+// The catalog calls this as a card leaves view or goes behind the dialog.
+function previewSnapshot(){return touched?layoutState():null}
+function settlePreview(){
+ if(!touched)return
+ restoreScene(layoutState())
+}
+function replayLayout(){stopCue();demonstrate()}
+function restoreLayout(state){
+  stopCue()
+  if(state!=null) restoreScene(state)
+}
+scene.addEventListener('pointerdown',stopCue)
+scene.addEventListener('focusin',stopCue)
+// A catalog frame can restore a selection as soon as the example is
+// mounted. Waiting for the last image risks a flash of the default view.
+if(window.frameElement?.hasAttribute('data-motion')){
+ queueMicrotask(()=>window.frameElement?.dispatchEvent(new Event('sl-motion-ready')))
+}
+
+
+// Invisible DOM buttons align with the artwork. Keyboard focus and
+// pointer hit testing share the same logical targets at every size.
+const art=sample.controls
+const hoverable=surface.dataset.action==='hover'
+let focusIndex=sample.index,overIndex=-1,locked=false,request=0,press=null
+let mainButton
+if(art.primary){
+ const [x,y,w,name,h=w]=art.primary
+ mainButton=document.createElement('button')
+ mainButton.type='button';mainButton.className='hotspot primary'
+ mainButton.ariaLabel=name
+ mainButton.style.cssText='--u:'+x+';--v:'+y+';--w:'+w+';--h:'+h
+ mainButton.addEventListener('click',e=>{if(!e.detail&&!e.pointerType)cycle()})
+ surface.append(mainButton)
+}
+const keys=art.marks.map(([x,y,size,name,height=size],i)=>{
+ const el=document.createElement('button')
+ el.type='button';el.className='hotspot';el.ariaLabel=name
+ el.style.cssText='--u:'+x+';--v:'+y+';--w:'+size+';--h:'+height
+ el.addEventListener('click',e=>{if(e.detail===0&&!e.pointerType)activate(i)})
+ surface.append(el)
+ return el
+})
+// The SVG viewport stays fixed while its marks animate.
+let viewport
+function invalidateViewport(){viewport=null}
+new ResizeObserver(invalidateViewport).observe(host)
+window.addEventListener('resize',invalidateViewport)
+window.addEventListener('scroll',invalidateViewport,{passive:true,capture:true})
+surface.addEventListener('pointerenter',invalidateViewport)
+surface.addEventListener('pointerdown',invalidateViewport)
+function point(e,g=viewport??=host.firstElementChild.getScreenCTM()){
+ if(!g?.a||!g?.d)return -1
+ const x=(e.clientX-g.e)/g.a,y=(e.clientY-g.f)/g.d
+ const k=sample.hit(x,y,e.pointerType==='mouse'?3:8)
+ if(k===-1&&art.primary){
+  const [cx,cy,w,,h=w]=art.primary
+  if(Math.abs(x-cx)<=w*.5&&Math.abs(y-cy)<=h*.5)return -2
+ }
+ return k
+}
+function update(){
+ const s=sample.state
+ keys.forEach((el,i)=>{
+  const on=String(s[i+1]>.5),tab=i===focusIndex?0:-1
+  if(el.ariaPressed!==on)el.ariaPressed=on
+  if(el.tabIndex!==tab)el.tabIndex=tab
+ })
+}
+function cycle(){
+ if(art.cycle==='next')activate((sample.selected+1)%keys.length)
+ else activate(sample.selected<0?focusIndex:sample.selected)
+}
+function activate(i){
+ if(i===-2){cycle();return}
+ if(i<0)return
+ stopCue()
+ focusIndex=i
+ if(hoverable){
+  locked=!(locked&&i===sample.selected)
+  if(locked)sample.select(i)
+  else sample.clear()
+ }else{
+  sample.toggle(i);locked=sample.state.slice(1).some(Boolean)
+ }
+ update()
+}
+function demonstrate(){activate(focusIndex)}
+function setTarget(){invalidateViewport();sample.refresh();update()}
+function layoutState(){return [locked?1:0,focusIndex,...sample.state]}
+function restoreScene(s){
+ overIndex=-1
+ if(Array.isArray(s)){
+  locked=!!s[0];focusIndex=s[1];sample.restore(s.slice(2))
+ }else{
+  locked=!!s;focusIndex=art.initial??0;sample.restore(s)
+ }
+ update()
+}
+function leave(){
+ invalidateViewport()
+ cancelAnimationFrame(request);request=0;overIndex=-1
+ if(surface.style.cursor)surface.style.cursor=''
+ if(hoverable&&!locked)sample.clear()
+ update()
+}
+surface.addEventListener('pointermove',e=>{
+ if(press&&art.scrub&&press.id===e.pointerId){
+  const i=point(e)
+  if(i>=0&&i!==(press.next??press.i)){
+   press.next=i;focusIndex=i;sample.select(i);update()
+  }
+  return
+ }
+ if(press||e.buttons||e.pointerType!=='mouse')return
+ if(!hoverable||locked){
+  if(art.overlay||art.hit){
+   cancelAnimationFrame(request)
+   request=requestAnimationFrame(()=>{
+    request=0
+    const cursor=point(e)>=0?'pointer':''
+    if(surface.style.cursor!==cursor)surface.style.cursor=cursor
+   })
+  }
+  return
+ }
+ cancelAnimationFrame(request)
+ request=requestAnimationFrame(()=>{
+  request=0
+  const i=point(e)
+  if(i<0||locked||overIndex===i)return
+  overIndex=focusIndex=i
+  sample.select(i);update()
+ })
+})
+surface.addEventListener('pointerleave',leave)
+surface.addEventListener('pointerdown',e=>{
+ if(press||!e.isPrimary||e.button!==0)return
+ cancelAnimationFrame(request);request=0
+ const i=point(e)
+ if(i===-1)return
+ press={i,id:e.pointerId,x:e.clientX,y:e.clientY,start:sample.state,focus:focusIndex}
+ surface.setPointerCapture(e.pointerId)
+})
+surface.addEventListener('pointerup',e=>{
+ if(!press||e.pointerId!==press.id)return
+ const t=press;press=null
+ if(surface.hasPointerCapture(t.id))surface.releasePointerCapture(t.id)
+ const i=Math.hypot(e.clientX-t.x,e.clientY-t.y)<8?t.i:point(e)
+ if(t.next!=null){
+  focusIndex=i>=0?i:t.next;locked=true;sample.select(focusIndex);update()
+ }else if(i!==-1)activate(i)
+})
+function cancelSelection(){
+ if(!press)return
+ const t=press
+ press=null
+ if(surface.hasPointerCapture(t.id))surface.releasePointerCapture(t.id)
+ if(t.next!=null){
+  focusIndex=t.focus
+  sample.restore(t.start,'move')
+ }
+ update()
+}
+for(const name of ['pointercancel','lostpointercapture'])surface.addEventListener(name,e=>{
+ if(e.pointerId===press?.id)cancelSelection()
+})
+window.addEventListener('blur',()=>{cancelSelection();leave()})
+surface.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&press){e.preventDefault();e.stopPropagation();cancelSelection();return}
+ if(e.key==='Escape'&&(locked||sample.selected>=0)){
+  e.preventDefault();e.stopPropagation();locked=false;overIndex=-1;sample.clear();update();return
+ }
+ const axis={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key]
+ if(!axis&&!['Home','End'].includes(e.key))return
+ e.preventDefault()
+ let next=e.key==='Home'?0:keys.length-1
+ if(axis){
+  const index=keys.indexOf(e.target),[u,v]=art.marks[index>=0?index:focusIndex]
+  const [a,b]=axis
+  let best=Infinity
+  for(let i=0;i<keys.length;i++){
+   if(i===index)continue
+   const [x,y]=art.marks[i]
+   const travel=(x-u)*a+(y-v)*b
+   const cost=(travel>2?travel:990+travel)+2*Math.abs((x-u)*b-(y-v)*a)
+   if(cost<best){next=i;best=cost}
+  }
+ }
+ focusIndex=next
+ if(hoverable&&!locked)sample.select(next)
+ update();keys[next].focus({preventScroll:true})
+})
+surface.addEventListener('focusout',e=>{if(!surface.contains(e.relatedTarget))leave()})
+stopCue()
+update()</script></body>
+</html>

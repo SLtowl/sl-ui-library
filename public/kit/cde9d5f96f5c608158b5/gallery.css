@@ -1,0 +1,1021 @@
+/* One header for the entire library. The landing page stays headerless. */
+:root{
+ --blue-kit:#123bf6;--kit-text:#111522;--kit-dim:#364158;--kit-line:#dfe4ef;
+ --kit-ease:cubic-bezier(.22,.72,.18,1);--kit-font:"Instrument Sans",Arial,sans-serif;
+ --kit-unit:clamp(16px,1.12vw,17px);--kit-header:70px;--kit-top:0px;
+ --kit-pinned:calc(var(--kit-header) + var(--kit-top));
+ --kit-inset:max(2.9vw,(100vw - 1540px)/2);--kit-gap:18px;
+ --kit-rail:clamp(68px,5.28vw,76px);
+ --kit-cover-height:clamp(98px,9.2vw,144px);--kit-cover-top:clamp(22px,1.8vw,28px);
+ --kit-gutter:max(clamp(18px,2.22vw,32px),(100% - var(--kit-rail) - 1548px)/2)
+}
+/* Apply the offset to page targets only. Root scroll-padding makes focusing
+   a sticky search field take the document back to the top in Chromium. */
+body[data-browser] :is(.covers,#dock,#main) :is(button,a,input,[tabindex]),
+#site-header~.docs :is([id],a,button){scroll-margin-top:calc(var(--kit-pinned) + 8px)}
+#site-header~.docs .guide-rail :is([id],a,button){scroll-margin-top:0}
+body:has(#site-header){min-height:100svh;background:#fff}
+#site-header.top{
+ box-sizing:border-box;display:grid;align-items:center;position:sticky;inset:var(--kit-top) 0 auto;
+ grid-template-columns:minmax(0,1fr) min(420px,100% - 402px) minmax(0,1fr);
+ padding:0 var(--kit-inset);height:var(--kit-header);z-index:12;gap:0;background:transparent;
+ pointer-events:none;color:var(--kit-text);box-shadow:none;font:500 var(--kit-unit)/1.3 var(--kit-font)
+}
+#site-header.top::before{
+ content:"";position:absolute;inset:0;z-index:-1;background:white;
+ box-shadow:inset 0 -1px var(--kit-line);pointer-events:auto
+}
+/* Only the reading view takes snapshots, e.g. for a language change. */
+@media(prefers-reduced-motion:no-preference){
+ #site-header[data-searchless]{view-transition-name:kit-header}
+ ::view-transition-group(kit-header){z-index:3}
+}
+#site-header.top::before,#site-header.top :is(.brand-slot,.tg-slot){
+ transition:transform .34s var(--kit-ease),opacity .21s ease-out
+}
+/* Let keyboard navigation bring the controls back without moving search. */
+#site-header.top.floating:not(:has(:is(a,button:not(#clear-search)):focus-visible))::before,
+#site-header.top.floating:not(:has(:is(a,button:not(#clear-search)):focus-visible)) :is(.brand-slot,.tg-slot){
+ transform:translateY(calc(-1 * var(--kit-header)));opacity:0;pointer-events:none
+}
+#site-header.top.floating:not(:has(:is(a,button:not(#clear-search)):focus-visible)) :is(.brand,.tg,.sec-link){pointer-events:none}
+/* Give the field a slight lift at rest. Only its opacity changes when
+   the header leaves, so the first scroll needs no new blurred surface. */
+#site-header.top .finder-slot .finder::before{
+ content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ opacity:0;background:white;box-shadow:inset 0 0 0 1px #d3dbea,0 2px 5px #152e630d,0 8px 24px #152e631a
+}
+#site-header.top .finder-slot .finder:not(:focus-within)::before{opacity:.15}
+#site-header.top.floating .finder-slot .finder:not(:focus-within)::before{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+ #site-header.top .finder-slot .finder::before{transition:opacity .2s}
+}
+#site-header.top .pill,#site-header.top .tg{
+ padding:0;margin:0;height:100%;flex:none;color:inherit;border:0;background:none;box-shadow:none;border-radius:0
+}
+#site-header.top .brand-slot{
+ display:flex;align-items:center;grid-area:1/1;justify-self:start;min-width:0;gap:16px
+}
+#site-header.top .brand{
+ display:flex;align-items:center;gap:.58em;height:max-content;width:max-content;
+ color:#0b0c10;text-decoration:none;pointer-events:auto
+}
+#site-header.top .brand strong{font:695 1.29em/1.1 var(--kit-font);letter-spacing:-.048em}
+#site-header.top .brand img{width:2em;height:2em;display:block;flex:none}
+/* Full section names live in the same light callouts as the category dock.
+   The rail is a sibling of the brand so the home link never covers it. */
+#site-header.top .library-rail{
+ position:fixed;inset:0 auto 0 0;z-index:-2;width:var(--kit-rail);padding:0;margin:0;
+ border:0;border-right:1px solid var(--kit-line);background:#fff;pointer-events:auto
+}
+#site-header.top .rail-links{
+ /* Center the two links around the collection title, so neither
+    callout obscures it. Keep the same spacing on the other pages. */
+ --step:clamp(64px,5vw,72px);--size:46px;
+ display:flex;flex-direction:column;align-items:center;gap:calc(var(--step) - var(--size));
+ margin-top:calc(var(--kit-header) + var(--kit-cover-top) + (var(--kit-cover-height) - var(--step) - var(--size)) / 2)
+}
+#site-header.top .rail-links a{
+ display:grid;place-items:center;flex:none;position:relative;isolation:isolate;
+ width:var(--size);height:var(--size);border-radius:14px;text-decoration:none;
+ color:#303c56;touch-action:manipulation;-webkit-tap-highlight-color:transparent
+}
+#site-header.top .rail-links a::before,#site-header.top .rail-selection{
+ position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none
+}
+#site-header.top .rail-links a::before{content:"";background:#f2f5fa;opacity:0}
+#site-header.top .rail-selection{background:rgb(18 76 255 / .09)}
+#site-header.top .rail-links a:is([aria-current],:focus-visible){color:var(--blue-kit)}
+#site-header.top .rail-links a:focus-visible{outline:2px solid #4166ff;outline-offset:2px}
+#site-header.top .rail-links svg{display:block;width:24px;height:24px;pointer-events:none}
+.kit-symbol.symbol-motion{overflow:visible}
+@property --kit-wave{syntax:"<number>";inherits:false;initial-value:0}
+#site-header.top .rail-hint{
+ top:50%;left:calc(100% + 9px);transform:translate(-5px,-50%);visibility:hidden
+}
+#site-header.top .rail-links .rail-hint::after{left:0;top:50%;transform:translate(-50%,-50%) rotate(135deg)}
+#site-header.top .library-rail:not([data-dismissed]) a:focus-visible .rail-hint{
+ opacity:1;visibility:visible;transform:translate(0,-50%);transition-delay:0s
+}
+@media(hover:hover){
+ #site-header.top .rail-links a:hover{color:var(--blue-kit)}
+ #site-header.top .rail-links a:not([aria-current]):hover::before{opacity:1}
+ #site-header.top .library-rail:not([data-dismissed]) a:hover .rail-hint{
+  opacity:1;visibility:visible;transform:translate(0,-50%);transition-delay:.15s
+ }
+ #site-header.top .library-rail:has(a:hover) a:not(:hover) .rail-hint{visibility:hidden}
+}
+@media(min-width:801px){
+ #site-header.top.floating:not(:has(a:focus-visible)) .rail-links{transform:translateY(calc(-1 * var(--kit-header)))}
+}
+@media(prefers-reduced-motion:no-preference){
+ #site-header.top .rail-links{transition:transform .34s var(--kit-ease)}
+ #site-header.top .rail-links a{transition:color .18s ease}
+ #site-header.top .rail-links .rail-hint{transition:opacity .14s,transform .22s var(--kit-ease),visibility 0s .17s}
+ #site-header.top .rail-links a::before{transition:opacity .15s ease,transform .25s var(--kit-ease);transform:scale(.88)}
+ #site-header.top .rail-links a:hover::before{transform:none}
+ #site-header.top .rail-links svg{transition:transform .26s var(--kit-ease)}
+ #site-header.top .rail-links a:active svg{transform:scale(.91);transition-duration:.1s}
+ :is(.rail-links,.guide-links) .kit-symbol :is(.layer-top,.layer-base){
+  transition:transform .38s var(--kit-ease),fill-opacity .23s ease
+ }
+ :is(.rail-links,.guide-links) a:is(:hover,:focus-visible) .layer-top{transform:translateY(-1.4px);fill-opacity:.2}
+ :is(.rail-links,.guide-links) a:is(:hover,:focus-visible) .layer-base{transform:translateY(1.3px)}
+ /* The original landing mark. One reversible wave travels from the
+    solid circle to the light one as the outer circles spread apart. */
+ .symbol-motion circle{
+  --phase:clamp(0,(var(--kit-wave) - var(--delay)) / .69,1);
+  --crest:sin(calc(.5turn * var(--phase)));
+  --spread:calc(var(--kit-wave) * var(--kit-wave) * (3 - 2 * var(--kit-wave)));
+  transform:translate(calc(var(--shift) * var(--spread)),calc(var(--rise) * var(--crest) * var(--crest)));
+  transition:--kit-wave .8s cubic-bezier(.16,0,.22,1)
+ }
+ .symbol-motion circle:first-child{--delay:.31;--rise:-3.8px;--shift:-1.9px}
+ .symbol-motion circle:nth-child(2){--delay:.155;--rise:-4.15px;--shift:0px}
+ .symbol-motion circle:last-child{--delay:0;--rise:-4.5px;--shift:1.9px}
+ :is(.rail-links,.guide-links) a:is(:hover,:focus-visible) .symbol-motion circle{--kit-wave:1}
+}
+#site-header.top .tg-slot{display:flex;align-items:center;justify-self:end;grid-area:1/3;gap:1.22em;margin:0}
+#site-header.top .sec-link,#site-header.top .tg{
+ position:relative;display:grid;place-items:center;width:2.24em;align-self:center;height:2.24em;color:var(--kit-text);
+ border-radius:.58em;transition:background-color .2s,color .2s;pointer-events:auto
+}
+#site-header.top .sec-link{margin-right:1em}
+#site-header.top .sec-link::before{
+ content:"";position:absolute;top:19%;height:62%;width:1px;right:-1.1em;background:#d5ddec;pointer-events:none
+}
+#site-header.top .tg svg,#site-header.top .sec-link svg{width:1.42em;height:1.42em;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linejoin:round;stroke-linecap:round}
+#site-header.top :is(.tg,.sec-link):is(:hover,:focus-visible,[aria-current]){background:#eff4ff;color:var(--blue-kit)}
+#site-header.top .sec-link span{
+ top:calc(100% + 21px);left:50%;right:auto;transform:translate(-50%,-4px)
+}
+#site-header.top .sec-link:is(:hover,:focus-visible) span{opacity:1;transform:translate(-50%,0);transition-delay:.25s}
+/* Symmetric tracks put search at its final center even before fonts load. */
+#site-header.top .finder-slot{
+ grid-area:1/2;display:flex;position:relative;min-width:0;justify-self:center;
+ width:100%;max-width:420px;height:44px;margin:0;pointer-events:none
+}
+#site-header.top .sec-link .book-page{fill:white;transform-origin:12px 12px;opacity:0}
+@media(prefers-reduced-motion:no-preference){
+ #site-header.top .sec-link:is(:hover,:focus-visible) .book-page,
+ :root[data-guide-entry] #site-header.top .sec-link .book-page{
+  animation:kit-turn-page .61s cubic-bezier(.36,.05,.21,1) both
+ }
+ @keyframes kit-turn-page{
+  0%{transform:scaleX(1);opacity:0}
+  18%{opacity:1}
+  50%{transform:translateY(-2px) scaleX(.04)}
+  82%{opacity:1}
+  100%{transform:scaleX(-1);opacity:0}
+ }
+}
+#site-header.top .finder{
+ display:block;position:relative;order:0;flex:1;min-width:0;height:100%;max-width:none;pointer-events:auto;
+ border-radius:12px;background:#f5f6fa;box-shadow:inset 0 0 0 1.55px #bbc5d8;transition:background .2s,box-shadow .2s
+}
+#site-header.top.floating .finder{background:white}
+#site-header.top .finder:focus-within{box-shadow:inset 0 0 0 1.65px #557eff!important}
+#site-header.top .finder .sl-field__control:focus-within{box-shadow:none;background:none}
+#site-header.top .sl-field,#site-header.top .sl-field__control{
+ position:relative;display:flex;align-items:center;width:100%;height:100%;margin:0;padding:0;
+ box-shadow:none;border:0;background:transparent;font:inherit
+}
+#site-header.top .finder-lens{
+ position:absolute;width:1.32em;height:1.32em;left:1em;top:50%;transform:translateY(-50%);
+ display:block;fill:none;stroke:currentColor;stroke-width:1.8;color:#1b263e;stroke-linecap:round;pointer-events:none;
+ transition:color .2s,transform .31s var(--kit-ease)
+}
+#site-header.top .finder:focus-within .finder-lens{color:var(--blue-kit);transform:translateY(-50%) rotate(-9deg) scale(1.04)}
+#site-header.top .sl-field__input{
+ height:100%;width:100%;max-width:none;min-width:0;margin:0;padding:0 2.25em 0 3em!important;box-sizing:border-box;
+ outline:none;border:0;box-shadow:none;background:none;appearance:none;font:inherit;letter-spacing:-.02em
+}
+#site-header.top .sl-field__input::-webkit-search-cancel-button{appearance:none}
+#site-header.top .sl-field__label{
+ position:absolute;left:3em;top:50%;transform:translateY(-50%);color:#60697b;
+ font:500 var(--kit-unit)/1.2 var(--kit-font);letter-spacing:-.02em;pointer-events:none;transition:opacity .16s;
+ white-space:nowrap;max-width:calc(100% - 4em);overflow:hidden;text-overflow:ellipsis
+}
+#site-header.top .sl-field__input:is(:focus,:not(:placeholder-shown))~.sl-field__label{transform:translateY(-50%);color:#60697b}
+#site-header.top .sl-field__input:not(:placeholder-shown)~.sl-field__label{opacity:0;transition:none}
+#site-header.top .sl-field__input:focus:placeholder-shown~.sl-field__label{opacity:.6}
+#site-header.top #clear-search[hidden]{display:none}
+#site-header.top #clear-search:not([hidden]){
+ background:transparent;border:0;border-radius:50%;padding:0;cursor:pointer;color:#55617b;
+ position:absolute;display:grid;place-items:center;right:6px;top:50%;width:32px;height:32px;transform:translateY(-50%)
+}
+#site-header.top #clear-search:is(:hover,:focus-visible){background:#ebf0fa;color:var(--blue-kit)}
+#site-header.top #clear-search svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+#site-header.top .sl-field__popup{
+ position:absolute;left:0;right:0;top:calc(100% + 8px);border-radius:14px;max-height:min(45dvh,360px);
+ box-sizing:border-box;height:calc(12px + var(--row-count,4)*38px);padding:6px;
+ overflow:auto;scrollbar-width:none;background:white;box-shadow:0 0 0 1px #dbe1ef,0 10px 28px #18326818;
+ opacity:0;transform:translateY(-5px);pointer-events:none;visibility:hidden;
+ transition:opacity .16s,transform .23s var(--kit-ease),height .23s var(--kit-ease),visibility 0s .23s
+}
+#site-header.top .sl-field__popup:has(.sl-field__option:nth-child(3):last-child){--row-count:3}
+#site-header.top .sl-field__popup:has(.sl-field__option:nth-child(2):last-child){--row-count:2}
+#site-header.top .sl-field__popup:has(.sl-field__option:only-child,.sl-field__options:empty){--row-count:1}
+#site-header.top .sl-field__popup[aria-hidden=false]{
+ opacity:1;transform:translateY(0);visibility:visible;pointer-events:auto;transition-delay:0s
+}
+#site-header.top .sl-field__option{font:510 14px/1.35 var(--kit-font);min-height:38px;transition:background .15s}
+#site-header.top .brand:focus-visible{outline:2px solid #4166ff;outline-offset:2px}
+body:has(>#site-header[data-searchless]){--kit-pinned:0px}
+#site-header.top[data-searchless]{position:relative;inset:auto}
+/* Keep the entire grid on narrow screens. The section links move into
+   the available space between the logo and the utility group. */
+@media(max-width:800px){
+ :root{--kit-header:106px;--kit-top:-42px;--kit-inset:16px;--kit-gap:12px;--kit-rail:0px;--kit-gutter:16px}
+ #site-header.top .sec-link span{top:calc(100% + 9px)}
+ #site-header.top{grid-template-columns:1fr auto 1fr;grid-template-rows:51px 44px;align-content:start}
+ #site-header.top[data-searchless]{height:51px;grid-template-rows:51px}
+ #site-header.top .brand{gap:7px;margin:0}
+ #site-header.top .brand img{width:29px;height:29px}
+ #site-header.top .library-rail{
+  grid-area:1/2;position:relative;inset:auto;z-index:1;width:auto;border:0;background:none;justify-self:center
+ }
+ #site-header.top .rail-links{flex-direction:row;margin-top:0;gap:5px}
+ #site-header.top .rail-links a{width:42px;height:40px;border-radius:12px}
+ #site-header.top .rail-links svg{width:22px;height:22px}
+ #site-header.top .rail-links a .rail-hint{top:calc(100% + 9px);left:50%;transform:translate(-50%,-4px)}
+ #site-header.top .rail-links a .rail-hint::after{left:50%;top:0;transform:translate(-50%,-50%) rotate(225deg)}
+ #site-header.top .library-rail:not([data-dismissed]) a:is(:hover,:focus-visible) .rail-hint{transform:translate(-50%,0)}
+ #site-header.top .library-rail{transition:transform .34s var(--kit-ease),opacity .21s ease-out}
+ #site-header.top.floating:not(:has(a:focus-visible)) .library-rail{
+  transform:translateY(calc(-1 * var(--kit-header)));opacity:0;pointer-events:none
+ }
+ #site-header.top .tg-slot{grid-area:1/3;gap:.72em}
+ #site-header.top .sec-link{margin-right:.65em}
+ #site-header.top .sec-link::before{right:-.7em}
+ #site-header.top .finder-slot{grid-area:2/1/3/-1}
+ #site-header.top:has(a:focus-visible){top:0}
+ #site-header.top .finder-lens{left:.85em}
+ #site-header.top .sl-field__label{left:2.65em}
+ #site-header.top .sl-field__input{padding-left:2.65em!important}
+}
+@media(max-width:545px){
+ #site-header.top{grid-template-columns:auto 1fr auto}
+ #site-header.top .brand strong{display:none}
+ #site-header.top .tg-slot{gap:1vw}
+ #site-header.top .sec-link{margin-right:1vw}
+ #site-header.top .sec-link::before{display:none}
+ #site-header.top .tg,#site-header.top .sec-link{width:clamp(31px,9vw,36px)}
+ #site-header.top .tg svg,#site-header.top .sec-link svg{width:21px;height:21px}
+}
+@media(max-width:355px){
+ #site-header.top .rail-links{gap:2px}
+ #site-header.top .rail-links a{width:38px;height:38px}
+}
+
+/* The cover buttons select a finish. Their illustrated switches are decorative. */
+body:is([data-browser],:has(#motions)){--page:#fff;--ink:#0c0e16;--accent-text:var(--blue-kit);padding-top:0}
+body:is([data-browser],:has(#motions)) .sky{display:none}
+.covers{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--kit-gap);
+ margin:0 var(--kit-gutter) 0 calc(var(--kit-rail) + var(--kit-gutter));padding:var(--kit-cover-top) 0 0
+}
+/* Let the covers clear the floating field as the first row reaches it.
+   The grid itself stays in normal flow, including on a category jump. */
+@media(prefers-reduced-motion:no-preference){
+ @supports (animation-timeline:view(block 70px 0px)) and (animation-range:exit){
+  @keyframes kit-covers-exit{to{transform:translateY(calc(-1 * var(--kit-pinned)))}}
+  .covers{
+   animation:kit-covers-exit linear both;
+   animation-timeline:view(block var(--kit-pinned) 0px);
+   animation-range:exit 0% exit 100%
+  }
+ }
+}
+.covers button{
+ position:relative;isolation:isolate;appearance:none;display:flex;align-items:center;justify-content:space-between;
+ width:100%;height:var(--kit-cover-height);min-width:0;border:0;border-radius:15px;
+ padding:0 6.2% 0 5.4%;cursor:pointer;user-select:none;touch-action:manipulation;
+ background:linear-gradient(125deg,#f4f5f9,#dfe2ee 60%,#b5bfd7);color:#090a0d;
+ font:665 clamp(23px,2.05vw,32px)/1.15 var(--kit-font);letter-spacing:-.02em
+}
+.covers button>span{letter-spacing:-.03em}
+.covers button::after{
+ content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+ box-shadow:inset 0 0 0 2px var(--blue-kit);opacity:0;
+ transition:opacity .27s var(--kit-ease)
+}
+.covers button[aria-pressed=true]::after{opacity:1}
+.covers button[data-material=glass]{background:linear-gradient(107deg,#ffdbd9,#e6cff0 32%,#99b8ff 74%,#c1d2ff)}
+.covers button[data-material=product]{background:linear-gradient(120deg,#e7efff,#bed5ff 70%,#c3d9ff)}
+.covers button>i{
+ position:relative;display:block;flex:none;width:clamp(90px,9.2vw,144px);aspect-ratio:2;border-radius:100px;
+ background:linear-gradient(155deg,#545967,#2e323d 70%,#222735);
+ box-shadow:inset 0 2px 3px #ffffff63,inset 1px -2px 4px #171b2744,0 13px 18px -6px #29304970;
+ transition:transform .48s var(--kit-ease)
+}
+.covers button>i>i{
+ position:absolute;top:9%;right:4.5%;aspect-ratio:1;height:82%;border-radius:100%;
+ background:linear-gradient(140deg,#fff 20%,#e8ebf4);box-shadow:0 6px 11px #11142c5e,inset 0 2px 3px #fff;
+ transition:transform .59s cubic-bezier(.22,.78,.2,1)
+}
+.covers [data-material=product]>i{
+ background:linear-gradient(148deg,#0d4af5,#0033e4);
+ box-shadow:inset 0 2px 3px #234dff,0 7px 12px -6px #203bde40
+}
+.covers [data-material=product]>i>i{background:white;box-shadow:0 3px 8px #00188336}
+.covers [data-material=glass]>i{
+ background:linear-gradient(155deg,#ffffff96,#68a0ff3d 40%,#f6d1ff75 75%,#ffffff58);
+ box-shadow:inset 2px 2px 2px #fff,inset -3px -1.5px 1px #fffa,inset 2px -6px 12px #fffd,0 8px 12px #47369035,0 15px 26px #795aca45
+}
+.covers [data-material=glass]>i>i{
+ background:linear-gradient(150deg,#fff 12%,#dbe6ffeb 55%,#fff9 93%);
+ box-shadow:inset 1px 2px 2px #fff,inset 0 -1px 3px #fffc,0 6px 12px #6851c35e
+}
+@media(hover:hover){
+ .covers button:hover>i{transform:translateY(-2%)}
+ .covers button:hover>i>i{transform:translateX(-14%)}
+ .covers button:not([aria-pressed=true]):hover>i>i{transform:translateX(-68%)}
+}
+.covers button:active>i{transform:scale(.956);transition-duration:110ms}
+.covers button:focus-visible,#main .card:focus-visible{outline:2px solid var(--blue-kit);outline-offset:4px}
+
+/* Categories stay in one place from the first frame. Only the inner rail
+   scrolls on small screens, so the tooltip can rise above the surface. */
+body #dock:has(.dock-knob:only-child){visibility:hidden}
+body:is([data-browser],:has(#motions)){
+ --dock-height:60px;
+ --dock-gap:calc(clamp(12px,1.2vw,19px) + env(safe-area-inset-bottom,0px));
+ --dock-clearance:calc(var(--dock-height) + var(--dock-gap) + 18px)
+}
+body[data-browser] main#main .card{scroll-margin-top:calc(var(--kit-pinned) + 8px)}
+body[data-browser] #main :is(.card,button,a,[tabindex]){scroll-margin-bottom:var(--dock-clearance)}
+body[data-browser] #dock{
+ --step:54px;--disc:44px;--rail-pad:6px;--glyph:22px;
+ --glide:cubic-bezier(.32,.68,.24,1);--resize-time:0ms;
+ --trim:max(0px,calc(100% - var(--slots,var(--total)) * var(--step) - 2 * var(--rail-pad)));
+ position:fixed;inset:auto 0 var(--dock-gap) var(--kit-rail);display:block;
+ width:calc(var(--total) * var(--step) + 2 * var(--rail-pad));max-width:calc(100% - 28px);
+ height:var(--dock-height);box-sizing:border-box;margin:0 auto;padding:0;border:0;overflow:visible;
+ background:none;box-shadow:none;z-index:10;isolation:isolate;contain:none;
+ pointer-events:none;transform:none;transition:none;animation:none
+}
+body[data-browser] #dock::before,body[data-browser] #dock::after{display:none}
+/* The intersection of two fixed-size pills is always centered. Moving the
+   clips instead of resizing a flex row avoids a layout pass on every frame. */
+#dock .dock-shell{
+ height:100%;filter:drop-shadow(0 1px 2px #17244e17) drop-shadow(0 5px 10px #17244e1c)
+}
+/* All nine Motion categories share one fixed pill. Its shadow can be
+   painted directly without filtering the moving marker and every icon. */
+body[data-browser="Motion"] #dock .dock-shell{
+ filter:none;border-radius:999px;box-shadow:0 1px 4px #17244e17,0 5px 20px #17244e1c
+}
+#dock .dock-left,#dock .dock-right{height:100%;border-radius:999px;overflow:clip}
+#dock .dock-left{transform:translateX(calc(var(--trim) / 2))}
+#dock .dock-right{transform:translateX(calc(-1 * var(--trim)));background:white;pointer-events:auto}
+#dock .dock-scroll{
+ display:flex;align-items:center;position:relative;flex-direction:row;justify-content:flex-start;
+ width:100%;height:100%;box-sizing:border-box;gap:0;margin:0;padding:0;
+ overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;
+ pointer-events:auto;mask-image:none;border-radius:0;transform:translateX(var(--trim))
+}
+#dock .dock-scroll::-webkit-scrollbar{display:none}
+#dock .dock-track{
+ position:relative;display:flex;flex:none;align-items:center;overflow:clip;
+ box-sizing:content-box;width:max-content;
+ height:100%;padding:0 var(--rail-pad)
+}
+/* Translate a fixed circular mask and counter-translate the white artwork.
+   Both transforms share one timing curve, even when a glide is interrupted. */
+#dock .dock-marker{
+ position:absolute;inset:0 auto 0 var(--rail-pad);width:calc(var(--total) * var(--step));overflow:hidden;
+ pointer-events:none;user-select:none;z-index:1;color:white
+}
+#dock .dock-lens{
+ display:block;height:100%;background:var(--blue-kit);clip-path:circle(calc(var(--disc) / 2));
+ transform:translateX(var(--shift,0%))
+}
+#dock .dock-strip{
+ display:flex;align-items:center;height:100%;transform:translateX(calc(-1 * var(--shift,0%)))
+}
+#dock .dock-strip>span{display:grid;place-items:center;width:var(--step)}
+#dock .dock-marker[hidden]{display:none}
+@media(prefers-reduced-motion:no-preference){
+ #dock .dock-lens,#dock .dock-strip{transition:transform var(--travel,0ms) var(--glide)}
+ #dock.resizable :is(.dock-left,.dock-right,.dock-scroll){
+  transition:transform var(--resize-time) var(--glide)
+ }
+ /* Keep the outgoing tail painted until the edge covers it. The buttons
+    are already inert, and the next selection can reverse the transition. */
+ #dock.resizable button[data-go][hidden]{
+  pointer-events:none;opacity:0;
+  transition:opacity .16s ease-out,display var(--resize-time) allow-discrete
+ }
+ #dock.resizable button[data-go]:not([hidden]){
+  transition:color .19s ease,opacity calc(var(--resize-time) * .65) ease-in-out
+ }
+ @starting-style{
+  #dock.resizable button[data-go]:not([hidden]){opacity:0}
+ }
+}
+#dock .dock-scroll button[data-go]{
+ position:relative;isolation:isolate;display:grid;place-items:center;flex:none;box-sizing:border-box;
+ width:var(--step);min-width:0;height:100%;padding:0;margin:0;background:none;box-shadow:none;
+ border:none;border-radius:0;transform:none;cursor:pointer;user-select:none;touch-action:manipulation;
+ color:var(--kit-dim);transition:color .19s ease;-webkit-tap-highlight-color:transparent
+}
+#dock .dock-scroll button[hidden],#dock .dock-scroll button[data-go]::after{display:none}
+#dock .dock-scroll button[data-go]::before{
+ content:"";display:block;position:absolute;inset:0;margin:auto;z-index:-1;
+ width:var(--disc);height:var(--disc);border-radius:50%;background:#e4efff;
+ opacity:0;transform:scale(.7);transition:transform .35s var(--kit-ease),opacity .21s,background-color .22s
+}
+#dock .dock-scroll button[data-go] svg,#dock .dock-marker svg{
+ display:block;pointer-events:none;width:var(--glyph);height:auto;aspect-ratio:1;
+ transition:transform .36s var(--kit-ease)
+}
+#dock .dock-scroll button[data-go]:focus-visible{outline:none}
+#dock .dock-scroll button[data-go]:focus-visible::before{
+ opacity:1;transform:scale(1);background:transparent;outline:2px solid var(--blue-kit);outline-offset:2px
+}
+@media(hover:hover){
+ #dock .dock-scroll button[data-go]:hover:not(.on){color:var(--blue-kit)}
+ #dock .dock-scroll button[data-go]:hover:not(.on)::before{opacity:1;transform:scale(1.06);background-color:#eaf1ff}
+ #dock .dock-scroll button[data-go]:hover svg,
+ #dock .dock-scroll:has(button.on:hover) .selected-glyph svg{transform:scale(1.1)}
+}
+#dock .dock-scroll:has(button.on:active) .selected-glyph svg,
+#dock .dock-scroll button[data-go]:not(.on):active::before,
+#dock .dock-scroll button[data-go]:active svg{transform:scale(.92);transition-duration:.1s}
+#site-header.top .rail-hint,#site-header.top .sec-link span,#dock .dock-hint{
+ display:block;position:absolute;padding:6px 11px;
+ border:1px solid var(--kit-line);border-radius:10px;background:white;color:var(--kit-dim);white-space:nowrap;
+ box-shadow:0 2px 4px #17244e08,0 5px 14px #17244e14;font:550 14px/1.2 var(--kit-font);letter-spacing:-.016em;
+ pointer-events:none;user-select:none;opacity:0;
+ transition:opacity .14s,transform .24s var(--kit-ease)
+}
+#dock .dock-hint{
+ bottom:calc(100% + 9px);left:calc(var(--hint-x,0px) + var(--trim) / 2);transform:translate(-50%,5px)
+}
+#site-header.top .rail-hint::after,#site-header.top .sec-link span::after,#dock .dock-hint::after{
+ content:"";position:absolute;top:100%;left:var(--arrow,50%);width:9px;height:9px;
+ background:inherit;border-right:inherit;border-bottom:inherit;transform:translate(-50%,-50%) rotate(45deg);border-radius:0 0 2px 0
+}
+#site-header.top .sec-link span::after{top:0;transform:translate(-50%,-50%) rotate(225deg)}
+#dock .dock-hint.shown{transform:translate(-50%,0);opacity:1}
+@media(max-width:800px),(max-height:560px){
+ body:is([data-browser],:has(#motions)){--dock-height:52px;--dock-gap:calc(10px + env(safe-area-inset-bottom,0px))}
+ body[data-browser] #dock{--step:clamp(40px,9.2vw,48px);--disc:34px;--rail-pad:5px;--glyph:21px;max-width:calc(100% - 20px)}
+}
+/* Keep both end icons in view. On the smallest ten-category phones
+   the disc and the icon still have separate targets. */
+@media(max-width:440px){
+ body[data-browser] #dock{
+  --step:min(40px,calc((100vw - 30px) / var(--total)));
+  --disc:min(34px,calc(var(--step) - 2px));
+  --glyph:min(20px,calc(var(--step) * .61))
+ }
+}
+/* The first Motion posters are in the HTML before the shared header
+   mounts. Reserve its actual responsive height from the first paint. */
+body:not(:has(#site-header)):has(#motions)::before{content:"";display:block;height:var(--kit-header)}
+body:is([data-browser],:has(#motions)) main#main{
+ min-height:calc(100svh - var(--kit-pinned) + 2px);
+ padding:24px 0 var(--dock-clearance);margin:0 var(--kit-gutter) 0 calc(var(--kit-rail) + var(--kit-gutter));
+ max-width:none;width:auto;min-width:0;overflow:visible
+}
+#main .shelf{margin:0}
+#main .shelf-head{display:flex;align-items:center;gap:9px;min-height:34px;margin:0 0 14px;padding:0}
+#main .shelf-head h2{font:645 24px/1.15 var(--kit-font);letter-spacing:-.04em;margin:0}
+#main .shelf-head>span{font:550 12px/22px var(--kit-font);height:22px;padding:0 7px;border-radius:8px;background:#f2f4f8}
+/* The dock identifies the current category. Keep its heading available
+   to screen readers and show the result count during a search. */
+#main .shelf:not([data-category=results])>.shelf-head{position:absolute;clip-path:inset(50%);width:1px;height:1px;min-height:0;overflow:hidden}
+#main .no-results{text-align:center;margin:10vh auto}
+#main .no-results button{padding:10px 16px;color:var(--blue-kit);cursor:pointer}
+#main .track,#main #motions{
+ padding:0;gap:var(--kit-gap);align-items:start;overflow:visible;mask-image:none;
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row;
+ grid-auto-rows:auto;scroll-snap-type:none
+}
+#main .card{
+ padding:0;border:none;border-radius:0;box-shadow:none;width:100%;height:auto;
+ min-width:0;min-height:0;background:none;transform:none;transition:none
+}
+#main .card>.stage{border:0;border-radius:14px;background-color:#f2f4f8;box-shadow:none;transition:none}
+/* Reserve the intrinsic heights of the taller Glass checkbox previews
+   before their lazy mounts, so the last action stays clear of the dock. */
+#main .card[data-id="glass-checkbox-folders"]>.stage{min-height:342px}
+#main .card[data-id="glass-checkbox-filters"]>.stage{min-height:393px}
+#main .card[data-id="glass-checkbox-compare"]>.stage{min-height:353px}
+#main .card[data-material=product]>.stage{background-color:#eef3fc}
+/* On touch layouts the palette occupies a row below the title. Reserve
+   its 44px controls and 2px gap while the preview waits for its turn. */
+@media (hover:none),(max-width:600px){
+ #main .track>.card:is([data-material=matte],[data-material=product]):not(:has(>.palette-controls)){
+  padding-bottom:46px
+ }
+}
+#main .shelf[data-category=buttons] .card>.stage{
+ --preview-height:clamp(188px,14.65vw,220px);
+ aspect-ratio:auto;height:var(--preview-height);min-height:var(--preview-height);width:100%;flex:none
+}
+#main .shelf[data-category=buttons] .track,#main #motions{row-gap:0}
+/* Stretch just the stage within each row. A 4:3 thumbnail cropped tall
+   forms, even at the minimum preview zoom. Keep all captions aligned. */
+#main .track>.card:is([data-material=matte],[data-material=product]){
+ display:flex;flex-direction:column;align-self:stretch
+}
+#main .track>.card:is([data-material=matte],[data-material=product])>.stage{
+ width:100%;flex-grow:1;flex-shrink:0;
+ min-height:max(var(--preview-height,0px),var(--content-floor,0px))
+}
+#main .track>.card:is([data-id=product-card],[data-id=product-checklist],[data-id=product-select-all]){
+ --content-floor:264px
+}
+#main .track>.card:is([data-id=product-date],[data-id=product-transfer]){--content-floor:320px}
+#main .track>.card[data-material=matte]>.stage{
+ overflow-y:auto;scrollbar-width:thin;scrollbar-color:#cbd5e5 transparent
+}
+#main .card[data-swatch]>.stage>:is(sl-glass-extra,sl-preview){position:absolute;inset:0;width:100%;height:100%}
+#main .card>.foot{
+ display:flex;align-items:center;gap:8px;padding:0 3px 5px;height:50px;
+ margin:0;white-space:nowrap;flex:none
+}
+#main .card>.foot b{
+ overflow:hidden;min-width:0;font:600 var(--kit-unit)/1.25 var(--kit-font);letter-spacing:-.026em;
+ text-overflow:ellipsis;padding:0;color:#0d0f15
+}
+#main .card>.foot small{color:#56617a;font:480 14px/1.2 var(--kit-font);text-transform:capitalize}
+#main .card>.foot small::before{content:'·';margin-right:8px}
+#main .card>.foot .open{
+ display:flex;align-items:center;justify-content:center;position:static;gap:8px;flex:none;
+ margin:0 0 0 auto;transform:none;opacity:1;pointer-events:auto;
+ background:none;color:#424e65;box-shadow:none;border:0;padding:0 2px;height:35px;
+ font:515 clamp(14px,.98vw,15px)/1 var(--kit-font);letter-spacing:-.015em;
+ border-radius:9px;cursor:pointer;transition:color .18s
+}
+#main .card>.foot .open::before{
+ content:'</>';font:550 1em/1 ui-monospace,Consolas,monospace;letter-spacing:-.09em;transition:transform .24s var(--kit-ease)
+}
+#main .card:is(:hover,:focus-within)>.foot .open{color:var(--blue-kit)}
+#main .card>.foot .open:hover::before{transform:translateX(-3px)}
+
+/* Keep a resumed view stable even while the floating search is being placed. */
+:root[data-resuming] #site-header.top::before,:root[data-resuming] #site-header.top *{transition:none!important}
+
+/* Motion shares the catalog grid. The lighter center keeps the small
+   strokes of the demos legible without a second card behind each one. */
+/* The lab captures the 405 × 365 demo inside a 450 × 425 viewport.
+   Keep that exact coordinate system for the interactive version too. */
+#main #motions .card{container-type:inline-size}
+#main #motions .stage{
+ --art-width:min(94cqw,462px);
+ overflow:clip;
+ height:max(308px,calc(var(--art-width) * 365 / 405 + 66px));
+ background:var(--kit-surface);
+ --kit-surface:
+  radial-gradient(ellipse 86% 96% at 50% 56%,#ffffffe0,#ffffff89 52%,transparent),
+  radial-gradient(ellipse 70% 100% at 92% 86%,var(--end,#ffc6b1),transparent 98%),
+  radial-gradient(ellipse 80% 110% at 6% 18%,var(--start,#8eaefe),transparent 96%),
+  linear-gradient(135deg,#fff,var(--mid,#cbb7fe) 54%,#fff)
+}
+#main #motions .card:nth-child(6n + 2){--start:#8ac3ff;--mid:#bde7fc;--end:#86e1cc}
+#main #motions .card:nth-child(6n + 3){--start:#baa1ff;--mid:#e5d2ff;--end:#ffbdda}
+#main #motions .card:nth-child(6n + 4){--start:#cab1ff;--mid:#94beff;--end:#d8e1ff}
+#main #motions .card:nth-child(6n + 5){--start:#9ff2d8;--mid:#a9e1f4;--end:#8cc9ff}
+#main #motions .card:nth-child(6n + 6){--start:#f7bddf;--mid:#ffd7c9;--end:#ffd8a7}
+#main #motions .stage::before{content:none}
+/* Convert the length ratio to a scale even without CSS typed division.
+   Both centers sit below the 47px toolbar. Only clip the frame's blank margins. */
+#main #motions .stage :is(iframe,.motion-poster){
+ left:50%;top:calc(50% + 23.5px);
+ transform:translate(-50%,-50%) scale(tan(atan2(var(--art-width),405px)));
+ transform-origin:center;
+}
+#main #motions .stage iframe{width:450px;height:425px;clip-path:inset(22px 12px)}
+#main #motions .motion-poster{
+ width:405px;height:365px;object-fit:fill;
+ box-shadow:none;border:0;border-radius:0;background:transparent
+}
+/* The original lab fallback still has white paper. The new captures
+   contain their own alpha channel, including shadows and antialiasing. */
+#main #motions .motion-poster[src*="first/"]{mix-blend-mode:multiply}
+#main #motions .gesture-hint{top:10px;gap:7px;color:#213050;font:560 14px/1 var(--kit-font)}
+#main #motions .motion-bar{
+ top:10px;right:10px;background:#ffffffd9;
+ box-shadow:inset 0 0 0 1px #ffffff80,0 2px 6px #233a6617
+}
+#main #motions .motion-bar button{color:#243454}
+#main #motions .motion-bar button:is(:hover,:focus-visible){color:var(--blue-kit);background:white}
+@media(max-width:1150px){
+ #main .track,#main #motions{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:1151px) and (max-width:1320px){#main .shelf[data-category=data-display] .track{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){
+ .covers{margin:0;padding:14px var(--kit-inset) 0;gap:9px}
+ .covers button{aspect-ratio:auto;min-height:0;height:86px;padding:0 7%;font-size:19px}
+ .covers button>i{width:39%}
+ #main .card>.foot small{display:none}
+}
+@media(max-width:680px){
+ #main .track>.card[data-material=matte]>.stage{min-height:max(var(--preview-height,0px),var(--single-floor,0px))}
+ .covers button{flex-direction:column-reverse;gap:7px;justify-content:center;padding:0 3px;border-radius:12px;font-size:16px}
+ .covers button>i{width:clamp(46px,14vw,70px)}
+ #main .track,#main #motions{grid-template-columns:minmax(0,1fr)}
+ #main .shelf[data-category=buttons] .track,#main #motions{row-gap:6px}
+ body:is([data-browser],:has(#motions)) main#main{margin:0 16px;padding-top:17px}
+ #main .card>.foot{height:46px;padding:0 1px}
+}
+@media(prefers-reduced-motion:reduce){
+ /* The original catalog uses a 0.01 ms transition on every property.
+    Even that can retain old padding for one frame after a rotation. */
+ #site-header.top,body[data-browser],body[data-browser] :is(.covers,#main,.shelf,.track,#motions,.card,.stage,.foot){
+  transition-property:none!important
+ }
+ #dock .dock-scroll button[data-go]:is(:active,:hover) svg,#dock .dock-scroll:has(button.on) .dock-marker svg{transform:none!important}
+ #dock .dock-scroll button[data-go]:is(:active,:hover)::before{transform:none!important}
+ #site-header.top::before,#site-header.top *,#site-header.top *::before,#dock *,#dock *::before,#main .card>.foot .open,.covers *,.covers button::after{transition:none!important}
+ .covers button:hover>i,.covers button:active>i,.covers button:hover>i>i{transform:none!important}
+}
+
+/* Put actions in the layout. A translucent overlay used to cover the
+   last lines and sometimes the entire second action on phones. */
+body[data-browser] #sheet .side{
+ display:flex;flex-direction:column;min-height:0;min-width:0;
+ border:1px solid var(--kit-line);box-shadow:none;isolation:isolate
+}
+body[data-browser] #sheet .side>.bar{min-width:0;flex:none}
+body[data-browser] #sheet .side pre#sheet-code{
+ position:relative;inset:auto;flex:1 1 0;min-height:0;height:auto;
+ overflow:auto;padding:12px 18px 16px;scroll-padding:15px 0;
+ scrollbar-width:thin;scrollbar-color:#c5cfe1 transparent;overscroll-behavior:contain
+}
+body[data-browser] #sheet .side .acts{
+ position:relative;inset:auto;display:flex;justify-content:flex-end;
+ flex:0 0 auto;gap:8px;padding:11px 12px;border-top:1px solid var(--kit-line);
+ background:var(--code,#f5f8fc);pointer-events:auto
+}
+body[data-browser] #sheet .side .acts .act{min-width:0;height:37px;width:auto;max-width:100%}
+body[data-browser] #sheet .side #sheet-tabs{min-width:0;overflow-x:auto;scrollbar-width:none}
+body[data-browser] #sheet .side #sheet-tabs::-webkit-scrollbar{display:none}
+body[data-browser] #sheet .side #sheet-tabs button{flex:none;white-space:nowrap}
+body[data-browser] #sheet .info{min-width:0}
+body[data-browser] #sheet #sheet-desc{white-space:normal;text-overflow:clip;overflow-wrap:anywhere}
+body[data-browser] #sheet .motion-pane{overflow:clip}
+@media(max-width:860px){
+ body[data-browser] #sheet[open]{
+  width:min(720px,calc(100vw - 24px));height:min(890px,calc(100dvh - 24px));max-height:calc(100dvh - 24px);
+  grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1.08fr);border-radius:26px
+ }
+ body[data-browser] #sheet .view{min-height:0;min-width:0;overflow:hidden}
+ body[data-browser] #sheet .info{padding:10px 9px 3px}
+ body[data-browser] #sheet .info p{display:none}
+ body[data-browser] #sheet .side .acts{
+  flex-direction:row;align-items:center;justify-content:stretch;
+  padding:10px;gap:7px
+ }
+ body[data-browser] #sheet .side .acts .act{
+  flex:1 1 0;justify-content:center;font-size:13px;gap:6px;padding:0 6px;height:40px
+ }
+ body[data-browser] #sheet .side .bar{padding:9px 10px;gap:6px}
+ body[data-browser] #sheet .side pre#sheet-code{padding:8px 13px 12px}
+ body[data-browser] #sheet :is(.side,.big,.motion-pane,.adjust-panel){border-radius:18px}
+ body[data-browser] #sheet .side #sheet-tabs button{padding-inline:clamp(7px,2.3vw,14px)}
+}
+@media(max-width:460px){
+ body[data-browser] #sheet .side .acts .act{font-size:12.5px}
+ body[data-browser] #sheet .side #sheet-tabs button{font-size:12.5px;padding-inline:7px}
+ body[data-browser] #sheet .side #sheet-tabs{mask-image:none}
+ body[data-browser="Components"] #sheet .side #sheet-tabs{display:flex;flex:1}
+ body[data-browser="Components"] #sheet .side #sheet-tabs button{padding-inline:clamp(3px,calc((100vw - 296px) / 14),9px);font-size:clamp(11.5px,3.15vw,13px);flex:1 0 auto}
+}
+@media(max-height:600px) and (max-width:860px){
+ body[data-browser] #sheet[open]{overflow:auto;grid-template-rows:minmax(216px,1fr) minmax(250px,1.15fr)}
+ body[data-browser] #sheet .info{display:none}
+}
+@media(max-width:860px){
+ /* Glass has its own close control and intrinsically tall menus. Let the
+    outer dialog scroll only when the actual preview needs that space. */
+ body[data-browser] #sheet[open]:has(.glass-modal-toolbar){
+  display:grid;grid-template-rows:max-content minmax(280px,1fr);
+  overflow:auto;overscroll-behavior:contain
+ }
+ body[data-browser] #sheet:has(.glass-modal-toolbar) .view{
+  display:grid;grid-template:36px auto / minmax(0,1fr) 36px;
+  align-items:center;gap:8px;overflow:visible
+ }
+ body[data-browser] #sheet .glass-modal-toolbar{grid-area:1/2;margin:0}
+ body[data-browser] #sheet:has(.glass-modal-toolbar) .info{
+  display:block;grid-area:1/1;padding:0 4px 0 8px;overflow:hidden;align-self:center
+ }
+ body[data-browser] #sheet:has(.glass-modal-toolbar) .info h3{
+  overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:18px
+ }
+ body[data-browser] #sheet:has(.glass-modal-toolbar) .big{grid-area:2/1/3/-1}
+ body[data-browser] #sheet:has(.glass-modal-toolbar) .side{height:auto;margin:0}
+ /* Short buttons can use the space left after the code panel is reserved.
+    Tall menus and forms retain the scrollable layout above. */
+ body[data-browser] #sheet[open]:has([data-kit-button]){
+  grid-template-rows:minmax(232px,.95fr) minmax(240px,1.05fr)
+ }
+ body[data-browser] #sheet:has([data-kit-button]) .view{
+  grid-template-rows:36px minmax(0,1fr);align-items:stretch
+ }
+ body[data-browser] #sheet .big:has(>[data-kit-button]){
+  height:100%;min-height:0;overflow:auto!important
+ }
+}
+/* In phone landscape a stacked toolbar and footer can consume the entire
+   code pane. Keep the example alongside a full-height, scrollable panel. */
+@media(min-width:480px) and (max-width:860px) and (max-height:504px){
+ body[data-browser] #sheet[open],body[data-browser] #sheet[open]:has(.glass-modal-toolbar),
+ body[data-browser] #sheet[open]:has([data-kit-button]){
+  width:calc(100vw - 24px);grid-template-columns:minmax(0,1fr) minmax(218px,1.1fr);
+  grid-template-rows:minmax(0,1fr)
+ }
+ body[data-browser] #sheet:has(.glass-modal-toolbar) .view{overflow:auto;align-self:stretch}
+ body[data-browser] #sheet .side #sheet-tabs button{padding:0 6px;font-size:12px}
+ body[data-browser] #sheet .side .acts .act{font-size:12px;padding:0 4px}
+ body[data-browser] #sheet .side .acts .fx-ico{display:none}
+}
+@media(min-width:480px) and (max-width:569px) and (max-height:504px){
+ body[data-browser] #sheet .side .bar{padding:6px;gap:4px}
+ body[data-browser] #sheet .side #sheet-tabs button{font-size:11.5px;padding:0 4px}
+ body[data-browser] #sheet .side .acts{padding:6px;gap:4px}
+ body[data-browser] #sheet .side .acts .act{padding:0 2px}
+ body[data-browser] #sheet .adjust-panel{padding-inline:9px}
+}
+@media(max-width:479px) and (max-height:515px){
+ body[data-browser] #sheet[open]:not(:has(.glass-modal-toolbar)){
+  display:grid;grid-template-rows:214px 250px
+ }
+}
+@media(max-width:359px){
+ #main .track .card>.foot b{
+  white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+  font-size:14px;line-height:1.18
+ }
+ body[data-browser] #sheet .side .acts .fx-ico{display:none}
+ body[data-browser] #sheet .side .acts .act{font-size:12px;padding:0 3px}
+}
+/* Keep all five source tabs and the selected indicator inside one row.
+   The close button is in another column for Glass and uses no space here. */
+@media(max-width:360px),(min-width:480px) and (max-width:680px) and (max-height:504px){
+ body[data-browser="Components"] #sheet .side #sheet-tabs{flex:1}
+ body[data-browser="Components"] #sheet .side #sheet-tabs button{
+  flex:1 0 auto;font-size:11.5px;padding-inline:3px
+ }
+}
+@media(min-width:480px) and (max-width:520px) and (max-height:504px){
+ body[data-browser="Components"] #sheet .side #sheet-tabs button{padding-inline:2px;letter-spacing:-.02em}
+}
+@media(hover:none),(max-width:600px){
+ body[data-browser] #sheet .big:has(>.versions){padding-top:52px;overflow:auto}
+ body[data-browser] #sheet .big>.versions{
+  top:9px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 16px);
+  overflow-x:auto;scrollbar-width:none
+ }
+ body[data-browser] #sheet .big>.versions button{
+  white-space:nowrap;flex:none;font-size:12px;padding-inline:clamp(6px,1.6vw,12px)
+ }
+}
+.lui-figure,.lui-figure *{pointer-events:none!important;user-select:none}
+.lui-figure,.lui-figure svg{display:block;width:100%;height:auto}
+.book-art .guide-lui{position:absolute}
+.book-art .guide-lui img{width:100%}
+.lui-figure .lid,.lui-figure .mitt{transform-box:fill-box;transform-origin:center}
+.lui-figure .head{transform-origin:50px 69px;transition:transform .4s var(--kit-ease)}
+.lui-figure .pupil{transition:transform .32s var(--kit-ease)}
+.lui-figure .lid,.lui-figure .laugh{transition:opacity .12s}
+.lui-figure.happy .lid{opacity:0}
+.lui-figure.happy .laugh{opacity:1}
+.guide-lui .lui-figure .head{transition:translate .38s var(--kit-ease)}
+.guide-lui .lui-figure.shy .head{translate:0 72px}
+.guide-lui .mitt{transition:transform .34s var(--kit-ease)}
+/* The two hands hold the page even when the eyes disappear. */
+.guide-lui .lui-figure.shy .mitt{transform:translateY(1.4px) scaleY(.94)}
+.lui-figure:is(.scurry,.catchable,.carried){touch-action:none;-webkit-touch-callout:none}
+/* Leave the paws and the controls under the ledge click-through. */
+.lui-figure:is(.scurry,.catchable,.carried:not(.returning))::after{
+ content:'';position:absolute;inset:21% 15% 24%;border-radius:48%;
+ pointer-events:auto;touch-action:none;cursor:grab
+}
+.lui-figure.carried{
+ position:fixed;left:0;top:0;z-index:1000;--lui-delay:0ms;aspect-ratio:10/9
+}
+.lui-figure.carried:not(.returning)::after{cursor:grabbing}
+.lui-figure.scurry:hover .mitt{animation-play-state:running,paused}
+.lui-figure.scurry:hover .peek{animation-play-state:paused}
+/* The transparent area above the ledge only becomes a handle once the
+   face is visible. Underlying controls stay reachable during the entrance. */
+@keyframes lui-handle{from{visibility:hidden}to{visibility:visible}}
+.lui-figure.scurry::after{animation:lui-handle .28s step-end}
+/* Fold each limb behind the dome, never crop the whole character.
+   Both poses share the coordinates of the eyes and the grip on the rim. */
+.lui-figure .lui-full{
+ position:absolute;inset:0 auto auto 0;overflow:visible;scale:1;rotate:var(--lean,0deg);
+ --tuck:0ms;--unfold:cubic-bezier(.25,.65,.27,1)
+}
+.lui-full .peek{transform-origin:50px 69px}
+/* Both paths share the dome above the hands. Round the belly as the
+   arms release. Older SVG engines use a curved aperture instead. */
+@supports (d:path("M0 0H1")){
+ .carried:not(.held) .lui-belly{
+  d:path("M15 65C15 38 26 22 50 22S85 38 85 65C85 69 85 70 67 70C61 74.3 55.7 76.5 50 76.5S39 74.3 33 70C15 70 15 69 15 65Z")
+ }
+}
+@supports not (d:path("M0 0H1")){
+ .lui-full .lui-suit{clip-path:ellipse(68% 41.67% at 50% 22.09%)}
+ .held .lui-suit{clip-path:ellipse(68% 64% at 50% 22.09%)}
+}
+.lui-full .lui-boot{transform-origin:35px 90px;transform:translateY(-36px) rotate(-15deg) scale(.5)}
+.lui-full .lui-arm{transform-origin:13px 79px;transform:translate(13.5px,-10px) rotate(-28deg) scale(.96)}
+.lui-full .lui-sleeve{transform-origin:13px 79px;transform:scale(.36)}
+.carried.held .lui-full{scale:1.22}
+.held :is(.lui-boot,.lui-arm,.lui-sleeve){transform:none}
+@media(prefers-reduced-motion:no-preference){
+ .carried .lui-full{
+  transition:scale .34s var(--unfold) var(--tuck),rotate .2s var(--kit-ease)
+ }
+ .carried .lui-suit{transition:clip-path .31s var(--unfold) var(--tuck)}
+ .carried .lui-belly{transition:d .31s var(--unfold) var(--tuck)}
+ .carried :is(.lui-arm,.lui-sleeve,.lui-boot){transition:transform .3s var(--unfold) var(--tuck)}
+ .held .lui-arm{transition-delay:34ms}
+ .held .lui-arm:last-child{transition-delay:62ms}
+ .held .lui-boot{transition:transform .32s cubic-bezier(.22,.69,.32,1.12) 52ms}
+ .held .lui-boot:last-child{transition-delay:87ms}
+ .returning .lui-full{
+  --tuck:var(--land-in);--unfold:cubic-bezier(.36,0,.29,1);transition-duration:.29s,.23s
+ }
+ .returning :is(.lui-suit,.lui-belly){transition-duration:.29s}
+ .returning :is(.lui-boot,.lui-sleeve){transition-duration:.21s}
+}
+/* Five equally wide layers captured from the same approved SVG. The
+   dome is clipped at the ledge as it rises. The paws sit over the dock. */
+.lui-print{position:relative;display:block;aspect-ratio:10/9}
+.lui-print span{position:absolute;inset:0}
+.lui-print .lui-edge{bottom:15%;overflow:clip;border-radius:0 0 20% 20%/0 0 12% 12%}
+.lui-print :is(.head,.lid,.pupil,.mitt){
+ background:url('/kit/lui-dock.webp') no-repeat 0 0/500% 100%
+}
+.lui-print .head{height:calc(100% / .85);transform-origin:50% 76.67%}
+.lui-print .lid{background-position-x:25%;transform-origin:50% 52.22%}
+.lui-print .pupil{background-position-x:50%}
+.lui-print .mitt{background-position-x:75%;transform-origin:26.5% 76.67%}
+.lui-print .mitt:last-child{background-position-x:100%;transform-origin:73.5% 76.67%}
+.lui-ledge{display:block;pointer-events:none;position:absolute;height:1px;top:-1px;left:10%;right:10%;z-index:2}
+#dock>.lui-ledge{inset:-1px calc(var(--trim)/2 + 38px) auto}
+#dock:has(.dock-hint.shown)>.lui-ledge,body:has(dialog[open]) #dock>.lui-ledge{visibility:hidden}
+.docs section:has(>.lui-ledge){position:relative}
+.lui-ledge .lui-figure{
+ position:absolute;top:0;left:50%;width:60px;translate:-50% -76.67%;
+ --lui-delay:0ms
+}
+.docs .lui-ledge .lui-figure{width:62px;left:75%}
+.docs .lui-ledge[data-side=left] .lui-figure{left:25%}
+.guide-lui .lui-figure{--lui-delay:.4s}
+@media(max-width:650px){
+ .lui-ledge .lui-figure,.docs .lui-ledge .lui-figure{width:52px}
+}
+/* First one paw hooks the edge, then the other. The dome follows in a
+   single rise. Percentages keep the dock sprite and the Docs SVG in sync. */
+@keyframes lui-up{
+ 0%{transform:translateY(65%) rotate(-6deg);animation-timing-function:cubic-bezier(.23,.45,.2,1)}
+ 72%{transform:translateY(-2%) rotate(1deg);animation-timing-function:ease-in-out}
+ 100%{transform:none}
+}
+@keyframes lui-grip{
+ 0%{transform:translateY(4px) scale(.66);opacity:0}
+ 65%{transform:translateY(-1.6px) scale(1);opacity:1}
+ 100%{transform:none;opacity:1}
+}
+@keyframes lui-duck{to{transform:translateY(65%) rotate(3deg)}}
+@keyframes lui-release{to{transform:translateY(3px) scale(.76);opacity:0}}
+@keyframes lui-shuffle{
+ 0%,100%{transform:none}
+ 50%{transform:translateY(-3%) rotate(2deg)}
+}
+@keyframes lui-paw{0%,100%{transform:none}50%{transform:translateY(-3px) rotate(-8deg)}}
+@media(prefers-reduced-motion:no-preference){
+ .lui-figure.peeking .head{animation:lui-up .6s linear calc(var(--lui-delay) + .11s) backwards}
+ .lui-figure.peeking .mitt{animation:lui-grip .28s var(--kit-ease) var(--lui-delay) backwards}
+ .lui-figure.peeking .mitt:last-child{animation-delay:calc(var(--lui-delay) + 75ms)}
+ .lui-figure.scurry .peek{animation:lui-shuffle .25s ease-in-out 1.31s 4;transform-origin:50% 76.67%}
+ .lui-figure.scurry .mitt{animation:lui-grip .28s var(--kit-ease) backwards,lui-paw .46s ease-in-out 1.3s 2}
+ .lui-figure.scurry .mitt:last-child{animation-delay:.075s,1.53s}
+ .lui-figure.leaving .head{animation:lui-duck .22s ease-in both}
+ .lui-figure.leaving .mitt{animation:lui-release .15s ease-in .08s both}
+ .lui-figure.leaving .mitt:last-child{animation-delay:.13s}
+}
+@media(prefers-reduced-motion:reduce){
+ .lui-ledge{display:none}
+ .lui-figure *{animation:none!important;transition:none!important}
+}
+/* The landing only covers the catalog while its animation is enabled. */
+.leaving-home{display:none}
+
+@media(prefers-reduced-motion:no-preference){
+ /* Original catalog timing. Keep the surface, the demo and its name on
+    separate beats, with all delays relative to the same card clock. */
+ @keyframes kit-enter {
+  from { opacity:var(--entry-alpha,0); translate:0 var(--rise,60px); scale:var(--entry-scale,.82) }
+  to { opacity:1; translate:0 0; scale:1 }
+ }
+ @keyframes kit-pop { from { opacity:0;scale:.6 } }
+ @keyframes kit-caption { from { opacity:0;translate:-16px 0 } }
+ @keyframes kit-code { from { opacity:0 } }
+ @keyframes kit-bar-in { from { opacity:0;translate:var(--side,0px) var(--offset,-40px);scale:var(--bar-scale,1) } }
+ @keyframes kit-selection { from { translate:var(--from-x,0px) var(--from-y,0px) } }
+ @keyframes kit-cover-switch { from { translate:-58% 0 } }
+ [data-kit-entry] [data-entering] {
+  --lift:cubic-bezier(.3,1.35,.6,1);
+  --pop:kit-pop .6s cubic-bezier(.34,1.6,.64,1) calc(var(--step) + 300ms) backwards;
+  animation:kit-enter .75s var(--lift) var(--step) backwards
+ }
+ /* Direct loads have no departing view to keep the first paint legible. */
+ [data-kit-entry=fresh] [data-entering] {--entry-alpha:.36}
+ [data-kit-entry] .covers button[data-entering]>i,
+ [data-kit-entry] #main .track .card[data-entering]:not([data-swatch])>.stage>:is(sl-preview,sl-glass-input,sl-glass-toggle,sl-glass-extra){
+  animation:var(--pop)
+ }
+ /* The Glass demo and stage share a gradient. Pop only the actual
+    control inside the preview so there is never a second colored box. */
+ [data-kit-entry] #main .card[data-swatch][data-entering]>.stage>*::part(kit-control){
+  animation:var(--pop)
+ }
+ [data-kit-entry] .covers button[data-entering] i>i {
+  animation:kit-cover-switch .5s var(--kit-ease) calc(370ms + var(--step)) backwards
+ }
+ [data-kit-entry] .card[data-entering]>.foot>b{
+  animation:kit-caption .5s var(--kit-ease) calc(var(--step) + 400ms) backwards
+ }
+ [data-kit-entry] .card[data-entering]>.foot>.open{
+  animation:kit-code .4s var(--kit-ease) calc(var(--step) + 400ms) backwards
+ }
+
+ /* The still and a live demo occupy the same fixed box. One light veil
+    reveals the controls and the art together, without ever scaling either.
+    Only the visible area of the tile is composited, even mid-transition. */
+ @keyframes kit-edge {
+  /* Keep every poster legible during the stagger, including when
+     entering from Components or pressing before its delay expires. */
+  from {visibility:visible;opacity:.64}
+  to {visibility:visible;opacity:0}
+ }
+ [data-kit-entry] #motions .card[data-entering]{animation:none}
+ [data-kit-entry] #main #motions .card[data-entering]>.stage::before{
+  content:"";position:absolute;inset:0;z-index:12;pointer-events:none;
+  background:#fff;border:0;box-shadow:none;
+  visibility:hidden;transition:none;
+  animation:kit-edge .49s cubic-bezier(.25,.68,.26,1) var(--step) backwards
+ }
+ /* One slide for the caption and its action. Preserve the same stagger as
+    Components. No extra surfaces on the tiny controls inside every tile. */
+ [data-kit-entry] #motions .card[data-entering]>.foot>:is(b,.open){animation:none}
+ [data-kit-entry] #motions .card[data-entering]>.foot{
+  animation:kit-caption .44s var(--kit-ease) calc(var(--step) + 240ms) backwards
+ }
+
+ /* The old hero drops into the wipe. The header stays horizontally
+    centered while the search arrives from above. */
+ @keyframes kit-erase {
+  from { mask-position:0 100% }
+  to { mask-position:0 0 }
+ }
+ [data-kit-entry=home] .leaving-home {
+  display:block;position:fixed;top:0;height:100%;overflow:clip;z-index:200;
+  pointer-events:none;contain:strict;background:#fff;
+  mask-image:linear-gradient(175deg,transparent 45%,#000 55%);
+  mask-size:100% 260%;mask-repeat:no-repeat;
+  animation:kit-erase .59s cubic-bezier(.3,.18,.42,.96) both
+ }
+ :is([data-kit-entry=fresh],[data-kit-entry=home]) body[data-browser] #dock {
+  --offset:90px;
+  animation:kit-bar-in .8s cubic-bezier(.3,1.3,.6,1) var(--dock-step,.68s) backwards
+ }
+ [data-kit-entry=home] #dock{--dock-step:1.05s}
+ [data-kit-entry=home]{--header-start:110ms}
+ :is([data-kit-entry=fresh],[data-kit-entry=home]) :is(.brand-slot,.finder-slot,.tg-slot,.rail-links) {
+  animation:kit-bar-in .7s cubic-bezier(.34,1.4,.64,1) calc(var(--header-start,0ms) + var(--slot,0ms)) backwards
+ }
+ [data-kit-entry] .brand-slot{--side:-60px;--offset:0px}
+ [data-kit-entry] .finder-slot{--bar-scale:.9;--slot:50ms}
+ [data-kit-entry] .rail-links{--side:-60px;--offset:0px;--slot:80ms}
+ [data-kit-entry] .tg-slot{--side:60px;--offset:0px;--slot:120ms}
+ @media(max-width:800px){
+  [data-kit-entry] .brand-slot{--side:-12px}
+  [data-kit-entry] .tg-slot{--side:12px}
+  [data-kit-entry] .rail-links{--side:0px;--offset:-16px}
+  [data-kit-entry] .finder-slot{--offset:16px}
+ }
+ [data-kit-entry=peer] .rail-selection {
+  animation:kit-selection .48s cubic-bezier(.23,.72,.19,1) backwards
+ }
+ /* A held pointer freezes its target, including a control in shadow DOM.
+    Do not pause the preview's own interaction or a demo in a live frame. */
+ [data-kit-entry] :is([data-entering],.brand-slot,.finder-slot,.tg-slot,.rail-links,#dock):active,
+ [data-kit-priming] :is([data-entering],.brand-slot,.finder-slot,.tg-slot,.rail-links,.rail-selection,#dock,#dock .dock-shell),
+ [data-kit-entry] :is([data-kit-priming] [data-entering],[data-entering]:active) :is(.foot,.foot>b,.foot>.open,.stage>canvas,sl-preview,sl-glass-input,sl-glass-toggle,sl-glass-extra),
+ [data-kit-entry] :is([data-kit-priming] [data-entering],[data-entering]:active)>.stage>*::part(kit-control),
+ [data-kit-entry] #motions :is([data-kit-priming] [data-entering],[data-entering]:active)>.stage::before,
+ [data-kit-entry] .covers :is([data-kit-priming] [data-entering],[data-entering]:active) i{
+  animation-play-state:paused!important
+ }
+}

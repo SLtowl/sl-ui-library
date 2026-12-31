@@ -2,7 +2,7 @@ import {components} from './data.mjs';import {readZip,writeZip} from '../experim
 export {components};export const isGlass=id=>components.some(c=>c.id===id);
 const byId=new Map(components.map(c=>[c.id,c])),modules=new Map(),scenes=new Map(),live=new Set();const base=new URL('../',import.meta.url);
 const scene=id=>scenes.get(id)||'pastel';
-const apiFor=id=>{if(!modules.has(id))modules.set(id,import(new URL('packages/'+id+'/buttons.js',base)).then(()=>globalThis.SLGlassMore[id]));return modules.get(id);};
+const apiFor=id=>{if(globalThis.SLGlassMore?.[id])return Promise.resolve(globalThis.SLGlassMore[id]);if(!modules.has(id))modules.set(id,import(new URL('packages/'+id+'/buttons.js',base)).then(()=>globalThis.SLGlassMore[id]));return modules.get(id);};
 class GlassMorePreview extends HTMLElement{
  connectedCallback(){this._version=(this._version||0)+1;const version=this._version,id=this.getAttribute('variant');if(!byId.has(id))return;live.add(this);apiFor(id).then(api=>{if(!this.isConnected||version!==this._version)return;this._api=api.mountPreview(this,{catalog:true,assetBase:new URL('packages/'+id+'/',base),scene:scene(id),onSceneChange:value=>{scenes.set(id,value);for(const other of live)if(other!==this&&other.getAttribute('variant')===id)other._api?.setScene(value,false);this.dispatchEvent(new CustomEvent('glassscenechange',{bubbles:true,detail:{id}}));}});this.dataset.loaded='true';this.dispatchEvent(new Event('previewloaded'));}).catch(()=>{if(version===this._version){this.textContent='Preview could not load. Try again.';this.dataset.error='true';}});}
  disconnectedCallback(){this._version++;live.delete(this);this._api?.destroy();this._api=undefined;delete this.dataset.loaded;}

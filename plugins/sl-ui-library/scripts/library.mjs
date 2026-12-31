@@ -1,98 +1,80 @@
-import {readFile,lstat,mkdir,writeFile} from 'node:fs/promises';
-import {resolve,dirname,basename,parse,join} from 'node:path';
-import {fileURLToPath} from 'node:url';
-import {createHash} from 'node:crypto';
-import {selectData,updateSettings} from './updates.mjs';
-import {auditIntegration,glassIntegrationContract,integrationContract} from './integration.mjs';
-import {analyticsSettings} from './analytics.mjs';
+// Keep the established component CLI and its opt-in settings unchanged.
+// Motion has a separate namespace. Ordinary component lookups never parse
+// its source bundle, and the two Feedback categories don't collide.
+import { readFile } from 'node:fs/promises'
+import { resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { run as components } from './components.mjs'
 
-const fail=message=>{throw new Error(message);};
-const safeFile=name=>/^[a-zA-Z0-9][a-zA-Z0-9._-]*$/.test(name)&&!name.includes('..');
-const own=(object,key)=>Object.hasOwn(object,key);
-export async function run(args){
- const [command,...rest]=args;
- if(!command||command==='help')return {userWorkflow:'Install the plugin once, then describe your interface to the agent.',commands:['list [category]','search <query>','inspect <component-id>','palette <variant>','read <variant> <filename>','install <variant> <new-directory> [--palette <mapping.json>]','audit <variant> <rendered-html-file>','updates enable|disable|status','analytics status|enable <host>|disable|send'],network:'Offline by default. Data updates and one optional activation each require explicit consent. Activation configuration may be retrieved from the library website after consent.',overwrites:false};
- if(command==='analytics'){if(rest.length<1||rest.length>2)fail('Usage: analytics status|enable <host>|disable|send');return analyticsSettings(...rest);}
- if(command==='updates'){if(rest.length!==1)fail('Usage: updates enable|disable|status');return updateSettings(rest[0]);}
- const data=await selectData();
- const catalog=data.catalog;
- if(catalog.schemaVersion!==1)fail('Unsupported catalog schema');
- if(command==='list'){
-  if(rest.length>1)fail('Usage: list [category]');
-  if(rest[0]&&!catalog.categories.some(c=>c.id===rest[0]))fail('Unknown category');
-  return {categories:catalog.categories.map(c=>({...c,count:catalog.components.filter(v=>v.category===c.id).length})),components:catalog.components.filter(c=>!rest[0]||c.category===rest[0]).map(({id,name,category,description,variants})=>({id,name,category,description,variants}))};
- }
- if(command==='search'){
-  const terms=rest.join(' ').trim().toLowerCase().split(/\s+/).filter(Boolean);
-  if(!terms.length)fail('Usage: search <query>');
-  const results=catalog.components.map(c=>{const category=catalog.categories.find(v=>v.id===c.category);return {c,text:[c.id,c.name,c.description,c.category,...c.variants,...c.keywords,...c.motions,category.label,category.description,...category.keywords].join(' ').toLowerCase()};}).filter(({text})=>terms.every(t=>text.includes(t))).map(({c})=>({id:c.id,name:c.name,category:c.category,description:c.description,variants:c.variants}));
-  return {query:rest.join(' '),count:results.length,components:results};
- }
- if(command==='inspect'){
-  if(rest.length!==1)fail('Usage: inspect <component-id>');
-  const component=catalog.components.find(c=>c.id===rest[0])??fail('Unknown component ID');
-  return {...component,integration:component.renderedMarkers?glassIntegrationContract:integrationContract};
- }
- if(!['read','install','palette','audit'].includes(command))fail('Unknown command. Run help.');
- if(command==='palette'?rest.length!==1:!(rest.length===2||(command==='install'&&rest.length===4&&rest[2]==='--palette')))fail(`Usage: ${command} <variant> <${command==='read'?'filename':command==='audit'?'rendered-html-file':'new-directory'}>`);
- const [variant,target]=rest;
- const component=catalog.components.find(c=>c.variants.includes(variant))??fail('Unknown variant');
- const bundle=data.bundle;
- if(bundle.schemaVersion!==1||!own(bundle.packages,variant))fail('Invalid source bundle');
- const manifest=bundle.packages[variant];
- function bytes(name){
-  if(!safeFile(name)||!own(manifest,name))fail('Unknown or unsafe file');
-  const hash=manifest[name],blob=bundle.blobs[hash];
-  if(!blob||!['utf8','base64'].includes(blob.encoding))fail('Invalid source encoding');
-  const content=Buffer.from(blob.content,blob.encoding);
-  if(createHash('sha256').update(content).digest('hex')!==hash)fail('Source integrity check failed');
-  return {content,encoding:blob.encoding};
- }
- const colorPattern=/#(?:[a-f0-9]{8}|[a-f0-9]{6}|[a-f0-9]{4}|[a-f0-9]{3})(?![a-f0-9\w-])/gi;
- if(command==='audit'){
-  const rendered=await readFile(target,'utf8');
-  return {variant,...auditIntegration(bytes('index.html').content.toString('utf8'),rendered,component.renderedMarkers)};
- }
- if(command==='palette'){
-  const colors=new Map();
-  for(const name of Object.keys(manifest).filter(name=>/\.(css|html|js|mjs|jsx)$/.test(name)))for(const match of bytes(name).content.toString('utf8').matchAll(colorPattern)){
-   const key=match[0].toLowerCase();colors.set(key,[...new Set([...(colors.get(key)??[]),name])]);
-  }
-  return {variant,colors:[...colors].map(([color,files])=>({color,files})),instructions:'Map only requested palette colors. Keep semantic states, visible focus, icon contrast and alpha. Verify rendered contrast after integration.'};
- }
- if(command==='read'){
-  const file=bytes(target);
-  return {variant,file:target,encoding:file.encoding,sha256:manifest[target],content:file.content.toString(file.encoding)};
- }
- // Validate all data before touching the destination. Install only to a new leaf.
- const entries=Object.keys(manifest).map(name=>({name,...bytes(name)}));
- let palette;
- if(rest[2]==='--palette'){
-  palette=JSON.parse(await readFile(rest[3],'utf8'));
-  if(!palette||Array.isArray(palette)||typeof palette!=='object'||!Object.keys(palette).length)fail('Palette must be a nonempty object mapping hex colors to hex colors');
-  const normalized={};
-  for(const [from,to] of Object.entries(palette)){
-   if(!/^#(?:[a-f0-9]{3}|[a-f0-9]{4}|[a-f0-9]{6}|[a-f0-9]{8})$/i.test(from)||typeof to!=='string'||!/^#(?:[a-f0-9]{3}|[a-f0-9]{4}|[a-f0-9]{6}|[a-f0-9]{8})$/i.test(to))fail('Palette accepts hex colors only');
-   normalized[from.toLowerCase()]=to;
-  }
-  const used=new Set();
-  for(const entry of entries.filter(e=>/\.(css|html|js|mjs|jsx)$/.test(e.name))){
-   entry.content=Buffer.from(entry.content.toString('utf8').replace(colorPattern,value=>{const key=value.toLowerCase();if(own(normalized,key)){used.add(key);return normalized[key];}return value;}));
-  }
-  if(Object.keys(normalized).some(key=>!used.has(key)))fail('A mapped color does not exist in this component; inspect palette first');
- }
- const destination=resolve(target),parent=dirname(destination),leaf=basename(destination);
- if(destination===parse(destination).root||leaf.startsWith('.')||/[<>:"|?*\x00-\x1f]/.test(leaf)||/[. ]$/.test(leaf)||/^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(leaf))fail('Unsafe destination');
- for(let path=parent;;path=dirname(path)){
-  const info=await lstat(path);
-  if(info.isSymbolicLink()||!info.isDirectory())fail('Parent must be an existing directory without symlinks');
-  if(dirname(path)===path)break;
- }
- await mkdir(destination); // Exclusive: EEXIST is an error, even for an empty directory.
- for(const entry of entries)await writeFile(join(destination,entry.name),entry.content,{flag:'wx'});
- return {installed:true,variant,destination,files:entries.map(e=>e.name),paletteApplied:Boolean(palette),integration:component.renderedMarkers?glassIntegrationContract:integrationContract,next:'Serve the folder over HTTP. Read example.js and Usage notes before connecting real actions. Audit the rendered subtree and verify host-app layout, focus, icons and contrast.'};
+const readJSON = async name => JSON.parse(await readFile(new URL('../assets/' + name, import.meta.url), 'utf8'))
+const commands = [
+  'motion list [category]', 'motion search <query>', 'motion inspect <id>',
+  'motion read <id> [filename]', 'motion install <id> <new-directory>'
+]
+const fail = message => { throw new Error(message) }
+const integration = {
+  source: 'Read motion.js and its header for the reusable function and options.',
+  example: 'index.html, style.css, example.js and local assets demonstrate the default setup.',
+  check: 'Preserve reduced motion, keyboard access and cleanup. Check rapid reversals on the target element. Connect actual application state before indicating success.'
 }
-if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
- try{const result=await run(process.argv.slice(2));console.log(JSON.stringify(result,null,2));if(result?.status==='needs-review')process.exitCode=2;}
- catch(error){console.error(JSON.stringify({error:error.code==='EEXIST'?'Destination already exists; nothing was overwritten.':error.message}));process.exitCode=1;}
+
+async function motion([action, ...args]) {
+  if (!action || action === 'help') return {commands, integration}
+  const {schemaVersion, categories, motions} = await readJSON('motion.json')
+  if (schemaVersion !== 1 || !Array.isArray(motions)) fail('Unknown Motion schema')
+  const [id, file] = args
+  if (action === 'list' || action === 'search') {
+    const query = args.join(' ').toLowerCase().trim()
+    if (action === 'search' && !query) fail('Usage: motion search <query>')
+    if (action === 'list' && (args.length > 1 || (args.length && !categories.some(c => c.id === id)))) {
+      fail('Unknown Motion category')
+    }
+    const terms = query.split(/\s+/)
+    const results = motions.filter(m => {
+      if (action === 'list') return !id || id === m.category
+      const text = [m.id, m.name, m.category, m.description, m.tags, m.action, m.controls.fn].join(' ').toLowerCase()
+      return terms.every(term => term === 'motion' || text.includes(term))
+    }).map(({id, name, category, description}) => ({id, name, category, description}))
+    return {categories, count: results.length, motions: results}
+  }
+  if (!['inspect','read','install'].includes(action)) fail('Unknown Motion command. Run motion help.')
+  const row = motions.find(m => m.id === id) ?? fail('Unknown Motion ID')
+  if (action === 'inspect' && args.length === 1) return {...row, integration}
+  if (action === 'inspect' || (action === 'read' ? args.length > 2 : args.length !== 2)) {
+    fail('Invalid arguments. Run motion help.')
+  }
+  const bundle = await readJSON('motion-source-bundle.json')
+  // Reuse the component exporter's file validation, integrity checks and
+  // exclusive creation, without treating an animation as a UI component.
+  const data = {catalog: {schemaVersion, components: [{id, variants:[id]}]}, bundle}
+  const result = await components([action, id, action === 'read' ? file ?? 'motion.js' : file], data)
+  if (action === 'read') return result
+  const {installed, destination, files} = result
+  return {installed, id, destination, files, integration}
+}
+
+export async function run(args) {
+  if (args[0] === 'motion') return motion(args.slice(1))
+  const result = await components(args)
+  if (!args.length || args[0] === 'help') {
+    result.commands.push(...commands)
+    result.userWorkflow = 'Describe a component or an animation. Use motion help for the separate animation catalog.'
+  } else if (args[0] === 'search') {
+    const found = await motion(args)
+    result.motionCount = found.count
+    result.motions = found.motions
+  }
+  return result
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  try {
+    const result = await run(process.argv.slice(2))
+    console.log(JSON.stringify(result, null, 2))
+    if (result?.status === 'needs-review') process.exitCode = 2
+  } catch (error) {
+    const message = error.code === 'EEXIST' ? 'Destination already exists. Nothing was overwritten.' : error.message
+    console.error(JSON.stringify({error: message}))
+    process.exitCode = 1
+  }
 }

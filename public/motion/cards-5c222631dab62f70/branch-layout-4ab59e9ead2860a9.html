@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Branch Layout</title>
+<style>@font-face{font-family:Instrument;src:url(../../assets/instrument-sans-variable.woff2);font-weight:400 800;font-display:swap}
+body{margin:0;display:grid;place-items:center;min-height:100svh;grid-template-columns:minmax(0,1fr)}
+.demo,.demo *{box-sizing:border-box;user-select:none;-webkit-user-select:none}
+.demo{
+ --ease:cubic-bezier(.22,.75,.16,1);
+ --blue:#245ff5;
+ --muted:#626e83;
+ color:#161a24;
+ font:500 15px/1.3 Instrument,Arial,sans-serif;
+ width:min(460px,calc(100% - clamp(26px,10vw,64px)));
+ background:white;border-radius:24px;
+ border:1px solid #dce1ec;
+ padding:18px;
+ box-shadow:0 10px 25px -12px #17284926,0 2px 5px #23315a0a
+}
+.demo :is(h2,p,figure,dl,dd){margin:0}
+.demo h2{font-size:21px;letter-spacing:-.045em;font-weight:630}
+.demo header,.demo footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.demo button{font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;background:none;padding:0;color:inherit;cursor:pointer}
+.demo button:where(:not(.surface)){transition:color .2s,background .2s,box-shadow .25s}
+.demo button:disabled{cursor:default}
+.demo button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.demo button svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
+@media(max-width:600px){.demo{padding:14px;font-size:14px}.demo h2{font-size:18px}}
+@media(max-width:390px),(max-height:405px){.demo{width:min(460px,calc(100% - 16px));padding:12px}}
+@media(max-height:300px){.demo{padding:9px 12px;border-radius:18px}}
+.demo[data-motion-off],.demo[data-motion-off] *,.demo[data-motion-off] *::before,.demo[data-motion-off] *::after{transition:none!important;animation:none!important}
+@media(prefers-reduced-motion:reduce){.demo *,.demo *::before,.demo *::after{transition:none!important;animation:none!important}}
+
+.demo.sequence{
+  width:min(90vw,145svh,462px);height:min(89vw,calc(100svh - 26px),365px);
+  padding:clamp(9px,2.8vw,14px);border-radius:clamp(17px,5.8vw,25px);
+  --gap:clamp(6px,1.95vw,10px);--radius:clamp(9px,3.45vw,16px);
+  --soft:#f3f6fa;--active:#e6efff;--paint:280ms;
+  --small:clamp(13px,3.65vw,16px);
+  display:grid;gap:var(--gap);isolation:isolate
+}
+.sequence button{touch-action:manipulation}
+.sequence .piece{
+  position:relative;display:grid;place-items:center;min-width:0;min-height:0;
+  border-radius:var(--radius);background:var(--soft);color:#55657f;
+  transition:background-color var(--paint),color var(--paint)
+}
+.sequence .piece[data-lit]{background:var(--active);color:var(--blue)}
+.sequence .piece:focus-visible{outline-offset:1px}
+.sequence .art{display:grid;place-items:center;container-type:size;width:100%;height:100%;pointer-events:none}
+.sequence .art>*{grid-area:1/1;opacity:0;transition:opacity var(--paint);pointer-events:none}
+.sequence .label-stack{display:grid;text-align:center;pointer-events:none}
+.sequence .label-stack>span{grid-area:1/1;visibility:hidden}
+.sequence .label-stack>span[data-current]{visibility:visible}
+.sequence .sculpture{position:relative;width:var(--size,81cqmin);height:var(--size,81cqmin);filter:drop-shadow(0 3px 3px #0c308716)}
+.sequence .sculpture::before,.sequence .sculpture::after{
+ content:"";position:absolute;inset:0;isolation:isolate;background:var(--form,none) no-repeat center top /100% 200%
+}
+.sequence .sculpture::after{background-position:center bottom;opacity:0;transition:opacity var(--paint)}
+.sequence [data-lit] .sculpture::after{opacity:1}
+.sequence:not([data-target=Objects]) .art .sculpture::before,
+.sequence:not([data-target=Objects]) .art .sculpture::after{transition:none}
+/* Artwork can move outside its button, for example into the Snap canvas. */
+.sequence .art svg{
+ width:var(--glyph,42cqmin);height:var(--glyph,42cqmin);
+ fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round
+}
+.sequence .letter{font-size:var(--glyph,42cqmin);line-height:1;letter-spacing:-.07em;padding-right:.07em;font-weight:650}
+.sequence .serif{font-family:Georgia,serif;font-weight:500}
+.sequence .italic{font-style:italic}
+.sequence[data-target=Objects] .sculpture,.sequence[data-target=Type] .letter,
+.sequence[data-target=Icons] .art svg,.sequence[data-target=Numbers] .number,.sequence[data-target=Photos] .photo{opacity:1}
+/* Keep unused artwork out of the rendering tree. During a target change
+   both layers stay visible until the crossfade finishes. */
+@supports (transition-behavior:allow-discrete){
+ .sequence .art>*{display:none;transition:opacity var(--paint),display var(--paint) allow-discrete}
+ .sequence[data-target=Objects] .sculpture,.sequence[data-target=Type] .letter,
+ .sequence[data-target=Icons] .art svg,.sequence[data-target=Numbers] .number,
+ .sequence[data-target=Photos] .photo{display:block}
+ @starting-style{.demo.sequence[data-switched] .art>*{opacity:0}}
+}
+.sequence .photo{width:100%;height:100%;inset:0;position:absolute;object-fit:cover}
+.sequence .number{font-variant-numeric:tabular-nums;font-size:clamp(14px,33cqmin,28px);letter-spacing:-.04em;font-weight:610}
+.sequence button:focus-visible{outline-offset:1px}
+@media(hover:hover){
+ .sequence .piece:not([data-lit]):hover{background:#eaf0fb;color:#2e5aba}
+ .sequence .piece[data-lit]:hover{background:#ddeaff}
+}
+@media(max-width:360px) and (min-height:335px){.demo.sequence{height:min(117vw,100svh - 22px)}}
+@media(max-height:285px){.demo.sequence{height:calc(100svh - 15px);--gap:6px;padding:8px;border-radius:17px;--radius:10px}}
+@media(prefers-reduced-motion:reduce){.demo.sequence{--paint:0ms!important}}
+
+.sequence.interactive{
+ position:relative;container-type:size;grid-template:100%/100%;place-items:center;
+ --lift:0 5px 13px -4px #245ff570,inset 0 1px 1px #ffffff42;
+ --instant:min(150ms,var(--paint));--ease-out:cubic-bezier(.2,.76,.22,1)
+}
+.interactive .field{
+ position:relative;width:100%;height:100%;grid-area:1/1;
+ touch-action:pan-y;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none
+}
+.interactive .piece{
+ position:absolute;top:50%;left:50%;translate:-50% -50%;touch-action:inherit;
+ background:#f1f4f9;color:#4e607e;
+ transition:background-color var(--instant),color var(--instant),box-shadow var(--instant)
+}
+.interactive .art{position:absolute;inset:0}
+.interactive .piece .sculpture{filter:none}
+.interactive .piece[data-lit]{background:var(--active);color:var(--blue)}
+.interactive[data-target=Icons] .piece[data-lit],.interactive[data-target=Type] .piece[data-lit]{
+ color:white;background:var(--blue);box-shadow:var(--lift)
+}
+.interactive .piece:focus-visible{outline-offset:2px}
+.interactive .piece:disabled{opacity:1}
+.interactive [aria-hidden=true]{pointer-events:none}
+
+.tree .field{width:min(100cqw,112cqh);height:min(100cqh,112cqw)}
+.tree .root,.tree .parent{z-index:2;touch-action:none}
+.tree .field .root{
+ width:20cqmin;height:20cqmin;background:var(--blue);color:white;box-shadow:var(--lift);
+ border-radius:50%
+}
+.tree .field .piece:is(.root,.parent)>svg{position:absolute;inset:26%;width:48%;height:48%}
+.tree .parent{
+ width:18cqmin;height:18cqmin;border-radius:32%;box-shadow:inset 0 0 0 1px #cbd5e642
+}
+.tree .parent[aria-expanded=true]{
+ color:var(--blue);background:var(--active);
+ box-shadow:inset 0 0 0 1.5px #91b4ff
+}
+.tree .leaf{
+ width:17cqmin;height:17cqmin;border-radius:50%;--glyph:47cqmin;--size:81cqmin
+}
+.tree .leaf .letter{font-size:35cqmin}
+.tree .leaf[data-lit]{box-shadow:0 0 0 2px #fff,0 0 0 3.5px #85aaff}
+.tree .field>canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tree .piece:active>svg{scale:.9}
+.tree .piece>svg{transition:scale var(--instant)}
+.tree .piece[inert]{pointer-events:none}
+</style>
+
+
+</head>
+<body>
+<div class="demo sequence interactive tree">
+  <div class="field" role="group" aria-label="Shortcut tree">
+    <button type="button" class="piece root" aria-label="Shortcut tree">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="9" y="3" width="6" height="5" rx="1.4"/>
+        <path d="M12 8v4M5 16v-2a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2"/>
+        <rect x="2" y="16" width="6" height="5" rx="1.4"/><rect x="16" y="16" width="6" height="5" rx="1.4"/>
+      </svg>
+    </button>
+    <div role="group" aria-label="Library">
+      <button type="button" class="piece parent" aria-label="Library">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 7V6a2 2 0 0 1 2-2H9l2.7 3h7.8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2Z"/></svg>
+      </button>
+    </div>
+    <div role="group" aria-label="Favorites">
+      <button type="button" class="piece parent" aria-label="Favorites">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 4.1 13a5.6 5.6 0 0 1 7.9-8 5.6 5.6 0 0 1 7.9 8Z"/></svg>
+      </button>
+    </div>
+    <div role="group" aria-label="Media">
+      <button type="button" class="piece parent" aria-label="Media">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m4 19 9-9 8 8"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>// const tree = branchLayout(container)
+// First child = root. Each subsequent group contains a parent and its leaves.
+// tree.show(1) opens the second branch. tree.show(1, 2) isolates its third leaf.
+function branchLayout(container,options=branchLayout.defaults){
+ const [root,...groups]=Array.from(container.children)
+ // One transparent drawing surface for the connectors. The buttons stay in
+ // the DOM and keep their focus, hit testing and native keyboard behavior.
+ const links=document.createElement('canvas')
+ links.setAttribute('aria-hidden','true')
+ const ctx=links.getContext('2d')
+ container.prepend(links)
+ const accent=getComputedStyle(container).getPropertyValue('--blue').trim()||'#245ff5'
+ const nodes=groups.map(group=>Array.from(group.children,el=>({el})))
+ const step=(i,count)=>count<2?0:i/(count-1)-.5
+ function place(el,x,y,scale=1){
+  el.style.transform='translate3d('+x+'px,'+y+'px,0) scale('+scale+')'
+ }
+ function link(x,y,u,v,alpha,highlight){
+  if(!alpha)return
+  const middle=(y+v)/2
+  ctx.beginPath()
+  ctx.moveTo(x,y)
+  ctx.bezierCurveTo(x,middle,u,middle,u,v)
+  ctx.lineWidth=1.7+.3*highlight
+  ctx.strokeStyle='#d9e1ee'
+  ctx.globalAlpha=alpha
+  if(highlight<1)ctx.stroke()
+  if(highlight>0){
+   ctx.strokeStyle=accent
+   ctx.globalAlpha=alpha*highlight
+   ctx.stroke()
+  }
+ }
+ function coords(branch,leaf){
+  return [Number(leaf>=0),...nodes.map((_,i)=>Number(i===branch)),
+   ...nodes.flatMap((row,i)=>row.slice(1).map((_,j)=>Number(i===branch&&leaf===j)))]
+ }
+ let width,height,folded,dpr
+ function paint(state,w,h){
+  const top=-.34*h,closed=state[0],resized=width!==w||height!==h
+  if(resized||dpr!==devicePixelRatio){
+   width=w;height=h;dpr=devicePixelRatio
+   links.width=Math.ceil(w*dpr)
+   links.height=Math.ceil(h*dpr)
+   ctx.setTransform(links.width/w,0,0,links.height/h,links.width/2,links.height/2)
+   place(root,0,top)
+  }
+  ctx.clearRect(-w/2,-h/2,w,h)
+  let k=1+nodes.length
+  for(let i=0;i<nodes.length;i++){
+   const row=nodes[i],parent=row[0],open=state[i+1]
+   const fold=closed*(1-open)
+   const x=step(i,nodes.length)*w*.69*(1-closed)
+   const y=top*fold
+   const opacity=Math.max(0,1-fold*1.7)
+   link(0,top,x,y,opacity,open)
+   if(resized||closed!==folded||parent.fold!==fold){
+    place(parent.el,x,y,1-fold*.75)
+    parent.el.style.opacity=String(opacity)
+    parent.fold=fold
+   }
+   for(let j=1;j<row.length;j++){
+    const child=row[j]
+    const highlight=state[k++]
+    const visible=Math.min(1,open*(1-closed)+highlight)
+    if(!resized&&!visible&&child.visible===0)continue
+    const t=visible*visible*(3-2*visible)
+    const edge=step(j-1,row.length-1)*w*.69*(1-closed)
+    const u=x+(edge-x)*t
+    const v=y+(-top-y)*visible
+    link(x,y,u,v,visible,highlight)
+    if(!resized&&visible===child.visible&&closed===folded&&y===child.y)continue
+    child.visible=visible
+    child.y=y
+    const alpha=Math.max(0,Math.min(1,(visible-.46)/.43))
+    if(child.alpha!==alpha){
+     child.alpha=alpha
+     child.el.style.opacity=String(alpha)
+    }
+    if(alpha)place(child.el,u,v,.32+.68*visible)
+   }
+  }
+  folded=closed
+ }
+ const driver=layoutDriver(container,coords(0,-1),paint,options)
+ function show(branch,leaf=-1,mode){
+  driver.move(coords(branch,leaf),mode)
+ }
+ return {show,stop:driver.stop,destroy(){driver.destroy();links.remove()}}
+}
+
+// Tween a small set of layout coordinates together. Interruptions start
+// from the last painted values, including a reversal during a release.
+function layoutDriver(host,initial,paint,options,{damped=false,reference,followRate=12,independent=false}={}){
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+ // Each tween has fixed dimensions. Reuse the buffers, including on reversal.
+ const current=initial.slice(),origin=initial.slice(),guide=initial.slice()
+ // A second checkbox, loader, or reaction has its own start time.
+ const since=independent?initial.map(()=>0):null
+ const spans=independent?initial.map(()=>0):null
+ let target=initial,frame=0,start=0,length=0,ease,easing,following=false,last=0
+ let width=0,height=0,itemWidth=0,itemHeight=0
+ function draw(){if(width&&height)paint(current,width,height,itemWidth,itemHeight)}
+ function measure(){
+  // Read untransformed geometry together, only when the layout changes.
+  const w=host.clientWidth,h=host.clientHeight
+  // A hidden category has no box. Retain the last useful measurement.
+  if(!w||!h){if(frame)stop();return}
+  const iw=reference?.offsetWidth||0,ih=reference?.offsetHeight||0
+  if(width===w&&height===h&&itemWidth===iw&&itemHeight===ih)return
+  width=w;height=h;itemWidth=iw;itemHeight=ih
+  draw()
+ }
+ function curve(value){
+  if(value==='linear')return t=>t
+  const [a,b,c,d]=value.slice(13,-1).split(',').map(Number)
+  const cubic=(t,x,y)=>3*t*(1-t)*((1-t)*x+t*y)+t*t*t
+  return x=>{
+   let low=0,high=1
+   for(let i=0;i<14;i++){
+    const t=(low+high)/2
+    if(cubic(t,a,c)<x)low=t
+    else high=t
+   }
+   return cubic((low+high)/2,b,d)
+  }
+ }
+ function stop(){
+  cancelAnimationFrame(frame)
+  frame=0
+  for(let i=0;i<current.length;i++)current[i]=target[i]
+  draw()
+ }
+ // Follow with critical damping. Cap the lead on long sweeps so a single
+ // frame cannot flash through the entire strip. Keep velocity on retarget.
+ function follow(dt){
+  const step=damped?Math.min(dt,48)*followRate*options.speed/options.duration:dt/32
+  const decay=Math.exp(-step)
+  let settled=true
+  for(let i=0;i<current.length;i++){
+   const end=target[i]
+   if(damped){
+    const goal=guide[i]+Math.max(-.8,Math.min(.8,end-guide[i]))
+    const distance=guide[i]-goal
+    guide[i]=goal+distance*decay
+    current[i]=goal+(current[i]-goal+distance*step)*decay
+   }else current[i]=end+(current[i]-end)*decay
+   if(Math.abs(end-current[i])>=.0005||(damped&&Math.abs(end-guide[i])>=.0005))settled=false
+  }
+  return settled
+ }
+ function tick(time){
+  if(reduce.matches||!options.enabled)return stop()
+  if(following){
+   const settled=follow(Math.max(1,time-last))
+   last=time
+   if(settled)return stop()
+  }else if(independent){
+   let settled=true
+   for(let i=0;i<current.length;i++){
+    if(current[i]===target[i])continue
+    const k=spans[i]>0?(time-since[i])/spans[i]:1
+    if(k>=1){current[i]=target[i];continue}
+    current[i]=origin[i]+(target[i]-origin[i])*ease(Math.max(0,k))
+    settled=false
+   }
+   if(settled)return stop()
+  }else{
+   const progress=Math.max(0,(time-start)/length)
+   if(progress>=1)return stop()
+   const p=ease(progress)
+   for(let i=0;i<current.length;i++)current[i]=origin[i]+(target[i]-origin[i])*p
+  }
+  draw()
+  frame=requestAnimationFrame(tick)
+ }
+ function move(next,mode='move'){
+  const instant=mode==='instant'||reduce.matches||!options.enabled
+  if((!instant||!frame)&&next.every((n,i)=>n===target[i]))return
+  if(instant){target=next;stop();return}
+  if(independent){
+   const now=performance.now()
+   for(let i=0;i<current.length;i++){
+    if(target[i]===next[i])continue
+    origin[i]=current[i]
+    since[i]=now
+    spans[i]=options.duration/options.speed*Math.max(.25,Math.sqrt(Math.abs(next[i]-current[i])))
+   }
+  }
+  target=next
+  if(mode==='track'&&(!following||!frame)){
+   last=performance.now()-(damped?0:12)
+   if(damped)for(let i=0;i<current.length;i++)guide[i]=current[i]
+  }
+  following=mode==='track'
+  if(!following){
+   if(!independent)for(let i=0;i<current.length;i++)origin[i]=current[i]
+   length=options.duration/options.speed
+   if(easing!==options.easing){
+    easing=options.easing
+    ease=curve(easing)
+   }
+   start=performance.now()
+  }
+  if(!frame)frame=requestAnimationFrame(tick)
+ }
+ const observer=new ResizeObserver(measure)
+ observer.observe(host)
+ if(reference)observer.observe(reference,{box:'border-box'})
+ reduce.addEventListener('change',stop)
+ measure()
+ return {move,stop,measure,get running(){return !!frame},destroy(){
+  cancelAnimationFrame(frame)
+  observer.disconnect()
+  reduce.removeEventListener('change',stop)
+ }}
+}
+
+branchLayout.defaults = {
+  "enabled": true,
+  "duration": 490,
+  "speed": 1,
+  "easing": "cubic-bezier(.25,.06,.17,1)",
+  "target": "Icons"
+}
+</script>
+<script>const forms = ["clover","halo","orbit","bloom","ribbon","edge","nova","coil","twist"]
+const scene=document.querySelector('.demo')
+const names=['Layers','Heart','Spark','Globe','Star','Moon','Bookmark','Mail','Camera','Clock','Box','Music']
+const paths=[
+ 'M12 3 22 8.5 12 14 2 8.5 12 3 M2.5 13 12 18 21.5 13 M2.5 17 12 22 21.5 17',
+ 'M12 20.5 4.1 13a5.6 5.6 0 0 1 7.9-8 5.6 5.6 0 0 1 7.9 8Z',
+ 'M12 2.8C13.4 9.6 14.4 10.6 21.2 12 14.4 13.4 13.4 14.4 12 21.2 10.6 14.4 9.6 13.4 2.8 12 9.6 10.6 10.6 9.6 12 2.8Z',
+ 'M3 12a9 9 0 1 1 18 0 9 9 0 1 1-18 0M3 12h18M8 12a4 9 0 1 1 8 0 4 9 0 1 1-8 0',
+ 'm12 2.7 3.04 6.15 6.8.99-4.92 4.8 1.16 6.77L12 18.2l-6.08 3.21 1.16-6.77-4.92-4.8 6.8-.99Z',
+ 'M20.9 14A9 9 0 0 1 10 3.1 9.05 9.05 0 1 0 20.9 14Z',
+ 'M5 20.5V5.7A2.7 2.7 0 0 1 7.7 3h8.6A2.7 2.7 0 0 1 19 5.7v14.8L12 16Z',
+ 'M5 5h14q3 0 3 3v8q0 3-3 3H5q-3 0-3-3V8q0-3 3-3ZM2.8 6.4 12 13l9.2-6.6',
+ 'M5 7h2L9 4h6l2 3h2q3 0 3 3v7q0 3-3 3H5q-3 0-3-3v-7q0-3 3-3Zm3.5 6a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0',
+ 'M3 12a9 9 0 1 1 18 0 9 9 0 1 1-18 0M12 7v5l3 2',
+ 'm12 2 9 5v10l-9 5-9-5V7Zm-9 5 9 5 9-5m-9 5v10M7.5 4.5l9 5',
+ 'M9 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0V5l11-2v13a3 3 0 1 1-6 0 3 3 0 1 1 6 0'
+]
+const letters=['Aa','Rg','Sg','Qy','Mx','Bb','Tt','Fy','Hh','Ww','Nn','Dd']
+const calm=matchMedia('(prefers-reduced-motion: reduce)')
+function titleFor(i){
+ const name=forms[i]
+ return settings.target==='Type'?letters[i]:settings.target==='Icons'?names[i]:name[0].toUpperCase()+name.slice(1)
+}
+// The input surface stays still while its children move. Invalidate the
+// cached bounds when the viewport moves or a fresh gesture starts.
+function surfaceBounds(el){
+ let box
+ const invalidate=()=>{box=null}
+ new ResizeObserver(invalidate).observe(el)
+ window.addEventListener('resize',invalidate)
+ window.addEventListener('scroll',invalidate,{capture:true,passive:true})
+ el.addEventListener('pointerenter',invalidate)
+ el.addEventListener('pointerdown',invalidate,true)
+ return ()=>box??=el.getBoundingClientRect()
+}
+// Stack labels in the same grid cell. Selecting an item never reflows text.
+function labelStack(container,buttons){
+ const labels=buttons.map(()=>container.appendChild(document.createElement('span')))
+ container.classList.add('label-stack')
+ let current=-1
+ return {
+  refresh(){
+   labels.forEach((el,i)=>{
+    const text=buttons[i].ariaLabel
+    if(el.textContent!==text)el.textContent=text
+   })
+  },
+  show(i){
+   if(i===current)return
+   if(current>=0)labels[current].removeAttribute('data-current')
+   if(i>=0)labels[i].setAttribute('data-current','')
+   current=i
+  }
+ }
+}
+const sculptures=[]
+function picture(i){
+ const art=document.createElement('span')
+ art.className='art'
+ art.setAttribute('aria-hidden','true')
+ const solid=document.createElement('span')
+ solid.className='sculpture'
+ sculptures.push(solid)
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+ svg.setAttribute('viewBox','0 0 24 24')
+ const path=document.createElementNS(svg.namespaceURI,'path')
+ path.setAttribute('d',paths[i])
+ svg.append(path)
+ const type=document.createElement('span')
+ type.className='letter'+(i%2===0?' serif':'')+(i%3===2?' italic':'')
+ type.textContent=letters[i]
+ art.append(solid,svg,type)
+ return art
+}
+function setTarget(){
+ const {enabled,speed,duration,target}=settings
+ // Load the optional sprites once, when this target is actually used.
+ if(target==='Objects'&&sculptures.length){
+  sculptures.forEach((el,i)=>el.style.setProperty('--form','url("'+forms[i]+'.webp")'))
+  sculptures.length=0
+ }
+ if(scene.dataset.target&&scene.dataset.target!==target)scene.setAttribute('data-switched','')
+ scene.dataset.target=target
+ scene.style.setProperty('--paint',(enabled?Math.min(320,duration*.49)/speed:0)+'ms')
+ updateContent()
+}
+function loadPhoto(el,id){
+ if(settings.target!=='Photos'||el.querySelector('.photo'))return
+ const img=new Image()
+ img.className='photo'
+ img.alt=''
+ img.draggable=false
+ img.src=id+'.jpg'
+ el.append(img)
+}
+
+const settings=branchLayout.defaults
+scene.dataset.target=settings.target
+// The demo owns input and focus. The exported layout accepts plain DOM elements.
+function bindGesture(host,handlers){
+ const bounds=surfaceBounds(host)
+ let active=null
+ function position(e){
+  const rect=bounds()
+  const x=e.clientX-rect.left,y=e.clientY-rect.top
+  return {x,y,w:rect.width,h:rect.height,rect,target:e.target,pointerType:e.pointerType}
+ }
+ function cancel(){
+  if(!active)return
+  const {id}=active
+  active=null
+  if(host.hasPointerCapture(id))host.releasePointerCapture(id)
+  handlers.cancel?.()
+ }
+ host.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0||active)return
+  const p=position(e)
+  if(handlers.start?.(p)===false)return
+  active={id:e.pointerId,from:p,moved:false}
+  host.setPointerCapture(e.pointerId)
+ })
+ host.addEventListener('pointermove',e=>{
+  if(!e.isPrimary)return
+  if(!active){
+   if(e.pointerType!=='touch'&&!e.buttons)handlers.hover?.(position(e))
+   return
+  }
+  if(active.id!==e.pointerId)return
+  const p=position(e),{from}=active
+  if(!active.moved&&Math.hypot(p.x-from.x,p.y-from.y)<5)return
+  active.moved=true
+  handlers.move?.(p,from)
+ })
+ host.addEventListener('pointerup',e=>{
+  if(active?.id!==e.pointerId)return
+  const {from,moved}=active
+  active=null
+  const p=position(e)
+  if(!handlers.allowOutside&&(p.x<0||p.x>p.w||p.y<0||p.y>p.h))handlers.cancel?.()
+  else if(moved)handlers.release?.(p,from)
+  else handlers.tap?.(from)
+ })
+ host.addEventListener('pointerleave',()=>{if(!active)handlers.leave?.()})
+ for(const event of ['lostpointercapture','pointercancel']){
+  host.addEventListener(event,e=>{if(active?.id===e.pointerId)cancel()})
+ }
+ window.addEventListener('blur',cancel)
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&active){e.preventDefault();e.stopPropagation();cancel()}
+ },true)
+ host.addEventListener('click',e=>{
+  if(!e.detail&&e.target.closest('button'))handlers.activate?.(e.target.closest('button'))
+ })
+}
+function makePiece(i,button=true){
+ const el=document.createElement(button?'button':'span')
+ el.className='piece'
+ if(button)el.type='button'
+ el.append(picture(i))
+ return el
+}
+function moveKey(e,current,total){
+ const by={ArrowLeft:-1,ArrowRight:1,ArrowDown:1,ArrowUp:-1}
+ if(!(e.key in by)&&!['Home','End'].includes(e.key))return null
+ e.preventDefault()
+ return e.key==='Home'?0:e.key==='End'?total-1:(current+total+by[e.key])%total
+}
+
+const field=scene.querySelector('.field'),root=field.querySelector('.root')
+const groups=Array.from(field.querySelectorAll('.parent'))
+const keys=[0,10,7,2,4,6,8,11,3]
+const leaves=groups.map((el,i)=>keys.slice(i*3,i*3+3).map((k,j)=>{
+ const leaf=makePiece(i*3+j)
+ leaf.querySelector('path').setAttribute('d',paths[k])
+ leaf.classList.add('leaf')
+ el.parentElement.append(leaf)
+ return leaf
+}))
+const tree=branchLayout(field)
+let branch=1,chosen=-1,before,lit
+function updateContent(){
+ leaves.flat().forEach((el,i)=>el.ariaLabel=settings.target==='Icons'?names[keys[i]]:titleFor(i))
+ if(!settings.enabled)tree.stop()
+}
+function light(index){
+ const next=leaves[branch][chosen<0?index:chosen]
+ if(next===lit)return
+ lit?.removeAttribute('data-lit')
+ lit=next
+ lit?.setAttribute('data-lit','')
+}
+function setBranch(index,leaf=-1,mode){
+ const expanded=leaf===-1
+ if(!expanded&&document.activeElement!==root&&field.contains(document.activeElement))root.focus({preventScroll:true})
+ branch=index
+ chosen=leaf
+ if(root.ariaExpanded!==String(expanded)){
+  root.ariaExpanded=String(expanded)
+  root.ariaLabel=expanded?'Follow selected path':'Show all branches'
+ }
+ groups.forEach((el,i)=>{
+  const inert=!expanded&&i!==branch
+  if(el.inert!==inert)el.inert=inert
+  if(el.ariaExpanded!==String(i===branch))el.ariaExpanded=String(i===branch)
+  leaves[i].forEach((b,j)=>{
+   const hidden=i!==branch||(!expanded&&j!==chosen)
+   const pressed=String(chosen===j&&i===branch)
+   if(b.inert!==hidden)b.inert=hidden
+   if(b.ariaPressed!==pressed)b.ariaPressed=pressed
+  })
+ })
+ light(-1)
+ tree.show(branch,chosen,mode)
+}
+function activate(el){
+ const parent=groups.indexOf(el)
+ if(chosen>=0)setBranch(branch)
+ else if(el===root)setBranch(branch,1)
+ else if(parent>=0)setBranch(parent)
+ else if(leaves[branch].includes(el))setBranch(branch,leaves[branch].indexOf(el))
+}
+function column(p){return Math.max(0,Math.min(2,Math.round((p.x/p.w-.5)/.345)+1))}
+function trace(p){
+ const level=p.y/p.h
+ if(level<.32)light(-1)
+ else if(level<.68){
+  if(branch!==column(p))setBranch(column(p),-1,'track')
+  light(-1)
+ }else light(column(p))
+}
+bindGesture(field,{
+ hover(p){
+  if(chosen>=0)return
+  const next=groups.indexOf(p.target.closest('.parent'))
+  if(next>=0&&next!==branch){stopCue();setBranch(next)}
+  light(leaves[branch].indexOf(p.target.closest('.leaf')))
+ },
+ leave(){light(-1)},
+ start(p){
+  if(!p.target.closest('.piece'))return false
+  before=[branch,chosen]
+ },
+ move(p){
+  if(chosen>=0)setBranch(branch,-1,'track')
+  trace(p)
+ },
+ release(p){
+  if(p.y/p.h<.32)restoreChoice()
+  else if(p.y/p.h>=.68)setBranch(branch,column(p))
+  else setBranch(column(p))
+ },
+ cancel:restoreChoice,
+ tap(p){activate(p.target.closest('.piece'))},activate
+})
+function restoreChoice(){setBranch(...before)}
+field.onkeydown=e=>{
+ const el=e.target
+ if(e.key==='Escape'&&chosen>=0){
+  e.preventDefault();e.stopPropagation();setBranch(branch);root.focus({preventScroll:true});return
+ }
+ if(chosen>=0)return
+ let next
+ if(e.key==='ArrowUp')next=groups.includes(el)?root:groups[branch]
+ else if(e.key==='ArrowDown')next=el===root?groups[branch]:leaves[branch][1]
+ else{
+  const row=leaves[branch].includes(el)?leaves[branch]:groups
+  const i=moveKey(e,el===root?branch:row.indexOf(el),3)
+  if(i===null)return
+  next=row[i]
+ }
+ e.preventDefault()
+ if(groups.includes(next))setBranch(groups.indexOf(next))
+ next.focus({preventScroll:true})
+ light(leaves[branch].indexOf(next))
+}
+function preparePreview(){setBranch(1,1,'instant')}
+function demonstrate(){if(chosen>=0)setBranch(branch);else setBranch((branch+1)%3)}
+function layoutState(){return [branch,chosen]}
+function restoreScene([index,leaf]){setBranch(index,leaf,'instant')}
+setBranch(1,-1,'instant')
+setTarget()
+
+// These hooks are optional. A standalone example waits for user input.
+// The offline example also respects the motion switch for CSS feedback.
+if(!settings.enabled)scene.setAttribute('data-motion-off','')
+let cue, seen, dequeue, touched=false
+function stopCue(){
+  if(touched)return
+  touched=true
+  dequeue?.()
+  clearTimeout(cue)
+  seen?.disconnect()
+}
+function startLayoutPreview(delay,schedule){
+  if(touched||!settings.enabled||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+  function play(){
+    if(touched||document.hidden||!settings.enabled||matchMedia('(prefers-reduced-motion: reduce)').matches)return 0
+    // Leave an informative resting frame while the page is scrolling or
+    // other demos have priority. Prepare only the demo about to play.
+    if(typeof preparePreview==='function')preparePreview()
+    stopCue()
+    demonstrate()
+    const stagger=(settings.delay||0)*Math.max(0,scene.querySelectorAll('.piece').length-1)
+    return (settings.duration+stagger)/settings.speed
+  }
+  seen=new IntersectionObserver(([entry])=>{
+    clearTimeout(cue)
+    dequeue?.()
+    if(entry.intersectionRatio<.48 || touched)return
+    cue=setTimeout(()=>{
+      if(schedule)dequeue=schedule(play)
+      else play()
+    },delay)
+  },{threshold:.48})
+  seen.observe(scene)
+}
+// The catalog calls this as a card leaves view or goes behind the dialog.
+function previewSnapshot(){return touched?layoutState():null}
+function settlePreview(){
+ if(!touched)return
+ restoreScene(layoutState())
+}
+function replayLayout(){stopCue();demonstrate()}
+function restoreLayout(state){
+  stopCue()
+  if(state!=null) restoreScene(state)
+}
+scene.addEventListener('pointerdown',stopCue)
+scene.addEventListener('focusin',stopCue)
+// A catalog frame can restore a selection as soon as the example is
+// mounted. Waiting for the last image risks a flash of the default view.
+if(window.frameElement?.hasAttribute('data-motion')){
+ queueMicrotask(()=>window.frameElement?.dispatchEvent(new Event('sl-motion-ready')))
+}
+</script></body>
+</html>

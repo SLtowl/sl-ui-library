@@ -1,0 +1,101 @@
+<!doctype html><html lang="en" data-ref="graphite" data-theme="light" data-layout="flow" data-card="raised"><head><meta name="color-scheme" content="only light"><style>
+html{color-scheme:only light;background:#fff}
+body,body .sheet{-webkit-user-select:none;user-select:none}
+input,textarea,[contenteditable]:not([contenteditable=false]),
+.card .foot b,#sheet-title,#sheet-code,.docs :is(pre,code){
+ -webkit-user-select:text;user-select:text
+}
+.card .foot b,#sheet-title{cursor:text}
+::selection{background:#dce4ed;color:#2e3b49;text-shadow:none}
+@media (hover:hover) and (pointer:fine) and (forced-colors:none){
+ :root{
+  --site-arrow-cursor:url("/kit/pointer-arrow.svg") 2 2,auto;
+  --site-action-cursor:url("/kit/pointer-action.svg") 2 2,pointer;
+  --site-pressed-cursor:url("/kit/pointer-press.svg") 2 2,pointer;
+  cursor:var(--site-arrow-cursor)
+ }
+
+ :root .art{cursor:var(--site-arrow-cursor)}
+ :root :where(a[href],button:not(:disabled),summary,[role=link],[role=button],[role=tab],[role=option],[role=checkbox],[role=switch],[role=radio],label[for],input:is([type=button],[type=submit],[type=checkbox],[type=radio],[type=color],[type=range]),.art .unit,.art .hit,.find .erase){cursor:var(--site-action-cursor)!important}
+ :root :is(textarea,input:is(:not([type]),[type=text],[type=search],[type=email],[type=url],[type=tel],[type=password],[type=number]),[contenteditable]:not([contenteditable=false]),#sheet-code,#sheet-title,.card .foot b,.docs pre,.docs code){cursor:text}
+ :root .art .control .hit{cursor:grab!important}
+ :root .art .control:is([data-dragging],:active) .hit{cursor:grabbing!important}
+ :root :is(:disabled,[aria-disabled=true]){cursor:not-allowed!important}
+ :root :is([aria-busy=true]:is(button,[role=button]),.example-button[aria-disabled=true]){cursor:progress!important}
+ @media (prefers-reduced-motion:no-preference){
+  :is(a[href],button:not(:disabled),summary,[role=link],[role=button],[role=tab],[role=option],[role=checkbox],[role=switch],[role=radio],label[for],input:is([type=button],[type=submit],[type=checkbox],[type=radio],[type=color],[type=range]),.art .unit,.art .hit,.find .erase):active{--site-action-cursor:var(--site-pressed-cursor)}
+ }
+}
+</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Motion · SL UI Library</title>
+<meta name="description" content="Interactive interface animations with live controls and ready-to-use code.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SL UI Library">
+<meta property="og:title" content="Motion · SL UI Library">
+<meta property="og:description" content="Interactive interface animations with live controls and ready-to-use code.">
+<meta property="og:url" content="https://sltowl.com/motion/">
+<meta property="og:image" content="https://sltowl.com/assets/social-preview-v1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Motion · SL UI Library">
+<meta name="twitter:description" content="Interactive interface animations with live controls and ready-to-use code.">
+<meta name="twitter:image" content="https://sltowl.com/assets/social-preview-v1.jpg">
+<link rel="canonical" href="https://sltowl.com/motion/">
+
+
+
+<link rel="stylesheet" href="../packages/search-input/buttons.css">
+
+<link rel="icon" href="/favicon.ico?v=20261125" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261125"><link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=20261125"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261125"><link rel="stylesheet" href="./section.css" data-review-header><link rel="preload" href="../assets/instrument-sans-variable.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" as="image" fetchpriority="high" href="./stills/radial-layout-1ff47e17d19246a6.webp"><link rel="preload" as="image" fetchpriority="high" href="./stills/mosaic-layout-edfcfe65a2418ff9.webp"><link rel="preload" as="image" fetchpriority="high" href="./stills/lens-layout-8d999f8b7cb83360.webp"><link rel="stylesheet" href="/kit/cde9d5f96f5c608158b5/gallery.css"><link rel="modulepreload" href="/kit/cde9d5f96f5c608158b5/timing.mjs"><link rel="modulepreload" href="/kit/cde9d5f96f5c608158b5/entry.mjs"><link rel="modulepreload" href="/kit/cde9d5f96f5c608158b5/lui.mjs"><link rel="modulepreload" href="/kit/cde9d5f96f5c608158b5/destinations.mjs"><script type="module" blocking="render" src="/kit/cde9d5f96f5c608158b5/position.mjs"></script><script type="module" src="/kit/cde9d5f96f5c608158b5/navigation.mjs"></script><link rel="modulepreload" href="../site-shell/motion-shell.mjs"><link rel="modulepreload" href="./library.mjs"><link rel="modulepreload" href="/kit/cde9d5f96f5c608158b5/header.mjs"><link rel="modulepreload" href="/kit/cde9d5f96f5c608158b5/motion-start.mjs"><link rel="modulepreload" href="./studio.mjs"><link rel="modulepreload" href="./section.mjs"><link rel="modulepreload" href="/kit/cde9d5f96f5c608158b5/motion-queue.mjs"><link rel="modulepreload" href="/kit/cde9d5f96f5c608158b5/browser.mjs"><script type="module" blocking="render" data-kit-entrypoint data-kit-early src="/kit/cde9d5f96f5c608158b5/motion-start.mjs"></script><script type="module" data-kit-entrypoint src="./section.mjs"></script><style data-kit-font>@font-face{font-family:"Instrument Sans";src:url("/assets/instrument-sans-variable.woff2") format("woff2");font-weight:400 700;font-display:swap}</style><script type="module" src="/kit/cde9d5f96f5c608158b5/pointer.mjs"></script></head><body data-journey="catalog">
+<div class="sky" aria-hidden="true"></div>
+
+<main id="main">
+ <section class="shelf">
+   <div class="shelf-head"><h2>Layout</h2><span>15</span></div>
+   <div id="motions"><article class="card" data-id="radial-layout"><div class="stage"><img class="motion-poster" alt="" draggable="false" fetchpriority="high" src="./stills/radial-layout-1ff47e17d19246a6.webp"><iframe data-booting data-motion="radial-layout" title="Radial Layout" src="./cards-549629c95637a086/radial-layout-3d34be310b6eed58.html"></iframe></div><div class="foot"><b title="Radial Layout">Radial Layout</b><button class="open" type="button" data-open aria-label="Open Radial Layout code">Open code</button></div></article><article class="card" data-id="mosaic-layout"><div class="stage"><img class="motion-poster" alt="" draggable="false" loading="eager" src="./stills/mosaic-layout-edfcfe65a2418ff9.webp"></div><div class="foot"><b title="Mosaic Layout">Mosaic Layout</b><button class="open" type="button" data-open aria-label="Open Mosaic Layout code">Open code</button></div></article><article class="card" data-id="lens-layout"><div class="stage"><img class="motion-poster" alt="" draggable="false" loading="eager" src="./stills/lens-layout-8d999f8b7cb83360.webp"></div><div class="foot"><b title="Lens Layout">Lens Layout</b><button class="open" type="button" data-open aria-label="Open Lens Layout code">Open code</button></div></article><article class="card" data-id="branch-layout"><div class="stage"><img class="motion-poster" alt="" draggable="false" loading="lazy" src="./stills/branch-layout-16b17a66ac5756b0.webp"></div><div class="foot"><b title="Branch Layout">Branch Layout</b><button class="open" type="button" data-open aria-label="Open Branch Layout code">Open code</button></div></article><article class="card" data-id="snap-layout"><div class="stage"><img class="motion-poster" alt="" draggable="false" loading="lazy" src="./stills/snap-layout-78cb2f5f2e3752de.webp"></div><div class="foot"><b title="Snap Layout">Snap Layout</b><button class="open" type="button" data-open aria-label="Open Snap Layout code">Open code</button></div></article><article class="card" data-id="track-reflow"><div class="stage"><img class="motion-poster" alt="" draggable="false" loading="lazy" src="./stills/track-reflow-30acc06b7726ac30.webp"></div><div class="foot"><b title="Track Reflow">Track Reflow</b><button class="open" type="button" data-open aria-label="Open Track Reflow code">Open code</button></div></article></div>
+   <div id="empty-category" hidden>
+     <p></p>
+     <button class="act" type="button">Back to Layout</button>
+   </div>
+ </section>
+</main>
+<nav class="dock" id="dock" aria-label="Categories"><div class="dock-scroll"><span class="dock-knob" id="dockKnob" aria-hidden="true"></span></div></nav>
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-title"><div class="view"><div class="big" id="sheet-big"></div><div class="info"><h3 id="sheet-title"></h3><p id="sheet-desc"></p></div></div><div class="side"><div class="bar"><div class="tabs" id="sheet-tabs" role="tablist" aria-label="Source format"></div><button class="x" type="button" id="sheet-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><p class="source-note" id="sheet-source-note" hidden>Code and ZIP for the base version</p><pre id="sheet-code" tabindex="0" role="tabpanel"></pre><div class="acts"><button class="act act-main act-fx" type="button" id="sheet-copy"><span class="fx-ico" aria-hidden="true"><svg class="fx-main" viewBox="0 0 24 24"><rect class="fx-back" x="4" y="4" width="11.5" height="13" rx="3"/><rect class="fx-front" x="8.5" y="7.5" width="11.5" height="13" rx="3" fill="#fff"/></svg><svg class="fx-check" viewBox="0 0 24 24"><path pathLength="1" d="M4.5 12.8 9.8 18 19.5 6.8"/></svg></span><span class="fx-text" aria-live="polite"><span data-s="idle">Copy code</span><span data-s="done">Copied</span><span data-s="fail">Failed</span></span></button><button class="act act-fx" type="button" id="sheet-zip"><span class="fx-ico" aria-hidden="true"><svg class="fx-main" viewBox="0 0 24 24"><g class="fx-arrow"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/></g><path d="M4.5 19.500h15"/></svg><svg class="fx-check" viewBox="0 0 24 24"><path pathLength="1" d="M4.5 12.8 9.8 18 19.5 6.8"/></svg></span><span class="fx-text" aria-live="polite"><span data-s="idle">Download ZIP</span><span data-s="busy">Preparing</span><span data-s="done">Started</span><span data-s="fail">Failed</span></span></button></div></div></dialog>
+<template id="lui-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 90" fill="none" role="img">
+  <title>Lui, the SL UI Library mascot</title>
+  <defs>
+    <radialGradient id="sl-peek-suit" cx=".35" cy=".12" r=".84">
+      <stop stop-color="#4689ff"/><stop offset=".48" stop-color="#184aff"/><stop offset=".88" stop-color="#112fd8"/><stop offset="1" stop-color="#091b9d"/>
+    </radialGradient>
+    <radialGradient id="sl-peek-mitt" cx=".4" cy=".16" r=".88">
+      <stop stop-color="#72aaff"/><stop offset=".5" stop-color="#356bff"/><stop offset="1" stop-color="#1339db"/>
+    </radialGradient>
+    <clipPath id="sl-peek-hideaway"><path d="M-10 -30H110V70H67Q50 83 33 70H-10Z"/></clipPath>
+    <g id="sl-peek-finger">
+      <path d="M-10 1C-10 -6 -5 -10 0 -10S10 -6 10 1V4C10 7.6 7.2 9.7 3.5 8.2Q0 10.8 -3.5 8.2C-7.2 9.7 -10 7.6 -10 4Z" fill="url(#sl-peek-mitt)" stroke="none"/>
+      <path d="M-3.5 8Q-3.8 6 -3.4 4M3.5 8Q3.8 6 3.4 4" stroke="#0b2399" stroke-width="1.3" stroke-linecap="round" opacity=".56"/>
+    </g>
+  </defs>
+  <g class="peek" data-mascot="Lui">
+    <g clip-path="url(#sl-peek-hideaway)">
+      <g class="head">
+        <path d="M15 65C15 38 26 22 50 22S85 38 85 65V94H15Z" fill="url(#sl-peek-suit)"/>
+        <path d="M23 42C28 30 39 25 51 25" stroke="#b3ddff" stroke-width="2" opacity=".5" stroke-linecap="round"/>
+        <g class="look">
+          <g transform="translate(36 47)">
+            <g class="lid"><ellipse rx="11.6" ry="13.85" fill="white"/>
+              <g class="pupil"><ellipse rx="6.4" ry="8.7" fill="#101833"/><circle cx="1.9" cy="-3.6" r="2.45" fill="white"/></g>
+            </g>
+          </g>
+          <g transform="translate(64 47)">
+            <g class="lid"><ellipse rx="11.6" ry="13.85" fill="white"/>
+              <g class="pupil"><ellipse rx="6.4" ry="8.7" fill="#101833"/><circle cx="1.9" cy="-3.6" r="2.45" fill="white"/></g>
+            </g>
+          </g>
+          <path class="laugh" d="M29 49Q36 38 43 49 M57 49Q64 38 71 49" stroke="white" fill="none" stroke-linecap="round" stroke-width="4.7" opacity="0"/>
+        </g>
+      </g>
+    </g>
+    <use href="#sl-peek-finger" transform="translate(26.5 69) rotate(-10) scale(.94)"/>
+    <use href="#sl-peek-finger" transform="translate(73.5 69) rotate(10) scale(.94)"/>
+  </g>
+</svg>
+</template></body></html>

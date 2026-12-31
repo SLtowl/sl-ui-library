@@ -22,6 +22,6 @@ export async function buildPlugin() {
  const files = await pluginFiles();
  const target = new URL('./public/downloads/sl-ui-library-plugin.zip', import.meta.url);
  await mkdir(new URL('./public/downloads/', import.meta.url), {recursive: true});
- await writeFile(target, zip(files));
+ await writeFile(target, zip(files,{compress:true}));
  return {files: files.size, archive: 'public/downloads/sl-ui-library-plugin.zip'};
 }

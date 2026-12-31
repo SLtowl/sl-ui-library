@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 214" fill="none">
+  <defs>
+    <linearGradient id="jacket" x1="29" y1="50" x2="88" y2="200" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5993ff"/><stop offset=".3" stop-color="#245bff"/><stop offset=".82" stop-color="#133fff"/><stop offset="1" stop-color="#0924cd"/>
+    </linearGradient>
+    <linearGradient id="fold">
+      <stop stop-color="#bdd1ff"/><stop offset=".25" stop-color="#edf4ff"/><stop offset=".58" stop-color="#f6f9ff"/><stop offset="1" stop-color="#9db2ed"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="40" y1="0" x2="150" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e8eeff"/><stop offset=".17" stop-color="#fff"/><stop offset=".67" stop-color="#fff"/><stop offset=".95" stop-color="#dfe9ff"/><stop offset="1" stop-color="#c5d4f9"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x1="0" y1="0" x2=".35" y2="1">
+      <stop stop-color="#092ace"/><stop offset=".45" stop-color="#346bff"/><stop offset="1" stop-color="#204bff"/>
+    </linearGradient>
+    <g id="pages" stroke-linejoin="round">
+      <path d="M150 185Q112 166 39 176Q30 177 30 169L38 71L150 81Z" fill="#0c27b9"/>
+      <path d="M150 182Q109 164 39 173Q30 174 30 165L38 68Q39 62 46 62Q104 52 150 74Z" stroke="#6d9bff" fill="url(#jacket)"/>
+      <path d="M150 177Q108 155 44 166L50 61Q107 48 150 73Z" fill="url(#fold)" stroke="#90aaff"/>
+      <path d="M150 173Q110 150 44 162M150 170Q112 146 44 158" stroke="#a7baf0" stroke-width="1.4"/>
+      <path d="M150 167Q113 143 44 155L50 60Q104 43 150 70Z" fill="#dee9ff" stroke="#b7c9ef"/>
+      <path d="M150 165Q106 138 44 151L50 59Q104 41 150 70Z" fill="#f5f8ff" stroke="#fff" stroke-width="1.2"/>
+      <path d="M150 162Q110 134 44 148L51 59Q102 41 150 70Z" fill="url(#paper)" stroke="#fff" stroke-width="1.5"/>
+    </g>
+  </defs>
+  <path d="M135 175h30v5q-15 15-30 0Z" fill="#102ac4"/>
+  <use href="#pages"/><use href="#pages" transform="translate(300) scale(-1 1)"/>
+  <path d="M150 70V162" stroke="#a9bdec" stroke-width="1.2"/>
+  <g stroke-linecap="round">
+    <path d="M66 116q34-5 63 5m-64 8q22-3 42 0M171 120q31-10 63-6m-63 19q14-5 33-6" stroke="#c4d6fd" stroke-width="4.8"/>
+    <path d="m85 78-11 9 10 10m23-18 10 11-11 8m-8-23-6 25" stroke="#2555ff" stroke-width="4.8" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(174,79) rotate(-7)">
+    <rect width="53" height="25" rx="12.5" fill="url(#jacket)"/>
+    <circle cx="40" cy="13.5" r="9.6" fill="#142ec4"/><circle cx="40" cy="12" r="9.6" fill="white"/>
+  </g>
+  <path d="M207 149q10-1 18 0l1 46-10-7-10 7Z" fill="url(#ribbon)" stroke="#234df3" stroke-linejoin="round"/>
+</svg>

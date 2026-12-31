@@ -1,7 +1,7 @@
 {
   "name": "sl-ui-library",
-  "version": "1.3.1",
-  "description": "Find SL UI components with HTML, CSS, JavaScript, React and Next.js exports. Adapt their palette and preserve source behavior. Browse the catalog at https://sltowl.com/.",
+  "version": "1.4.0",
+  "description": "529 UI components in HTML, CSS, JavaScript, React and Next.js, plus 133 reusable Motion animations with offline source.",
   "author": {
     "name": "SLtowl"
   },
