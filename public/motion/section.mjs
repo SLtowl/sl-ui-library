@@ -169,7 +169,8 @@ function openDemo(c,settings){
    drawTabs(formats,'motion.js')
   }
   if(!sheet.open)showDialog(sheet)
-  else $('#sheet-close').focus({preventScroll:true})
+  // A loading preview still points to about:blank and cannot relay Escape.
+  $('#sheet-close').focus({preventScroll:true})
   if(refresh){
    sourceKey=query(c.id)
    setFx(copyBtn)
