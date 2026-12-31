@@ -40,6 +40,8 @@ await writeFile(new URL('site-catalog-data.js',publicRoot),[
   '];',
   ''
 ].join('\n'));
+const {checkCatalogEntry}=await import('./tools/pack-catalog.mjs');
+await checkCatalogEntry();
 const {version}=JSON.parse(await readFile(new URL('./package.json',import.meta.url),'utf8'));
 if(!/^\d+\.\d+\.\d+$/.test(version))throw new Error('Catalog releases require a stable major.minor.patch package version.');
 const variants=await buildComponents(version,categories,pluginComponents);

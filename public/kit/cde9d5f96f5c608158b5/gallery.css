@@ -918,7 +918,7 @@ body[data-browser] #sheet .motion-pane{overflow:clip}
   from { opacity:var(--entry-alpha,0); translate:0 var(--rise,60px); scale:var(--entry-scale,.82) }
   to { opacity:1; translate:0 0; scale:1 }
  }
- @keyframes kit-pop { from { opacity:0;scale:.6 } }
+ @keyframes kit-pop { from { opacity:var(--pop-alpha,0);scale:var(--pop-scale,.6) } }
  @keyframes kit-caption { from { opacity:0;translate:-16px 0 } }
  @keyframes kit-code { from { opacity:0 } }
  @keyframes kit-bar-in { from { opacity:0;translate:var(--side,0px) var(--offset,-40px);scale:var(--bar-scale,1) } }
@@ -926,7 +926,7 @@ body[data-browser] #sheet .motion-pane{overflow:clip}
  @keyframes kit-cover-switch { from { translate:-58% 0 } }
  [data-kit-entry] [data-entering] {
   --lift:cubic-bezier(.3,1.35,.6,1);
-  --pop:kit-pop .6s cubic-bezier(.34,1.6,.64,1) calc(var(--step) + 300ms) backwards;
+  --pop:kit-pop .6s cubic-bezier(.34,1.6,.64,1) calc(var(--step) + var(--pop-delay,300ms)) backwards;
   animation:kit-enter .75s var(--lift) var(--step) backwards
  }
  /* Direct loads have no departing view to keep the first paint legible. */
@@ -999,6 +999,15 @@ body[data-browser] #sheet .motion-pane{overflow:clip}
  [data-kit-entry] .finder-slot{--bar-scale:.9;--slot:50ms}
  [data-kit-entry] .rail-links{--side:-60px;--offset:0px;--slot:80ms}
  [data-kit-entry] .tg-slot{--side:60px;--offset:0px;--slot:120ms}
+ /* Keep a cold phone visit readable during the stagger. The landing
+    wipe retains its original timing and silhouette. */
+ @media(max-width:680px) and (pointer:coarse){
+  [data-kit-entry=fresh] [data-entering]{
+   --pop-alpha:.8;--pop-scale:.9;--pop-delay:48ms;
+   --entry-alpha:.68;--rise:22px;--entry-scale:.96
+  }
+  [data-kit-entry=fresh] body[data-browser] #dock{--dock-step:220ms}
+ }
  @media(max-width:800px){
   [data-kit-entry] .brand-slot{--side:-12px}
   [data-kit-entry] .tg-slot{--side:12px}

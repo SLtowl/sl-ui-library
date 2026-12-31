@@ -106,8 +106,7 @@ function floatSearch(header){
   }
   visit.on(window,'scroll',update,{passive:true})
   visit.on(window,'pageshow',update)
-  if(document.documentElement.hasAttribute('data-resuming')){
-    visit.ready(update)
-  }
-  update()
+  // The new page starts at the top. On reload position.mjs can restore
+  // a scroll offset. Read it with the other completed header measurements.
+  visit.ready(update)
 }

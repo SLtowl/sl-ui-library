@@ -91,7 +91,10 @@ export function fillMotionCard(card,item,eager){
     img.alt=''
     img.draggable=false
     img.decoding='async'
-    if(!eager)img.fetchPriority='low'
+    if(!eager){
+      img.fetchPriority='low'
+      if(innerWidth<=680)img.loading='lazy'
+    }
     img.src='/motion/'+src
     stage.append(img)
   }

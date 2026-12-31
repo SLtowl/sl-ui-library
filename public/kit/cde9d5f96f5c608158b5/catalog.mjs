@@ -32,7 +32,11 @@ export function previewBounds(id,size){
 // measure their stages together before any shadow roots change the layout.
 export function previewQueue(wakeCard){
   const pending=new Map()
-  let frame=0,settle=0,lastY=scrollY,lastTime=0
+  // A finger can move several rows during a mobile round trip. Start the
+  // next screen of controls early, with one speculative mount per frame.
+  const phone=innerWidth<=680
+  const margin=phone&&!navigator.connection?.saveData?Math.min(750,Math.round(innerHeight*.82)):120
+  let frame=0,settle=0,lastY=0,lastTime=0
   function schedule(){
     if(!frame&&!settle&&pending.size)frame=requestAnimationFrame(drain)
   }
@@ -60,7 +64,7 @@ export function previewQueue(wakeCard){
       else pending.delete(target)
     }
     schedule()
-  },{rootMargin:'120px 0px'})
+  },{rootMargin:margin+'px 0px'})
   function drain(){
     frame=0
     if(settle||!pending.size)return
@@ -89,7 +93,7 @@ export function previewQueue(wakeCard){
           else preview?.addEventListener('previewloaded',label,{once:true})
         }
       }
-      if(performance.now()-start>4)break
+      if(performance.now()-start>4||(phone&&priority(batch[i][1])>0))break
     }
     schedule()
   }
@@ -242,7 +246,7 @@ export function createCatalog({components,categories,sizes,makeCard,previewsInVi
       track.insertBefore(card,remaining)
     }
     if(!retained)main.replaceChildren(section)
-    const prime=initial&&glass&&!params.size&&!scrollY
+    const prime=initial&&glass&&!params.size&&!document.documentElement.hasAttribute('data-restored')
     initial=false
     const eager=prime?visibleCount(track.children):0
     let i=0

@@ -3,10 +3,11 @@ import {beginVisit} from './visit.mjs'
 // A full server document still works at every URL. Inside the library
 // Firefox can keep the current surface, font and JS realm for the whole trip.
 const route=/^\/(?:(?:catalog|motion|(?:ru\/)?docs(?:\/articles(?:\/[a-z0-9-]+)?)?)\/)?(?:index\.html)?$/
-const entry=/^\/(?:catalog-page|motion\/section|articles\/(?:docs-enhancement|runtime)|kit\/home-[a-f0-9]+)\.mjs$/
+const entry=/^\/(?:catalog-(?:page|fast)|motion\/section|articles\/(?:docs-enhancement|runtime)|kit\/home-[a-f0-9]+)\.mjs$/
 const key=url=>url.pathname.replace(/\/index\.html$/,'/').replace(/^\/ru\/docs\//,'/docs/')
 const root=document.documentElement
 const cache=new Map()
+const hinted=new Set([...document.querySelectorAll('link[rel="modulepreload"]')].map(link=>link.href))
 const attached=new Map()
 const metadata='meta[name="description"],meta[name="robots"],meta[property^="og:"],meta[name^="twitter:"],link[rel="canonical"],link[rel="alternate"]'
 const styles='link[rel="stylesheet"],style:not([data-kit-font])'
@@ -74,6 +75,19 @@ async function prepare(url){
   if(!script)throw Error('Missing section')
   const src=new URL(script.getAttribute('src'),url)
   if(src.origin!==location.origin||!entry.test(src.pathname))throw Error('Invalid section')
+  // A parsed document doesn't run its preload scanner. Start the same
+  // static module graph here so touch navigation avoids serial round trips.
+  if(url.pathname==='/catalog/'||url.pathname==='/motion/'){
+    for(const hint of doc.head.querySelectorAll('link[rel="modulepreload"]')){
+      const target=new URL(hint.getAttribute('href'),url)
+      if(target.origin!==location.origin||target.href===src.href||hinted.has(target.href))continue
+      const link=document.createElement('link')
+      link.rel='modulepreload'
+      link.href=target.href
+      hinted.add(target.href)
+      document.head.append(link)
+    }
+  }
   const group=styleGroup(doc,url)
   for(const node of doc.body.querySelectorAll('script'))node.remove()
   // Resolve against the destination before importing. The displayed view
@@ -82,8 +96,16 @@ async function prepare(url){
     if(!node.getAttribute('src').startsWith('data:'))node.setAttribute('src',fullURL(node,url))
   }
   const slots=viewportSlots()
-  const [{mount}]=await Promise.all([import(src.href),group.ready,warmPreviews(doc,url,slots.catalog)])
-  return {doc,group,mount,slots}
+  // Import code, decode the visible stills and fetch CSS concurrently.
+  // Keep the actual decoded image nodes for the swap, including in Firefox.
+  const view={doc,group,slots}
+  const module=import(src.href)
+  view.fresh=prepareBody(view)
+  const [{mount,warmCatalog}]=await Promise.all([module,group.ready,view.fresh,
+    warmPreviews(doc,url,slots.catalog,module)])
+  view.mount=mount
+  view.warmCatalog=warmCatalog
+  return view
 }
 // Estimate only the fetch budget while the incoming page is detached.
 // Each mounted gallery measures the actual first screen before drawing.
@@ -91,11 +113,13 @@ function viewportSlots(){
   const columns=innerWidth<=680?1:innerWidth<=1150?2:3
   return {
     catalog:columns*Math.max(1,Math.ceil((innerHeight-204)/228)),
-    layout:Math.max(6,columns*Math.ceil((innerHeight-80)/350))
+    layout:columns===1 ? Math.max(2,Math.ceil((innerHeight-106)/Math.max(354,Math.min(380,innerWidth))))
+                       : Math.max(6,columns*Math.ceil((innerHeight-80)/350))
   }
 }
-async function warmPreviews(doc,url,slots){
+async function warmPreviews(doc,url,slots,module){
   if(url.pathname==='/catalog/'&&!url.search){
+    if(doc.querySelector('script[src$="catalog-fast.mjs"]'))return (await module).warmCatalog(slots)
     const rows=import('/site-preview-data.js').then(({loadPreview})=>
       Promise.all(['copy','download','like'].map(id=>loadPreview(id))))
     // Three of the opening slots are the curated samples above.
@@ -124,7 +148,7 @@ async function prepareBody(view){
       extendLayout(grid,count)
     }
   }
-  const images=grid?[...grid.querySelectorAll('img.motion-poster')]:[...body.querySelectorAll('img')].slice(0,6)
+  const images=grid?[...grid.querySelectorAll('img.motion-poster')].slice(0,view.slots.layout):[...body.querySelectorAll('img')].slice(0,6)
   let logo
   if(!body.hasAttribute('data-paper')){
     logo=new Image()
@@ -151,7 +175,7 @@ async function prepared(url){
   const slots=viewportSlots()
   // The window may have grown between idle warm-up and the actual click.
   if(url.pathname==='/catalog/'&&slots.catalog>view.slots.catalog){
-    await warmPreviews(view.doc,url,slots.catalog)
+    await warmPreviews(view.doc,url,slots.catalog,view)
     view.slots.catalog=slots.catalog
   }
   if(url.pathname==='/motion/'&&slots.layout>view.slots.layout){
@@ -270,7 +294,7 @@ history.scrollRestoration='manual'
 // Warm only the single primary landing action. Search, secondary
 // destinations and article demos are fetched on explicit interest.
 if(location.pathname==='/'&&!navigator.connection?.saveData){
-  addEventListener('load',()=>{
+  document.addEventListener('DOMContentLoaded',()=>{
     const warm=()=>{
       if(document.hidden||preparing||location.pathname!=='/')return
       const link=document.querySelector('.actions .components-link')
@@ -280,6 +304,24 @@ if(location.pathname==='/'&&!navigator.connection?.saveData){
     else setTimeout(warm,500)
   },{once:true})
 }
+// Phones have no hover lead time. Prime the adjacent view once, only
+// after the visible gallery can be used and only on an unrestricted link.
+let spare=0
+function adjacent(){
+  clearTimeout(spare)
+  const net=navigator.connection
+  if(!matchMedia('(max-width:680px) and (pointer:coarse)').matches||
+      net?.saveData||/2g|3g/.test(net?.effectiveType))return
+  const here=location.pathname
+  if(here!=='/catalog/'||location.search||cache.has('/motion/'))return
+  spare=setTimeout(()=>{
+    if(document.hidden||preparing||location.pathname!==here||scrollY>0||cache.has('/motion/'))return
+    prepared(new URL('/motion/',location.href)).catch(()=>{})
+  },160)
+}
+addEventListener('load',adjacent,{once:true})
+document.addEventListener('sl-view-ready',adjacent)
+document.addEventListener('pointerdown',prime,{passive:true})
 document.addEventListener('pointerover',prime,{passive:true})
 document.addEventListener('focusin',prime)
 document.addEventListener('click',event=>{

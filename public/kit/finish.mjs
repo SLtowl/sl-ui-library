@@ -136,7 +136,10 @@ function attach(host,id,css){
 }
 export function finishGlass(host,id,grid){
   if(!Object.hasOwn(scenes,id))return
-  if(!grid&&nativeButtons.has(id))host.dataset.kitButton=''
+  if(nativeButtons.has(id)){
+    host.dataset.kitRest=buttonWidth+'px'
+    if(!grid)host.dataset.kitButton=''
+  }
   if(grid){
     host.dataset.fillPreview=''
     host.style.setProperty('--sl-glass-preview-height','100%')

@@ -50,7 +50,33 @@ export function createMotionQueue({
   // after a class change would force style recalculation during input.
   visit.on(window,'scroll',track,{passive:true,capture:true})
   visit.on(document,'visibilitychange',requestBatch)
+  // On narrow screens the first live example and nearby stills take
+  // priority. Fill the rest of the *current* result in small batches,
+  // without mounting demos. Another category cancels the old work.
+  let stillTimer=0
+  function scheduleStills(){
+    clearTimeout(stillTimer)
+    const net=navigator.connection
+    if(innerWidth>680||document.hidden||net?.saveData||/2g|3g/.test(net?.effectiveType))return
+    stillTimer=setTimeout(()=>{
+      const list=document.querySelectorAll('#motions .card:not([hidden]) img.motion-poster[loading="lazy"]')
+      let i=0
+      function batch(){
+        if(document.hidden)return
+        const end=Math.min(i+6,list.length)
+        while(i<end){
+          const img=list[i++]
+          if(!img.complete&&img.isConnected)img.loading='eager'
+        }
+        if(i<list.length)stillTimer=setTimeout(batch,120)
+      }
+      batch()
+    },420)
+  }
+  scheduleStills()
+  visit.on(document,'visibilitychange',scheduleStills)
   function navigate(now){
+    scheduleStills()
     firstView=false
     cancelHover()
     after=now+(now-lastSwitch<850?550:240)
@@ -147,7 +173,7 @@ export function createMotionQueue({
     })
   }
 
-  // All small stills start fetching with the category. For a broad search
+  // For a broad search
   // warm only the controls and decoders within a few screens of the reader.
   function warmCard(card){
     const img=card.querySelector('.motion-poster')
@@ -168,7 +194,7 @@ export function createMotionQueue({
       ahead.unobserve(target)
       warmCard(target)
     }
-  },{rootMargin:'1850px 0px'})
+  },{rootMargin:innerWidth<=680?'780px 0px':'1850px 0px'})
   const visiblePart=.5
   const windowed=new IntersectionObserver(entries=>{
     for(const {target:card,isIntersecting,intersectionRatio} of entries){
@@ -189,6 +215,7 @@ export function createMotionQueue({
     requestBatch()
   },{threshold:[0,visiblePart]})
   visit.leave(()=>{
+    clearTimeout(stillTimer)
     ahead.disconnect()
     windowed.disconnect()
     cancelHover()
