@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26">
 <defs>
   <linearGradient id="ink" x2=".3" y2="1">
-    <stop stop-color="#285aff"/>
-    <stop offset="1" stop-color="#1139ed"/>
+    <stop stop-color="#27354c"/>
+    <stop offset="1" stop-color="#0a1426"/>
   </linearGradient>
   <path id="shape" d="M2 2Q2 1.33 2.56 1.8L15.4 12.54Q16.07 13.12 15.23 13.18L10.16 13.51L13.01 19.46Q13.32 20.13 12.68 20.44L10.37 21.54Q9.72 21.84 9.4 21.18L6.55 15.19L3.08 18.82Q2.47 19.46 2.45 18.61Z"/>
 </defs>
