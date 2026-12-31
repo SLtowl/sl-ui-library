@@ -18,8 +18,8 @@ const shut=[...face.querySelectorAll('.shut')],laugh=face.querySelector('.laugh'
 const quiet=window.matchMedia('(prefers-reduced-motion: reduce)');
 const base=get('base'),tray=get('tray'),glass=get('ground'),lower=get('lowLines').firstElementChild,upper=get('upperLines').firstElementChild;
 const underblue=get('underblue');
-const toggle=get('control'),thumb=get('disc'),activeColor=get('activeColor'),toggleLayer=get('control-wrap');
-const launch=get('launch'),launchLayer=get('launch-wrap'),glyph=get('launch-icon'),tick=get('done');
+const toggle=get('control'),thumb=get('disc'),activeColor=get('activeColor');
+const launch=get('launch'),glyph=get('launch-icon'),tick=get('done');
 const search=get('find'),input=search.elements.q,erase=get('erase');
 const lens=get('lens'),glint=get('glint'),sample=get('sample');
 const railMark=sample.firstElementChild,railCaret=sample.lastElementChild;
@@ -43,25 +43,31 @@ function guides(el,anchors,opacity){
  if(opacity<.01)return;
  el.setAttribute('d',anchors.map(([x,y,z])=>`M${x} ${y.toFixed(2)}V${z.toFixed(2)}`).join(' '));
 }
+// The two keys need their own small layers, not a pair of 680x700 surfaces.
+for(const key of [toggle,launch]){
+  key.parentNode.classList.remove('moving');
+  key.parentNode.style.transform='';
+  key.classList.add('moving');
+}
 function drawKit(){
- const f=fold.x;
- // Three matching sockets. Synchronized travel keeps the faces parallel all the way down.
- const plate=lerp(-26,-2,f)-3*hoverBoard.x*(1-f);
- const floor=lerp(148,36,f);
- const front=lerp(-143,-24,f);
- const one=front-6.5*over.x+10*down.x;
- const two=front-7*overLaunch.x+11*buttonPress.x;
- const sy=lerp(-231,-55.32,f)+lerp(15.5,7.5,f)*searchPress.x;
- if(changed('tray',plate,floor)){
-   move(tray,plate-64,490);move(glass,floor-64,490);
-   underblue.style.opacity=(1-.87*f).toFixed(3);
-   guides(lower,[[-231,plate+62,floor+24],[-111,plate+160,floor+122],[237,plate+13,floor-25]],.72*(1-fade((f-.55)/.43)));
- }
- if(changed('front',one,two,plate,sy)){
-   move(toggleLayer,one);move(launchLayer,two);
-   guides(upper,[[-205,sy+93,plate+31],[-64,one+114,plate+88],[138,two+34,plate+8]],.75*(1-fade((f-.35)/.56)));
- }
- if(changed('search',sy)){
+  const f=fold.x,baseY=lerp(-26,-2,f),floor=lerp(148,36,f);
+  const plate=baseY-3*hoverBoard.x*(1-f);
+  const front=lerp(-143,-24,f),searchY=lerp(-231,-55.32,f);
+  const one=front-6.5*over.x+10*down.x;
+  const two=front-7*overLaunch.x+11*buttonPress.x;
+  const sy=searchY+lerp(15.5,7.5,f)*searchPress.x;
+  if(changed('plate',plate))move(tray,plate-64,490);
+  if(changed('control',one))move(toggle,one,137);
+  if(changed('launch',two))move(launch,two,137);
+  if(changed('layers',f)){
+    move(glass,floor-64,490);
+    underblue.style.opacity=(1-.87*f).toFixed(3);
+    // Start one dash earlier under each opaque face. A short hover lift can
+    // then expose a little more of the guide without rebuilding its path.
+    guides(lower,[[-231,baseY+50.5,floor+24],[-111,baseY+148.5,floor+122],[237,baseY+1.5,floor-25]],.72*(1-fade((f-.55)/.43)));
+    guides(upper,[[-205,searchY+83,baseY+31],[-64,front+104,baseY+88],[138,front+24,baseY+8]],.75*(1-fade((f-.35)/.56)));
+  }
+  if(changed('search',sy)){
    search.style.transform=`translate3d(-9.15355%,${sy/.96}%,0) matrix(.91,-.37,.666,.54,0,0)`;
  }
  const k=slider.x;
@@ -152,7 +158,7 @@ function flight(now,y){
 }
 function render(now){
  frame=0;
- const dt=Math.max(0,Math.min(.064,(now-previous)/1000));previous=now;
+ const dt=Math.max(0,Math.min(.25,(now-previous)/1000));previous=now;
  let moving=false;
  const step=(state,value,rate)=>{if(approach(state,value,rate,dt))moving=true};
  step(buildSign,+fitPreview,10.5);
@@ -409,13 +415,100 @@ function clearLights(){
   litAt=null;
   for(const s of sparks){s.el.style.opacity='0';s.value=s.from=0}
 }
+// The grid and the plate shadows are static textures. Rasterize them when
+// the scene changes size so WebKit can move the plates without repainting
+// a full-window gradient mask and three large blurs on every frame.
+const paper=document.createElement('canvas');
+const paperInk=paper.getContext('2d');
+function paintGrid(w,h,x,y,step){
+  const mobile=matchMedia('(max-width:760px)').matches;
+  const rx=mobile?w*.74:Math.min(innerWidth*.39,710),ry=h*(mobile ? .37 : .6);
+  const left=Math.max(0,Math.floor(x-rx)),top=Math.max(0,Math.floor(y-ry));
+  const width=Math.min(w,Math.ceil(x+rx))-left,height=Math.min(h,Math.ceil(y+ry))-top;
+  if(!paperInk||width<=0||height<=0||step<=0)return;
+  const scale=Math.min(devicePixelRatio||1,2,Math.sqrt(2200000/(width*height)),4096/height);
+  if(!changed('grid',w,h,x,y,step,rx,ry,scale))return;
+  paper.width=Math.ceil(width*scale);
+  paper.height=Math.ceil(height*scale);
+  const ctx=paperInk;
+  ctx.scale(paper.width/width,paper.height/height);
+  ctx.translate(x-left,y-top);
+  function ellipse(a,b,stops){
+    ctx.save();
+    ctx.scale(a,b);
+    const g=ctx.createRadialGradient(0,0,0,0,0,1);
+    for(const [at,color] of stops)g.addColorStop(at,color);
+    ctx.fillStyle=g;
+    ctx.fillRect((left-x-1)/a,(top-y-1)/b,(width+2)/a,(height+2)/b);
+    ctx.restore();
+  }
+  ellipse(.30*w,.41*h,[[0,'#edf4ff90'],[1,'#edf4ff00']]);
+  const rows=Math.ceil((ry+rx/2)/step);
+  ctx.beginPath();
+  for(let row=-rows;row<=rows;row++){
+    const cy=row*step;
+    ctx.moveTo(-rx,cy-rx/2);ctx.lineTo(rx,cy+rx/2);
+    ctx.moveTo(-rx,cy+rx/2);ctx.lineTo(rx,cy-rx/2);
+  }
+  ctx.strokeStyle='rgba(173,200,255,.44)';
+  ctx.lineWidth=.6*step/56;
+  ctx.stroke();
+  ctx.globalCompositeOperation='destination-in';
+  ellipse(rx,ry,mobile?[[0,'#000'],[.64,'#0008'],[1,'#0000']]:[[0,'#000'],[.49,'#000a'],[.88,'#0000']]);
+  Object.assign(paper.style,{left:left+'px',top:top+'px',width:width+'px',height:height+'px'});
+  if(!paper.parentNode)field.prepend(paper);
+  field.classList.add('painted');
+}
+function paintShadows(em){
+  if(!Number.isFinite(em))return;
+  if(!changed('shadows',em))return;
+  for(const el of sw.querySelectorAll('.under')){
+    const tile=document.createElement('canvas'),ctx=tile.getContext('2d');
+    if(!ctx?.roundRect)return;
+    // Half resolution is sufficient for the soft edges. The surface of
+    // each plate is still drawn by the original full-resolution vector.
+    const pad=Math.ceil(em*7),w=468,h=256;
+    tile.width=w/2+pad;
+    tile.height=h/2+pad;
+    ctx.scale(.5,.5);
+    ctx.translate(pad,pad);
+    function rect(spread=0){
+      ctx.beginPath();
+      ctx.roundRect(-spread,-spread,w+2*spread,h+2*spread,43+spread);
+      ctx.fill();
+    }
+    function shadow(x,y,blur,spread,color){
+      ctx.save();
+      ctx.translate(-tile.width*2,0);
+      ctx.shadowOffsetX=tile.width+x*em/2;
+      ctx.shadowOffsetY=y*em/2;
+      ctx.shadowBlur=blur*em/2;
+      ctx.shadowColor=color;
+      rect(spread*em);
+      ctx.restore();
+    }
+    if(el===underblue)shadow(-1.85,2.1,3.8,.16,'#062bdc50');
+    else{
+      shadow(-1,1.1,1,.1,'#0626a836');
+      shadow(-1,1.8,3.2,.05,'#295fe249');
+    }
+    ctx.globalCompositeOperation='destination-out';
+    rect();
+    Object.assign(tile.style,{left:-pad*100/w+'%',top:-pad*100/h+'%',width:tile.width*200/w+'%',height:tile.height*200/h+'%'});
+    el.replaceChildren(tile);
+    el.classList.add('painted');
+  }
+}
 function placeLights(){
   const box=field.getBoundingClientRect(), art=sw.getBoundingClientRect();
   const cx=art.left-box.left+art.width/2, cy=art.top-box.top+art.height/2;
   const unit=Math.round(art.width*.0875), grid=document.body.dataset.paper==='grid';
+  const em=parseFloat(getComputedStyle(underblue).fontSize)*680/art.width;
   field.style.setProperty('--pitch',unit+'px');
   field.style.setProperty('--field-x',cx+'px');
   field.style.setProperty('--field-y',cy+'px');
+  if(grid)paintGrid(box.width,box.height,cx,cy,unit);
+  paintShadows(em);
   for(const s of sparks){
     const x=cx+s.x*unit, y=cy+s.y*unit/2;
     const left=grid?x-unit:box.width/2+24*Math.floor((x-box.width/2)/24);
@@ -489,7 +582,7 @@ function react(){
 function followEyes(dt,now){
   const x=approach(gazeX,lookX,19,dt), y=approach(gazeY,lookY,19,dt);
   const h=approach(shelter,hideTo,hideTo>.6?23:14,dt);
-  const gx=gazeX.x,gy=gazeY.x,duck=shelter.x;
+  const gx=+gazeX.x.toFixed(3),gy=+gazeY.x.toFixed(3),duck=shelter.x;
   const curious=peek?0:1-fade(Math.hypot(gx,gy)/.72);
   const t=reacted===null?1e5:now-reacted;
   const pulse=(start,rise,hold,fall)=>fade((t-start)/rise)*(1-fade((t-start-rise-hold)/fall));
@@ -497,13 +590,18 @@ function followEyes(dt,now){
   if(!changed('face',gx,gy,duck,happy,t)&&reacted===null)return x||y||h;
   if(peek){
     const hop=happy?pulse(100,175,62,310):0;
-    head.setAttribute('transform','translate('+(gx*2.1)+' '+(duck*41-hop*8)+') rotate('+(gx*3.4)+' 50 65)');
-    look.setAttribute('transform','translate('+(gx*1.7)+' '+(gy*1.3)+')');
-    for(const lid of lids){
-      lid.setAttribute('transform','scale(1 '+(1-squint*.97)+')');
-      lid.setAttribute('opacity',1-fade((squint-.48)*2));
+    if(changed('pose',gx,duck,hop))
+      head.setAttribute('transform','translate('+(gx*2.1)+' '+(duck*41-hop*8)+') rotate('+(gx*3.4)+' 50 65)');
+    if(changed('look',gx,gy))
+      look.setAttribute('transform','translate('+(gx*1.7)+' '+(gy*1.3)+')');
+    if(changed('blink',squint)){
+      const smile=fade((squint-.48)*2);
+      for(const lid of lids){
+        lid.setAttribute('transform','scale(1 '+(1-squint*.97)+')');
+        lid.setAttribute('opacity',1-smile);
+      }
+      laugh.setAttribute('opacity',smile);
     }
-    laugh.setAttribute('opacity',fade((squint-.48)*2));
   }else{
     for(const [i,lid] of lids.entries()){
       const closed=happy && i===0?0:squint;
@@ -515,7 +613,7 @@ function followEyes(dt,now){
     gleam.setAttribute('opacity',flash);
     gleam.setAttribute('transform','translate(95 21) scale('+(flash*.65+.35)+') translate(-95 -21)');
   }
-  for(const [i,iris] of pupils.entries()){
+  if(changed('pupils',gx,gy))for(const [i,iris] of pupils.entries()){
     const spread=peek?3.95:7.4;
     const x=gx*spread+(i===0?1:-1)*(.64+2.4*curious)*(1-Math.abs(gx));
     const y=gy*(peek?4.7:7.2);

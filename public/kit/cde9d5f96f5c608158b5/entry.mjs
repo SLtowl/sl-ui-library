@@ -51,7 +51,7 @@ export function openLanding(){
   show('.copy p','0 60px',90,.9)
   // Keep the two links in separate hit areas even on an immediate click.
   show('.copy .actions','0 14px',180,.86)
-  show('.copy .docs','-16px 0',270,1,500)
+  show('.copy .docs','0 14px',270,1,500)
 
   return true
 }
