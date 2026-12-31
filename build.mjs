@@ -1,10 +1,5 @@
-import {readFile,writeFile,readdir,mkdir} from 'node:fs/promises';
-import {createHash} from 'node:crypto';
-import {zip} from './zip.mjs';
-await import('./tools/product-buttons/build.mjs');
-await import('./tools/glass-inputs/build.mjs');
-await import('./tools/glass-toggles/build.mjs');
-await import('./tools/glass-more/build.mjs');
+import {readFile,writeFile} from 'node:fs/promises';
+import {buildComponents,buildMotion} from './tools/build-exports.mjs';
 const {components,categories}=await import('./public/catalog-data.js');
 const {components:glassInputs}=await import('./public/glass-inputs/data.mjs');
 const {components:glassToggles}=await import('./public/glass-toggles/data.mjs');
@@ -25,18 +20,13 @@ const glassComponents=[
  renderedMarkers:{kind,stageClass:stage==='legacy'?'mx':stage+'-stage'}
 }));
 const pluginComponents=[...components,...glassComponents];
-const coreVariants=new Set(components.flatMap(component=>component.variants));
 if(new Set(pluginComponents.map(component=>component.id)).size!==pluginComponents.length){
  throw new Error('Duplicate component ID in the plugin catalog.');
 }
 await import('./build-previews.mjs');
 await import('./tools/split-previews.mjs');
-await import('./build-views.mjs');
-await import('./build-site-pages.mjs');
-await import('./tools/articles/build.mjs');
 const {buildAnalytics}=await import('./build-analytics.mjs');
 await buildAnalytics();
-await import('./build-site-icons.mjs');
 const publicRoot=new URL('./public/',import.meta.url);
 const {choices}=await import('./public/experiments/library-shell/batch-presentations.mjs');
 const siteEntries=components.map(({id,name,category,collection,description,keywords,motions,variants,downloads})=>
@@ -50,34 +40,10 @@ await writeFile(new URL('site-catalog-data.js',publicRoot),[
   '];',
   ''
 ].join('\n'));
-const pluginRoot=new URL('./plugins/sl-ui-library/assets/',import.meta.url);
-await mkdir(new URL('downloads/',publicRoot),{recursive:true});
-await mkdir(new URL('media/',publicRoot),{recursive:true});
-for (const name of ['studio-motion.mp4', 'studio-motion.webm']) {
- await writeFile(new URL('media/'+name,publicRoot),await readFile(new URL('./docs/media/'+name,import.meta.url)));
-}
-await mkdir(pluginRoot,{recursive:true});
-const blobs={},packages={};
-for(const variant of pluginComponents.flatMap(c=>c.variants)){
- if(Object.hasOwn(packages,variant))throw new Error('Duplicate plugin variant: '+variant);
- const files=new Map(),manifest={};
- const folder=new URL(`packages/${variant}/`,publicRoot);
- for(const entry of (await readdir(folder,{withFileTypes:true})).sort((a,b)=>a.name.localeCompare(b.name,'en'))){
-  if(!entry.isFile())throw new Error('Packages must contain flat files: '+variant);
-  const bytes=await readFile(new URL(entry.name,folder));
-  const hash=createHash('sha256').update(bytes).digest('hex');
-  manifest[entry.name]=hash;
-  blobs[hash]??={encoding:/\.(html|css|js|mjs|jsx|json|md|txt)$/.test(entry.name)?'utf8':'base64',content:bytes.toString(/\.(html|css|js|mjs|jsx|json|md|txt)$/.test(entry.name)?'utf8':'base64')};
-  if(coreVariants.has(variant))files.set(entry.name,bytes);
- }
- packages[variant]=manifest;
- if(coreVariants.has(variant))await writeFile(new URL(`downloads/matte-${variant}.zip`,publicRoot),zip(files));
-}
 const {version}=JSON.parse(await readFile(new URL('./package.json',import.meta.url),'utf8'));
 if(!/^\d+\.\d+\.\d+$/.test(version))throw new Error('Catalog releases require a stable major.minor.patch package version.');
-const catalog={schemaVersion:1,version,categories,components:pluginComponents.map(c=>({...c,files:Object.fromEntries(c.variants.map(v=>[v,Object.keys(packages[v])]))}))};
-await writeFile(new URL('catalog.json',pluginRoot),JSON.stringify(catalog,null,2)+'\n');
-await writeFile(new URL('source-bundle.json',pluginRoot),JSON.stringify({schemaVersion:1,packages,blobs})+'\n');
+const variants=await buildComponents(version,categories,pluginComponents);
+const animations=await buildMotion(version);
 const {buildPlugin}=await import('./build-plugin.mjs');
 const plugin=await buildPlugin();
-console.log(`Built offline plugin ${version} with ${pluginComponents.length} components, ${Object.keys(packages).length} exports and ${plugin.archive}.`);
+console.log('Built SL UI Library '+version+' with '+pluginComponents.length+' components, '+variants+' variants, '+animations+' animations and '+plugin.archive+'.');

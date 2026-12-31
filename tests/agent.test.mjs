@@ -34,15 +34,35 @@ test('discovery, reserved categories and invalid input',async()=>{
  await assert.rejects(()=>run(['read','modal-overlay','../catalog.json']));
  await assert.rejects(()=>run(['search']));
 });
-test('every bundled file matches its actual package source',async()=>{
+test('every component input and finished export matches its reviewed bytes',async()=>{
  const bundle=JSON.parse(await readFile(new URL('plugins/sl-ui-library/assets/source-bundle.json',root)));
- assert.equal(Object.keys(bundle.packages).length,expectedVariants+90);
- assert.deepEqual(Object.keys(bundle.packages).sort(),pluginComponents.flatMap(c=>c.variants).sort());
- for(const [variant,files] of Object.entries(bundle.packages))for(const [name,hash] of Object.entries(files)){
-  const bytes=await readFile(new URL(`public/packages/${variant}/${name}`,root));
-  assert.equal(createHash('sha256').update(bytes).digest('hex'),hash);
-  const blob=bundle.blobs[hash];assert.deepEqual(Buffer.from(blob.content,blob.encoding),bytes);
+ const receipts=JSON.parse(await readFile(new URL('tools/exports/receipts.json',root)));
+ const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
+ const signature=obj=>sha(JSON.stringify(Object.keys(obj).sort().map(k=>[k,obj[k]])));
+ const finishes=['glass-like','glass-copy','glass-download'];
+ assert.equal(Object.keys(bundle.packages).length,expectedVariants+90+finishes.length);
+ assert.deepEqual(Object.keys(bundle.packages).sort(),[...pluginComponents.flatMap(c=>c.variants),...finishes].sort());
+ const inputs = new Set();
+ for(const [variant,files] of Object.entries(bundle.packages)){
+  const input=finishes.includes(variant)?variant.slice(6):variant;
+  const folder=new URL('public/packages/'+input+'/',root);
+  const raw={};
+  for(const name of await readdir(folder)){
+   raw[name]=sha(await readFile(new URL(name,folder)));
+   assert.ok(Object.hasOwn(files,name),variant+'/'+name);
+  }
+  inputs.add(input);
+  assert.equal(signature(raw),receipts[variant].input,variant+' input');
+  assert.equal(signature(files),receipts[variant].output,variant+' finished theme');
+  for(const [name,hash] of Object.entries(files)){
+   const blob=bundle.blobs[hash];
+   assert.equal(sha(Buffer.from(blob.content,blob.encoding)),hash,variant+'/'+name);
+   if(!finishes.includes(variant)&&!['buttons.css','react-controller.mjs','index.html','buttons.js'].includes(name)){
+    assert.equal(hash,raw[name],variant+'/'+name);
+   }
+  }
  }
+ assert.equal(inputs.size,expectedVariants+90);
  const code=await run(['read','modal-overlay','genie.js']);assert.match(code.content,/createGenie/);
 });
 test('install preserves bytes and never overwrites',async()=>{
@@ -71,10 +91,10 @@ test('Feedback exports contain independent controllers, examples and licenses',a
   assert.match(await readFile(join(temp,variant,'preview.js'),'utf8'),/Preview-only adapter/);
   assert.match(await readFile(join(temp,variant,'LICENSE'),'utf8'),/MIT License/);
  }
- const map=join(temp,'palette.json');await writeFile(map,JSON.stringify({'#222222':'#24213b','#e0e0e0':'#ded4fa'}));
+ const map=join(temp,'palette.json');await writeFile(map,JSON.stringify({'#f8f9fb':'#24213b','#414d5b':'#ded4fa'}));
  const themed=await run(['install','linear-feedback',join(temp,'violet-progress'),'--palette',map]);assert.equal(themed.paletteApplied,true);
  const css=await readFile(join(temp,'violet-progress','buttons.css'),'utf8');
- assert.match(css,/--fb-ink:#24213b/);assert.match(css,/--fb-accent:#ded4fa/);
+ assert.match(css,/--fb-ink:\s*#24213b/);assert.match(css,/--fb-accent:\s*#ded4fa/);
 });
 test('Data display exports are complete and support palette adaptation',async()=>{
  const list=(await run(['list','data-display'])).components.filter(c=>c.variants[0].endsWith('-display'));
@@ -87,9 +107,9 @@ test('Data display exports are complete and support palette adaptation',async()=
   assert.match(await readFile(join(temp,variant,'buttons.js'),'utf8'),/window\.MatteDataDisplay/);
   assert.match(await readFile(join(temp,variant,'example.js'),'utf8'),/MatteDataDisplay\.mount/);
  }
- const map=join(temp,'palette.json');await writeFile(map,JSON.stringify({'#222222':'#24213b','#e0e0e0':'#ded4fa'}));
+ const map=join(temp,'palette.json');await writeFile(map,JSON.stringify({'#f8f9fb':'#24213b','#414d5b':'#ded4fa'}));
  assert.equal((await run(['install','bar-display',join(temp,'violet-bar'),'--palette',map])).paletteApplied,true);
- const css=await readFile(join(temp,'violet-bar','buttons.css'),'utf8');assert.match(css,/--dd-ink:#24213b/);assert.match(css,/--dd-accent:#ded4fa/);
+ const css=await readFile(join(temp,'violet-bar','buttons.css'),'utf8');assert.match(css,/--dd-ink:\s*#24213b/);assert.match(css,/--dd-accent:\s*#ded4fa/);
 });
 test('symlink destination parent is rejected',async()=>{
  const temp=await mkdtemp(join(tmpdir(),'sl-ui-symlink-')),target=join(temp,'real'),link=join(temp,'linked');
@@ -108,8 +128,8 @@ test('copied plugin works without its source repository',async()=>{
 });
 test('palette exports validated colors without changing the library',async()=>{
  const temp=await mkdtemp(join(tmpdir(),'sl-ui-palette-'));
- const palette=await run(['palette','like']);assert.ok(palette.colors.some(v=>v.color==='#222222'));
- const map=join(temp,'palette.json');await writeFile(map,JSON.stringify({'#222222':'#24213b'}));
+ const palette=await run(['palette','like']);assert.ok(palette.colors.some(v=>v.color==='#f8f9fb'));
+ const map=join(temp,'palette.json');await writeFile(map,JSON.stringify({'#f8f9fb':'#24213b'}));
  const result=await run(['install','like',join(temp,'violet'),'--palette',map]);assert.equal(result.paletteApplied,true);
  assert.match(await readFile(join(temp,'violet','buttons.css'),'utf8'),/--like-ink: #24213b/);
  assert.match(await readFile(new URL('public/packages/like/buttons.css',root),'utf8'),/--like-ink: #222222/);

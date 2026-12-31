@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Radial Layout</title>
+<style>@font-face{font-family:Instrument;src:url(../../assets/instrument-sans-variable.woff2);font-weight:400 800;font-display:swap}
+body{margin:0;display:grid;place-items:center;min-height:100svh;grid-template-columns:minmax(0,1fr)}
+.demo,.demo *{box-sizing:border-box;user-select:none;-webkit-user-select:none}
+.demo{
+ --ease:cubic-bezier(.22,.75,.16,1);
+ --blue:#245ff5;
+ --muted:#626e83;
+ color:#161a24;
+ font:500 15px/1.3 Instrument,Arial,sans-serif;
+ width:min(460px,calc(100% - clamp(26px,10vw,64px)));
+ background:white;border-radius:24px;
+ border:1px solid #dce1ec;
+ padding:18px;
+ box-shadow:0 10px 25px -12px #17284926,0 2px 5px #23315a0a
+}
+.demo :is(h2,p,figure,dl,dd){margin:0}
+.demo h2{font-size:21px;letter-spacing:-.045em;font-weight:630}
+.demo header,.demo footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.demo button{font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;background:none;padding:0;color:inherit;cursor:pointer}
+.demo button:where(:not(.surface)){transition:color .2s,background .2s,box-shadow .25s}
+.demo button:disabled{cursor:default}
+.demo button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.demo button svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
+@media(max-width:600px){.demo{padding:14px;font-size:14px}.demo h2{font-size:18px}}
+@media(max-width:390px),(max-height:405px){.demo{width:min(460px,calc(100% - 16px));padding:12px}}
+@media(max-height:300px){.demo{padding:9px 12px;border-radius:18px}}
+.demo[data-motion-off],.demo[data-motion-off] *,.demo[data-motion-off] *::before,.demo[data-motion-off] *::after{transition:none!important;animation:none!important}
+@media(prefers-reduced-motion:reduce){.demo *,.demo *::before,.demo *::after{transition:none!important;animation:none!important}}
+
+.demo.sequence{
+  width:min(90vw,145svh,462px);height:min(89vw,calc(100svh - 26px),365px);
+  padding:clamp(9px,2.8vw,14px);border-radius:clamp(17px,5.8vw,25px);
+  --gap:clamp(6px,1.95vw,10px);--radius:clamp(9px,3.45vw,16px);
+  --soft:#f3f6fa;--active:#e6efff;--paint:280ms;
+  --small:clamp(13px,3.65vw,16px);
+  display:grid;gap:var(--gap);isolation:isolate
+}
+.sequence button{touch-action:manipulation}
+.sequence .piece{
+  position:relative;display:grid;place-items:center;min-width:0;min-height:0;
+  border-radius:var(--radius);background:var(--soft);color:#55657f;
+  transition:background-color var(--paint),color var(--paint)
+}
+.sequence .piece[data-lit]{background:var(--active);color:var(--blue)}
+.sequence .piece:focus-visible{outline-offset:1px}
+.sequence .art{display:grid;place-items:center;container-type:size;width:100%;height:100%;pointer-events:none}
+.sequence .art>*{grid-area:1/1;opacity:0;transition:opacity var(--paint);pointer-events:none}
+.sequence .label-stack{display:grid;text-align:center;pointer-events:none}
+.sequence .label-stack>span{grid-area:1/1;visibility:hidden}
+.sequence .label-stack>span[data-current]{visibility:visible}
+.sequence .sculpture{position:relative;width:var(--size,81cqmin);height:var(--size,81cqmin);filter:drop-shadow(0 3px 3px #0c308716)}
+.sequence .sculpture::before,.sequence .sculpture::after{
+ content:"";position:absolute;inset:0;isolation:isolate;background:var(--form,none) no-repeat center top /100% 200%
+}
+.sequence .sculpture::after{background-position:center bottom;opacity:0;transition:opacity var(--paint)}
+.sequence [data-lit] .sculpture::after{opacity:1}
+.sequence:not([data-target=Objects]) .art .sculpture::before,
+.sequence:not([data-target=Objects]) .art .sculpture::after{transition:none}
+/* Artwork can move outside its button, for example into the Snap canvas. */
+.sequence .art svg{
+ width:var(--glyph,42cqmin);height:var(--glyph,42cqmin);
+ fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round
+}
+.sequence .letter{font-size:var(--glyph,42cqmin);line-height:1;letter-spacing:-.07em;padding-right:.07em;font-weight:650}
+.sequence .serif{font-family:Georgia,serif;font-weight:500}
+.sequence .italic{font-style:italic}
+.sequence[data-target=Objects] .sculpture,.sequence[data-target=Type] .letter,
+.sequence[data-target=Icons] .art svg,.sequence[data-target=Numbers] .number,.sequence[data-target=Photos] .photo{opacity:1}
+/* Keep unused artwork out of the rendering tree. During a target change
+   both layers stay visible until the crossfade finishes. */
+@supports (transition-behavior:allow-discrete){
+ .sequence .art>*{display:none;transition:opacity var(--paint),display var(--paint) allow-discrete}
+ .sequence[data-target=Objects] .sculpture,.sequence[data-target=Type] .letter,
+ .sequence[data-target=Icons] .art svg,.sequence[data-target=Numbers] .number,
+ .sequence[data-target=Photos] .photo{display:block}
+ @starting-style{.demo.sequence[data-switched] .art>*{opacity:0}}
+}
+.sequence .photo{width:100%;height:100%;inset:0;position:absolute;object-fit:cover}
+.sequence .number{font-variant-numeric:tabular-nums;font-size:clamp(14px,33cqmin,28px);letter-spacing:-.04em;font-weight:610}
+.sequence button:focus-visible{outline-offset:1px}
+@media(hover:hover){
+ .sequence .piece:not([data-lit]):hover{background:#eaf0fb;color:#2e5aba}
+ .sequence .piece[data-lit]:hover{background:#ddeaff}
+}
+@media(max-width:360px) and (min-height:335px){.demo.sequence{height:min(117vw,100svh - 22px)}}
+@media(max-height:285px){.demo.sequence{height:calc(100svh - 15px);--gap:6px;padding:8px;border-radius:17px;--radius:10px}}
+@media(prefers-reduced-motion:reduce){.demo.sequence{--paint:0ms!important}}
+
+.sequence.radial{
+ position:relative;container-type:size;grid-template:100%/100%;place-items:center;
+ --lift:0 5px 13px -4px #245ff570,inset 0 1px 1px #ffffff42;
+ --instant:min(145ms,var(--paint));--ease-out:cubic-bezier(.2,.76,.22,1)
+}
+.radial .hub,.radial #orbit,.radial .choice-name{grid-area:1/1}
+.radial #orbit{position:relative;width:100cqmin;height:100cqmin;pointer-events:none}
+.radial .piece{
+ position:absolute;left:50%;top:50%;translate:-50% -50%;
+ width:17.4%;height:17.4%;border-radius:50%;overflow:hidden;
+ background:#f1f4f9;color:#4e607e;--size:78cqmin;--glyph:46cqmin;
+ transition:background-color var(--instant),color var(--instant),box-shadow var(--instant)
+}
+.radial #orbit:not([inert]) .piece{pointer-events:auto}
+.radial .piece .art{position:absolute;inset:0;transform:scale(1);transition:transform var(--instant) var(--ease-out)}
+.radial .piece .sculpture{filter:none}
+.radial .piece .number{font-size:clamp(11px,33cqmin,23px)}
+.radial .piece .letter{font-size:39cqmin}
+.radial .piece[data-lit]{z-index:3;background:var(--active);color:var(--blue)}
+.radial [inert] .piece[data-lit],.radial #orbit .piece[data-aim]{
+ background:var(--blue);color:white;box-shadow:var(--lift)
+}
+.radial .piece[data-aim] .art{transform:scale(1.11)}
+.radial .piece[data-aim]:active .art{transform:scale(.95)}
+.radial[data-target=Photos] .piece:is([data-lit],[data-aim])::after{
+ content:'';position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 2px var(--blue)
+}
+.radial[data-target=Objects] #orbit .piece[data-aim]{background:var(--active)}
+.radial .piece:focus-visible{outline-offset:1px}
+.radial .hub{
+ position:relative;z-index:2;border-radius:50%;width:21cqmin;height:21cqmin;
+ color:white;touch-action:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent
+}
+.radial .core{
+ display:grid;place-items:center;position:absolute;inset:0;pointer-events:none;
+ background:var(--blue);border-radius:50%;box-shadow:var(--lift);
+ transition:transform var(--instant) var(--ease-out),opacity var(--instant),background-color var(--instant)
+}
+.radial .hub[data-picked] .core{transition-delay:var(--leave),var(--leave),0s}
+.radial .hub[data-picked][aria-expanded=false] .core{
+ transform:scale(.52);opacity:0;transition:transform var(--leave) ease,opacity var(--leave) ease
+}
+.radial .hub svg{grid-area:1/1;width:46%;height:46%;stroke-width:1.65}
+.radial .cross{transition:transform var(--paint) var(--ease-out),opacity var(--instant)}
+.radial .hub[aria-expanded=true] .cross{transform:rotate(135deg) scale(.45);opacity:0}
+.radial .bearing{
+ opacity:0;scale:.65;transform:rotate(0deg);transform-origin:center;
+ transition:opacity var(--instant),scale var(--instant),transform 110ms var(--ease-out)
+}
+.radial .hub[aria-expanded=true] .bearing{opacity:1;scale:1}
+.radial .hub:hover .core{background:#1955e8}
+.radial .hub:active .core{transform:scale(.94)}
+.radial .hub:focus-visible{outline-offset:3px}
+.radial .choice-name{
+ pointer-events:none;position:relative;color:#344761;
+ font-size:clamp(11px,4cqmin,14px);line-height:1.15;letter-spacing:-.02em;font-weight:560;
+ opacity:0;transform:translateY(16cqmin);
+ transition:opacity 70ms,transform 100ms var(--ease-out)
+}
+.radial .choice-name[data-on]{opacity:1;transform:translateY(17.2cqmin);transition-duration:var(--instant)}
+.radial .hub[aria-expanded=false]~.choice-name[data-on]{transition-delay:var(--arrive)}
+.radial[data-still] *{transition:none!important}
+</style>
+
+
+</head>
+<body>
+<div class="demo sequence radial">
+  <button class="hub" type="button" aria-expanded="true" aria-controls="orbit" aria-label="Close shortcuts">
+    <span class="core" aria-hidden="true">
+      <svg class="cross" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg>
+      <svg class="bearing" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+    </span>
+  </button>
+  <div id="orbit" role="group" aria-label="Shortcuts"></div>
+  <span class="choice-name" aria-hidden="true"></span>
+</div>
+
+<script>// const ring = radialLayout(container)
+// ring.set(true) spreads the children. ring.set(false, 2) keeps item 2 in the middle.
+// Use a square positioned container. Give its children the same size and centre
+// them with left:50%; top:50%; translate:-50% -50%. The icons remain upright.
+function radialLayout(container, options=radialLayout.defaults){
+ const items=Array.from(container.children)
+ const count=items.length
+ if(count<2)throw Error('Add at least two items to the ring.')
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+ const original=items.map(el=>[el.style.transform,el.style.opacity])
+ const distance=100/(1.66*Math.sin(Math.PI/count))
+ const running=new Map()
+ let expanded=false,selected=-1
+
+ // Matching transform functions let the browser move along an arc and
+ // counter-rotate the content, without recomputing layout while it moves.
+ function keyframe([angle,radius,scale,opacity]){
+  return {transform:'rotate('+angle+'deg) translateY('+(-radius)+'%) rotate('+(-angle)+'deg) scale('+scale+')',opacity}
+ }
+ function pose(i,open,pick,sign){
+  const angle=i*360/count
+  if(open)return [angle,distance,1,1]
+  return [angle-sign*Math.min(20,200/count),0,i===pick?1.2:.04,i===pick?1:0]
+ }
+ function mix(a,b,t){return a.map((x,k)=>x+(b[k]-x)*t)}
+ function sample(el){
+  const run=running.get(el)
+  if(!run)return null
+  const p=run.player.effect.getComputedTiming().progress??(run.player.playState==='finished'?1:0)
+  const {start,end,mid,offset}=run
+  if(!mid)return mix(start,end,p)
+  return p<offset?mix(start,mid,p/offset):mix(mid,end,(p-offset)/(1-offset))
+ }
+ function cancelAll(){
+  for(const {player} of running.values())player.cancel()
+  running.clear()
+ }
+ function set(open,pick=selected,animate=true,tracking=false){
+  const {direction,delay,speed,duration,easing,enabled}=options
+  const motion=animate&&enabled&&!reduce.matches
+  // Snapshot the whole ring before canceling any players. All items reverse
+  // from the same instant, even between the final frame and its finish event.
+  const poses=motion&&running.size?items.map(sample):null
+  cancelAll()
+  const split=direction==='Split'
+  const last=split?Math.floor(count/2):count-1
+  const ranks=items.map((_,i)=>split?Math.min(i,count-i):direction==='Reverse'?(count-i)%count:i)
+  const launch=pick<0?0:ranks[pick]
+  items.forEach((el,i)=>{
+   const sign=direction==='Reverse'?-1:1
+   const end=pose(i,open,pick,sign)
+   const final=keyframe(end)
+   Object.assign(el.style,final)
+   if(!motion)return
+   const inFlight=poses?.[i]
+   const start=inFlight||pose(i,expanded,selected,sign)
+   const fraction=Math.abs(end[1]-start[1])/distance
+   if(fraction<.001)return
+   const rank=open?ranks[i]:last-ranks[i]
+   // On selection, the other items retract behind the chosen item.
+   const order=pick>=0&&!split?(rank-(open?launch:last-launch)+count)%count:rank
+   // Leave a clear channel for the selected item at the centre. Sample
+   // this extra keyframe on interruption as well, including its opacity.
+   const offset=(distance/2-start[1])/(end[1]-start[1])
+   const frames=[keyframe(start)]
+   let mid=null
+   if(pick>=0&&offset>0&&offset<1){
+    mid=mix(start,end,offset)
+    mid[2]=i===pick?.80:.26
+    mid[3]=i===pick?1:0
+    frames.push({...keyframe(mid),offset})
+   }
+   frames.push(final)
+   // During a drag every slot should be ready at the same time.
+   const player=el.animate(frames,{
+    duration:tracking?Math.min(210,duration/speed):duration*Math.sqrt(fraction)/speed,
+    delay:tracking||inFlight||i===pick?0:order*delay/speed,
+    easing,fill:'backwards'
+   })
+   running.set(el,{start,end,mid,offset,player})
+   player.onfinish=()=>{if(running.get(el)?.player===player)running.delete(el)}
+  })
+  expanded=open
+  selected=pick
+ }
+ function stop(){set(expanded,selected,false)}
+ reduce.addEventListener('change',stop)
+ stop()
+ return {set,stop,get open(){return expanded},destroy(){
+  reduce.removeEventListener('change',stop)
+  cancelAll()
+  items.forEach((el,i)=>{
+   el.style.transform=original[i][0]
+   el.style.opacity=original[i][1]
+  })
+ }}
+}
+
+radialLayout.defaults = {
+  "enabled": true,
+  "duration": 460,
+  "speed": 1,
+  "easing": "cubic-bezier(.25,.06,.17,1)",
+  "target": "Icons",
+  "delay": 25,
+  "direction": "Clockwise"
+}
+</script>
+<script>const forms = ["orbit","clover","bloom","edge","ribbon","halo","nova","knot","tide","coil","link","spiral"]
+const scene=document.querySelector('.demo')
+const names=['Layers','Heart','Spark','Globe','Star','Moon','Bookmark','Mail','Camera','Clock','Box','Music']
+const paths=[
+ 'M12 3 22 8.5 12 14 2 8.5 12 3 M2.5 13 12 18 21.5 13 M2.5 17 12 22 21.5 17',
+ 'M12 20.5 4.1 13a5.6 5.6 0 0 1 7.9-8 5.6 5.6 0 0 1 7.9 8Z',
+ 'M12 2.8C13.4 9.6 14.4 10.6 21.2 12 14.4 13.4 13.4 14.4 12 21.2 10.6 14.4 9.6 13.4 2.8 12 9.6 10.6 10.6 9.6 12 2.8Z',
+ 'M3 12a9 9 0 1 1 18 0 9 9 0 1 1-18 0M3 12h18M8 12a4 9 0 1 1 8 0 4 9 0 1 1-8 0',
+ 'm12 2.7 3.04 6.15 6.8.99-4.92 4.8 1.16 6.77L12 18.2l-6.08 3.21 1.16-6.77-4.92-4.8 6.8-.99Z',
+ 'M20.9 14A9 9 0 0 1 10 3.1 9.05 9.05 0 1 0 20.9 14Z',
+ 'M5 20.5V5.7A2.7 2.7 0 0 1 7.7 3h8.6A2.7 2.7 0 0 1 19 5.7v14.8L12 16Z',
+ 'M5 5h14q3 0 3 3v8q0 3-3 3H5q-3 0-3-3V8q0-3 3-3ZM2.8 6.4 12 13l9.2-6.6',
+ 'M5 7h2L9 4h6l2 3h2q3 0 3 3v7q0 3-3 3H5q-3 0-3-3v-7q0-3 3-3Zm3.5 6a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0',
+ 'M3 12a9 9 0 1 1 18 0 9 9 0 1 1-18 0M12 7v5l3 2',
+ 'm12 2 9 5v10l-9 5-9-5V7Zm-9 5 9 5 9-5m-9 5v10M7.5 4.5l9 5',
+ 'M9 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0V5l11-2v13a3 3 0 1 1-6 0 3 3 0 1 1 6 0'
+]
+const letters=['Aa','Rg','Sg','Qy','Mx','Bb','Tt','Fy','Hh','Ww','Nn','Dd']
+const calm=matchMedia('(prefers-reduced-motion: reduce)')
+function titleFor(i){
+ const name=forms[i]
+ return settings.target==='Type'?letters[i]:settings.target==='Icons'?names[i]:name[0].toUpperCase()+name.slice(1)
+}
+// The input surface stays still while its children move. Invalidate the
+// cached bounds when the viewport moves or a fresh gesture starts.
+function surfaceBounds(el){
+ let box
+ const invalidate=()=>{box=null}
+ new ResizeObserver(invalidate).observe(el)
+ window.addEventListener('resize',invalidate)
+ window.addEventListener('scroll',invalidate,{capture:true,passive:true})
+ el.addEventListener('pointerenter',invalidate)
+ el.addEventListener('pointerdown',invalidate,true)
+ return ()=>box??=el.getBoundingClientRect()
+}
+// Stack labels in the same grid cell. Selecting an item never reflows text.
+function labelStack(container,buttons){
+ const labels=buttons.map(()=>container.appendChild(document.createElement('span')))
+ container.classList.add('label-stack')
+ let current=-1
+ return {
+  refresh(){
+   labels.forEach((el,i)=>{
+    const text=buttons[i].ariaLabel
+    if(el.textContent!==text)el.textContent=text
+   })
+  },
+  show(i){
+   if(i===current)return
+   if(current>=0)labels[current].removeAttribute('data-current')
+   if(i>=0)labels[i].setAttribute('data-current','')
+   current=i
+  }
+ }
+}
+const sculptures=[]
+function picture(i){
+ const art=document.createElement('span')
+ art.className='art'
+ art.setAttribute('aria-hidden','true')
+ const solid=document.createElement('span')
+ solid.className='sculpture'
+ sculptures.push(solid)
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+ svg.setAttribute('viewBox','0 0 24 24')
+ const path=document.createElementNS(svg.namespaceURI,'path')
+ path.setAttribute('d',paths[i])
+ svg.append(path)
+ const type=document.createElement('span')
+ type.className='letter'+(i%2===0?' serif':'')+(i%3===2?' italic':'')
+ type.textContent=letters[i]
+ art.append(solid,svg,type)
+ return art
+}
+function setTarget(){
+ const {enabled,speed,duration,target}=settings
+ // Load the optional sprites once, when this target is actually used.
+ if(target==='Objects'&&sculptures.length){
+  sculptures.forEach((el,i)=>el.style.setProperty('--form','url("'+forms[i]+'.webp")'))
+  sculptures.length=0
+ }
+ if(scene.dataset.target&&scene.dataset.target!==target)scene.setAttribute('data-switched','')
+ scene.dataset.target=target
+ scene.style.setProperty('--paint',(enabled?Math.min(320,duration*.49)/speed:0)+'ms')
+ updateContent()
+}
+function loadPhoto(el,id){
+ if(settings.target!=='Photos'||el.querySelector('.photo'))return
+ const img=new Image()
+ img.className='photo'
+ img.alt=''
+ img.draggable=false
+ img.src=({"-HIiNFXcbtQ":"-HIiNFXcbtQ.webp","0mXdghvJ61U":"0mXdghvJ61U.webp","1wiOxB6ajgE":"1wiOxB6ajgE.webp","4G6DOKSwO8U":"4G6DOKSwO8U.webp","FeqQOmlTcBI":"FeqQOmlTcBI.webp","IkiQcIEFObg":"IkiQcIEFObg.webp","Iolb87fOx3Y":"Iolb87fOx3Y.webp","s-5usW1C-r0":"s-5usW1C-r0.webp","vEfLsZzkRts":"vEfLsZzkRts.webp","x9xYNkYjyYY":"x9xYNkYjyYY.webp","xyuYk9oLA8I":"xyuYk9oLA8I.webp","Y9uYq6aDHAU":"Y9uYq6aDHAU.webp"})[id]||id+'.jpg'
+ el.append(img)
+}
+
+const settings=radialLayout.defaults
+const photos=['Y9uYq6aDHAU','0mXdghvJ61U','s-5usW1C-r0','FeqQOmlTcBI','4G6DOKSwO8U','Iolb87fOx3Y','-HIiNFXcbtQ','vEfLsZzkRts','xyuYk9oLA8I','IkiQcIEFObg','1wiOxB6ajgE','x9xYNkYjyYY']
+const orbit=document.querySelector('#orbit')
+const hub=document.querySelector('.hub')
+const caption=document.querySelector('.choice-name')
+let picked=-1, aim=-1, bearing=0, drag=null, skipClick=false
+const choices=forms.map((_,i)=>{
+ const b=document.createElement('button')
+ b.type='button'
+ b.className='piece'
+ const art=picture(i)
+ const number=document.createElement('span')
+ number.className='number'
+ number.textContent=String(i+1).padStart(2,'0')
+ art.append(number)
+ b.append(art)
+ orbit.append(b)
+ b.onclick=()=>{if(ring.open&&!drag)commit(i)}
+ b.onpointermove=e=>{if(aim!==i&&!drag&&ring.open&&e.pointerType!=='touch')preview(i)}
+ b.onpointerleave=()=>{if(!drag&&aim===i)preview(-1)}
+ b.onfocus=()=>{if(b.matches(':focus-visible'))preview(i,true)}
+ b.onblur=()=>{if(!drag&&aim===i)preview(-1)}
+ return b
+})
+const labels=labelStack(caption,choices)
+const hubBounds=surfaceBounds(hub)
+const ring=radialLayout(orbit)
+const arrow=hub.querySelector('.bearing')
+let arrowFrame=0
+function paintArrow(){
+ arrowFrame=0
+ arrow.style.transform='rotate('+bearing+'deg)'
+}
+function turnTo(degrees,tracking=false){
+ // Keep the shortest arc when crossing the angle boundary.
+ const delta=degrees-bearing
+ const step=delta-360*Math.round(delta/360)
+ if(Math.abs(step)<.001)return
+ bearing+=step
+ // Keep the latest direction even on a high polling rate mouse.
+ if(tracking&&settings.enabled&&!calm.matches){
+  if(!arrowFrame)arrowFrame=requestAnimationFrame(paintArrow)
+ }else{
+  if(arrowFrame)cancelAnimationFrame(arrowFrame)
+  paintArrow()
+ }
+}
+function followPointer(x,y){
+ // At the pivot tiny movements have no reliable direction.
+ if(x*x+y*y<25)return
+ turnTo(Math.atan2(x,-y)*180/Math.PI,true)
+}
+document.addEventListener('pointermove',e=>{
+ if(!ring.open||drag||e.pointerType==='touch'||!e.isPrimary)return
+ const box=hubBounds()
+ followPointer(e.clientX-box.left-box.width/2,e.clientY-box.top-box.height/2)
+})
+function updateContent(){
+ choices.forEach((el,i)=>{
+  loadPhoto(el.firstChild,photos[i])
+  el.ariaLabel=settings.target==='Photos'?'Photo '+(i+1):settings.target==='Numbers'?String(i+1):titleFor(i)
+ })
+ labels.refresh()
+ const ms=settings.duration/settings.speed
+ const quick=settings.easing.startsWith('cubic-bezier(.1,')
+ scene.style.setProperty('--leave',ms*(quick?.075:.22)+'ms')
+ scene.style.setProperty('--arrive',ms*.83+'ms')
+ scene.toggleAttribute('data-still',!settings.enabled)
+ label()
+ if(!settings.enabled)ring.stop()
+}
+function label(){
+ const current=picked<0?'':', selected '+choices[picked].ariaLabel
+ const text=(ring.open?'Close':'Open')+' shortcuts'+current
+ if(hub.ariaLabel!==text)hub.ariaLabel=text
+ hub.toggleAttribute('data-picked',picked>=0)
+ const index=ring.open?aim:picked
+ const visible=index>=0&&!['Type','Numbers'].includes(settings.target)
+ if(visible)labels.show(index)
+ caption.toggleAttribute('data-on',visible)
+}
+function preview(i,keyboard=false){
+ if(keyboard)turnTo(360*i/choices.length)
+ if(i===aim)return
+ if(aim>=0)choices[aim].removeAttribute('data-aim')
+ aim=i
+ if(i>=0)choices[i].setAttribute('data-aim','')
+ label()
+}
+function show(value,animate=true,tracking=false){
+ preview(-1)
+ if(!value&&orbit.contains(document.activeElement))hub.focus({preventScroll:true})
+ if(orbit.inert===value)orbit.inert=!value
+ if(hub.ariaExpanded!==String(value))hub.ariaExpanded=String(value)
+ choices.forEach((el,i)=>{
+  el.toggleAttribute('data-lit',i===picked)
+  if(el.ariaPressed!==String(i===picked))el.ariaPressed=String(i===picked)
+ })
+ ring.set(value,picked,animate,tracking)
+ label()
+}
+function commit(i){
+ picked=i
+ show(false)
+}
+hub.onclick=e=>{
+ if(skipClick&&e.detail){skipClick=false;return}
+ show(!ring.open)
+}
+
+// A tap toggles the ring. Dragging from the hub can choose in one motion.
+// Use the final slot angles, even if the actual icons are still travelling.
+hub.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0||drag)return
+ skipClick=false
+ const r=orbit.getBoundingClientRect()
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY,cx:r.left+r.width/2,cy:r.top+r.height/2,
+       size:r.width,wasOpen:ring.open,moved:false}
+ hub.setPointerCapture(e.pointerId)
+}
+function point(e){
+ if(!drag||drag.id!==e.pointerId)return
+ if(!drag.moved){
+  if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<7)return
+  drag.moved=true
+  if(!ring.open)show(true,true,true)
+ }
+ const x=e.clientX-drag.cx,y=e.clientY-drag.cy
+ followPointer(x,y)
+ const radius=Math.hypot(x,y)/drag.size
+ if(radius<.19||radius>.56){preview(-1);return}
+ const n=choices.length,slot=Math.atan2(x,-y)*n/(2*Math.PI)
+ const d=slot-aim
+ if(aim>=0&&Math.abs(d-n*Math.round(d/n))<.57)return
+ preview((Math.round(slot)+n)%n)
+}
+hub.onpointermove=point
+function endDrag(cancel){
+ const current=drag
+ if(!current)return
+ drag=null
+ if(hub.hasPointerCapture(current.id))hub.releasePointerCapture(current.id)
+ skipClick=cancel||current.moved
+ if(!current.moved)return
+ if(!cancel&&aim>=0)commit(aim)
+ else if(current.wasOpen!==ring.open)show(current.wasOpen)
+ else preview(-1)
+}
+hub.onpointerup=e=>{
+ if(e.pointerId!==drag?.id)return
+ point(e)
+ endDrag(false)
+}
+hub.onlostpointercapture=hub.onpointercancel=e=>{if(e.pointerId===drag?.id)endDrag(true)}
+window.addEventListener('blur',()=>endDrag(true))
+scene.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&(ring.open||drag)){
+  e.preventDefault()
+  e.stopPropagation()
+  if(drag)endDrag(true)
+  else show(false)
+  hub.focus({preventScroll:true})
+  return
+ }
+ if(drag)return
+ const step={ArrowRight:1,ArrowDown:1,ArrowUp:-1,ArrowLeft:-1}[e.key]
+ if(!step&&e.key!=='Home'&&e.key!=='End')return
+ e.preventDefault()
+ if(!ring.open)show(true)
+ const i=choices.indexOf(document.activeElement),n=choices.length
+ const next=e.key==='Home'?0:e.key==='End'?n-1:i<0?Math.max(0,picked):(i+n+step)%n
+ choices[next].focus({preventScroll:true})
+ preview(next,true)
+})
+function preparePreview(){show(false,false)}
+function demonstrate(){show(!ring.open)}
+function layoutState(){return [ring.open,picked]}
+function restoreScene(state){picked=state[1];show(state[0],false)}
+show(true,false)
+setTarget()
+
+// These hooks are optional. A standalone example waits for user input.
+// The offline example also respects the motion switch for CSS feedback.
+if(!settings.enabled)scene.setAttribute('data-motion-off','')
+let cue, seen, dequeue, touched=false
+function stopCue(){
+  if(touched)return
+  touched=true
+  dequeue?.()
+  clearTimeout(cue)
+  seen?.disconnect()
+}
+function startLayoutPreview(delay,schedule){
+  if(touched||!settings.enabled||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+  function play(){
+    if(touched||document.hidden||!settings.enabled||matchMedia('(prefers-reduced-motion: reduce)').matches)return 0
+    // Leave an informative resting frame while the page is scrolling or
+    // other demos have priority. Prepare only the demo about to play.
+    if(typeof preparePreview==='function')preparePreview()
+    stopCue()
+    demonstrate()
+    const stagger=(settings.delay||0)*Math.max(0,scene.querySelectorAll('.piece').length-1)
+    return (settings.duration+stagger)/settings.speed
+  }
+  seen=new IntersectionObserver(([entry])=>{
+    clearTimeout(cue)
+    dequeue?.()
+    if(entry.intersectionRatio<.48 || touched)return
+    cue=setTimeout(()=>{
+      if(schedule)dequeue=schedule(play)
+      else play()
+    },delay)
+  },{threshold:.48})
+  seen.observe(scene)
+}
+// The catalog calls this as a card leaves view or goes behind the dialog.
+function previewSnapshot(){return touched?layoutState():null}
+function settlePreview(){
+ if(!touched)return
+ restoreScene(layoutState())
+}
+function replayLayout(){stopCue();demonstrate()}
+function restoreLayout(state){
+  stopCue()
+  if(state!=null) restoreScene(state)
+}
+scene.addEventListener('pointerdown',stopCue)
+scene.addEventListener('focusin',stopCue)
+// A catalog frame can restore a selection as soon as the example is
+// mounted. Waiting for the last image risks a flash of the default view.
+if(window.frameElement?.hasAttribute('data-motion')){
+ queueMicrotask(()=>window.frameElement?.dispatchEvent(new Event('sl-motion-ready')))
+}
+</script></body>
+</html>

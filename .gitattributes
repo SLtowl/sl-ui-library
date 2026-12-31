@@ -16,3 +16,7 @@ tools/glass-toggles/fonts/** -text
 
 tools/glass-more/source/** -text
 tools/glass-more/fonts/** -text
+
+# Preserve the original line endings in captured sources and notices.
+public/packages/glass-*/buttons.css -text
+public/motion/mosaic-layout/photos.txt -text

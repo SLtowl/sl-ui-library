@@ -50,3 +50,5 @@ body:has(#site-header)>main#main{padding-top:98px}
   #site-header:not(:has(.finder)){grid-template-rows:44px;height:60px}
   body:has(#site-header:not(:has(.finder))) :is(.split,.docs){padding-top:92px}
 }
+
+@media(max-width:359px){#site-header .sections :is(button,a){padding-inline:4px;font-size:12px}#site-header .brand{padding-inline:8px}}

@@ -1,5 +1,9 @@
 # Plugin setup
 
+**Version 1.4.0** · [Release notes and upgrade commands](releases/v1.4.0.md)
+
+The plugin also includes Motion. Use `node plugins/sl-ui-library/scripts/library.mjs motion list layout` to browse transitions and `node plugins/sl-ui-library/scripts/library.mjs motion inspect radial-layout` to see the source files. Apply the exported function to your own elements or install its standalone example.
+
 SL UI Library is a skills-based plugin: the agent receives the catalog, real component sources and instructions for choosing and adapting them. It does not need an MCP server, a library account or an API key.
 
 The published ZIP is a plugin package, not the full website. It includes a portable `plugin.json`, Claude and Codex compatibility manifests, `skills/use-sl-ui/`, source tools and offline assets. The agent needs code execution and file access to use the source tools. The Node CLI requires Node.js 22+; the skill also describes direct, hash-verified source retrieval if another runtime is available.

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Snap Layout</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="motion.js"></script>
+<script defer src="example.js"></script>
+</head>
+<body>
+<div class="demo sequence interactive snap">
+  <div class="field" role="group" aria-label="Edge snapping">
+    <div class="canvas-object" aria-hidden="true"></div>
+    <button type="button" class="edge" aria-label="Dock at top"></button>
+    <button type="button" class="edge" aria-label="Dock right"></button>
+    <button type="button" class="edge" aria-label="Dock at bottom"></button>
+    <button type="button" class="edge" aria-label="Dock left"></button>
+    <div class="palette" role="group" aria-label="Choose artwork or drag to an edge">
+      <button type="button" class="handle" aria-label="Move strip to the next edge" aria-keyshortcuts="ArrowDown ArrowLeft ArrowRight ArrowUp">
+        <svg viewBox="0 0 24 24"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

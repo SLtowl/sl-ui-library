@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Radial Layout</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="motion.js"></script>
+<script defer src="example.js"></script>
+</head>
+<body>
+<div class="demo sequence radial">
+  <button class="hub" type="button" aria-expanded="true" aria-controls="orbit" aria-label="Close shortcuts">
+    <span class="core" aria-hidden="true">
+      <svg class="cross" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg>
+      <svg class="bearing" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+    </span>
+  </button>
+  <div id="orbit" role="group" aria-label="Shortcuts"></div>
+  <span class="choice-name" aria-hidden="true"></span>
+</div>
+
+</body>
+</html>

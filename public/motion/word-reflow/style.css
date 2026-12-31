@@ -1,0 +1,69 @@
+@font-face{font-family:Instrument;src:url(font.woff2);font-weight:400 800;font-display:swap}
+body{margin:0;display:grid;place-items:center;min-height:100svh;grid-template-columns:minmax(0,1fr)}
+.demo,.demo *{box-sizing:border-box;user-select:none;-webkit-user-select:none}
+.demo{
+ --ease:cubic-bezier(.22,.75,.16,1);
+ --blue:#245ff5;
+ --muted:#626e83;
+ color:#161a24;
+ font:500 15px/1.3 Instrument,Arial,sans-serif;
+ width:min(460px,calc(100% - clamp(26px,10vw,64px)));
+ background:white;border-radius:24px;
+ border:1px solid #dce1ec;
+ padding:18px;
+ box-shadow:0 10px 25px -12px #17284926,0 2px 5px #23315a0a
+}
+.demo :is(h2,p,figure,dl,dd){margin:0}
+.demo h2{font-size:21px;letter-spacing:-.045em;font-weight:630}
+.demo header,.demo footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.demo button{font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;background:none;padding:0;color:inherit;cursor:pointer}
+.demo button:where(:not(.surface)){transition:color .2s,background .2s,box-shadow .25s}
+.demo button:disabled{cursor:default}
+.demo button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.demo button svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
+@media(max-width:600px){.demo{padding:14px;font-size:14px}.demo h2{font-size:18px}}
+@media(max-width:390px),(max-height:405px){.demo{width:min(460px,calc(100% - 16px));padding:12px}}
+@media(max-height:300px){.demo{padding:9px 12px;border-radius:18px}}
+.demo[data-motion-off],.demo[data-motion-off] *,.demo[data-motion-off] *::before,.demo[data-motion-off] *::after{transition:none!important;animation:none!important}
+@media(prefers-reduced-motion:reduce){.demo *,.demo *::before,.demo *::after{transition:none!important;animation:none!important}}
+
+@font-face{font-family:InterLocal;src:url(inter-cyrillic.woff2);font-weight:100 900;font-display:swap;unicode-range:U+0400-052F,U+20B4,U+2116}
+.demo.type-sample{
+ width:min(90vw,145svh,462px);height:min(89vw,calc(100svh - 26px),365px);
+ padding:clamp(9px,2.8vw,14px);border-radius:clamp(17px,5.8vw,25px);
+ display:grid;grid-template:100%/100%;container-type:size;
+ font-family:Instrument,InterLocal,Arial,sans-serif;color:#171e2c;
+ --soft:#eaf1ff;--rail:#bdd1ff
+}
+.type-sample .surface{
+ grid-area:1/1;position:relative;display:block;width:100%;height:100%;min-width:0;
+ border:0;outline:none;border-radius:15px;touch-action:pan-y;cursor:default;
+ -webkit-tap-highlight-color:transparent;text-align:left;letter-spacing:normal
+}
+.type-sample .surface:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.type-sample .words{
+ position:absolute;display:block;inset:5%;font-size:32px;font-weight:610;
+ letter-spacing:-.038em;word-spacing:.036em;line-height:1.16;pointer-events:none;
+ font-kerning:normal;text-rendering:optimizeLegibility
+}
+.type-sample .surface [aria-hidden=true]{pointer-events:none}
+.type-sample .ruler,.type-sample .unit{display:block;position:absolute;inset:0 auto auto 0}
+/* Balance may remove whitespace between measured inline blocks in Firefox. */
+.type-sample .ruler{white-space:pre-wrap;visibility:hidden;text-wrap:wrap}
+.type-sample .ruler span{display:inline-block;vertical-align:top;white-space:pre}
+.type-sample .unit{white-space:pre;text-align:center}
+@media(max-width:360px) and (min-height:335px){.demo.type-sample{height:min(117vw,100svh - 22px)}}
+@media(max-height:285px){.demo.type-sample{height:calc(100svh - 15px);padding:8px;border-radius:17px}}
+@media(prefers-reduced-motion:reduce){.type-sample *{transition:none!important;animation:none!important}}
+
+.reflow .surface{cursor:ew-resize}
+.reflow .words{inset:12% 6%;line-height:1.15;font-weight:585}
+.reflow .guide{
+ position:absolute;left:50%;top:12%;height:76%;width:1px;
+ background:linear-gradient(transparent,var(--rail) 12%,var(--rail) 88%,transparent)
+}
+.reflow .guide::after{
+ content:"";position:absolute;top:50%;left:50%;translate:-50% -50%;
+ width:6px;height:clamp(26px,11cqh,38px);border-radius:9px;
+ background:var(--blue);box-shadow:0 0 0 3px white
+}

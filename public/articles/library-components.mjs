@@ -4,11 +4,12 @@ export function glassRegistryName(id){
  if(id.startsWith('glass-toggle-'))return 'SLGlassToggles';
  return 'SLGlassMore';
 }
-export async function mountLibraryComponents(){
+export async function mountLibraryComponents(signal){
  const stage=document.querySelector('[data-demo]'),hosts=[...document.querySelectorAll('[data-glass-component]')],instances=new Map();
  await Promise.all(hosts.map(async host=>{
   const id=host.dataset.glassComponent;
   await import('/packages/'+id+'/buttons.js');
+  if(signal?.aborted)return;
   const registry=globalThis[glassRegistryName(id)];
   const controller=registry[id].mountPreview(host,{assetBase:new URL('/packages/'+id+'/',location.href),controls:false});
   const height=({states:260,motion:260,palette:260,choice:260,password:360,upload:380,sliders:340,menus:540,tabs:340,typography:360,filters:540,commands:540,pagination:420,confirm:360,numbers:360,labels:360,overlays:340,loading:340,undo:340})[stage?.dataset.demo];
@@ -34,6 +35,11 @@ export async function mountLibraryComponents(){
   selectScene('pastel');setCalm(false);
   for(const preview of stage?.querySelectorAll('sl-preview')||[])preview.reset();
  }
- addEventListener('pagehide',event=>{if(!event.persisted)for(const controller of instances.values())controller.destroy();});
+ function release(){
+  for(const controller of instances.values())controller.destroy();
+  instances.clear();
+ }
+ signal?.addEventListener('abort',release,{once:true});
+ addEventListener('pagehide',event=>{if(!event.persisted)release();},{signal});
  return {resetDemo,setCalm};
 }

@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weight Wave</title>
+<style>@font-face{font-family:Instrument;src:url(../../assets/instrument-sans-variable.woff2);font-weight:400 800;font-display:swap}
+body{margin:0;display:grid;place-items:center;min-height:100svh;grid-template-columns:minmax(0,1fr)}
+.demo,.demo *{box-sizing:border-box;user-select:none;-webkit-user-select:none}
+.demo{
+ --ease:cubic-bezier(.22,.75,.16,1);
+ --blue:#245ff5;
+ --muted:#626e83;
+ color:#161a24;
+ font:500 15px/1.3 Instrument,Arial,sans-serif;
+ width:min(460px,calc(100% - clamp(26px,10vw,64px)));
+ background:white;border-radius:24px;
+ border:1px solid #dce1ec;
+ padding:18px;
+ box-shadow:0 10px 25px -12px #17284926,0 2px 5px #23315a0a
+}
+.demo :is(h2,p,figure,dl,dd){margin:0}
+.demo h2{font-size:21px;letter-spacing:-.045em;font-weight:630}
+.demo header,.demo footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.demo button{font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;background:none;padding:0;color:inherit;cursor:pointer}
+.demo button:where(:not(.surface)){transition:color .2s,background .2s,box-shadow .25s}
+.demo button:disabled{cursor:default}
+.demo button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.demo button svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
+@media(max-width:600px){.demo{padding:14px;font-size:14px}.demo h2{font-size:18px}}
+@media(max-width:390px),(max-height:405px){.demo{width:min(460px,calc(100% - 16px));padding:12px}}
+@media(max-height:300px){.demo{padding:9px 12px;border-radius:18px}}
+.demo[data-motion-off],.demo[data-motion-off] *,.demo[data-motion-off] *::before,.demo[data-motion-off] *::after{transition:none!important;animation:none!important}
+@media(prefers-reduced-motion:reduce){.demo *,.demo *::before,.demo *::after{transition:none!important;animation:none!important}}
+
+@font-face{font-family:InterLocal;src:url(inter-cyrillic.woff2);font-weight:100 900;font-display:swap;unicode-range:U+0400-052F,U+20B4,U+2116}
+.demo.type-sample{
+ width:min(90vw,145svh,462px);height:min(89vw,calc(100svh - 26px),365px);
+ padding:clamp(9px,2.8vw,14px);border-radius:clamp(17px,5.8vw,25px);
+ display:grid;grid-template:100%/100%;container-type:size;
+ font-family:Instrument,InterLocal,Arial,sans-serif;color:#171e2c;
+ --soft:#eaf1ff;--rail:#bdd1ff
+}
+.type-sample .surface{
+ grid-area:1/1;position:relative;display:block;width:100%;height:100%;min-width:0;
+ border:0;outline:none;border-radius:15px;touch-action:pan-y;cursor:default;
+ -webkit-tap-highlight-color:transparent;text-align:left;letter-spacing:normal
+}
+.type-sample .surface:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.type-sample .words{
+ position:absolute;display:block;inset:5%;font-size:32px;font-weight:610;
+ letter-spacing:-.038em;word-spacing:.036em;line-height:1.16;pointer-events:none;
+ font-kerning:normal;text-rendering:optimizeLegibility
+}
+.type-sample .surface [aria-hidden=true]{pointer-events:none}
+.type-sample .ruler,.type-sample .unit{display:block;position:absolute;inset:0 auto auto 0}
+/* Balance may remove whitespace between measured inline blocks in Firefox. */
+.type-sample .ruler{white-space:pre-wrap;visibility:hidden;text-wrap:wrap}
+.type-sample .ruler span{display:inline-block;vertical-align:top;white-space:pre}
+.type-sample .unit{white-space:pre;text-align:center}
+@media(max-width:360px) and (min-height:335px){.demo.type-sample{height:min(117vw,100svh - 22px)}}
+@media(max-height:285px){.demo.type-sample{height:calc(100svh - 15px);padding:8px;border-radius:17px}}
+@media(prefers-reduced-motion:reduce){.type-sample *{transition:none!important;animation:none!important}}
+
+@font-face{font-family:WaveLatin;src:url(inter-latin.woff2);font-weight:100 900;font-display:swap}
+.wave .words{
+ inset:10% 4%;font-family:WaveLatin,InterLocal,Arial,sans-serif;
+ letter-spacing:-.012em;font-weight:790;line-height:1.06;font-kerning:none
+}
+.wave .unit{font-synthesis:none;contain:layout style}
+</style>
+
+
+</head>
+<body>
+<div class="demo type-sample wave">
+  <button class="surface" type="button">
+    <span class="words" aria-hidden="true"></span>
+  </button>
+</div>
+
+<script>// const wave = weightWave(element)
+// Call wave.to(wave.goal + 1) for one complete pass. The host needs a variable font.
+function weightWave(host,options=weightWave.defaults){
+ // Measure real glyphs in the host font. Layout reads only run when text,
+ // available space or font metrics change. No input is parsed as markup.
+ const textSegments=new Intl.Segmenter(undefined,{granularity:'grapheme'})
+ const sizeHints=new WeakMap()
+ function typeset(host,variants,size,{letters=false,align='center',centerBlock=false,tracking=null}={}){
+  const {width,height}=host.getBoundingClientRect()
+  const sheets=variants.map(([value,ratio=1])=>{
+   const box=document.createElement('span')
+   box.dir='auto'
+   box.className='ruler'
+   box.style.width=width*ratio+'px'
+   box.style.textAlign=align
+   if(tracking!=null)box.style.letterSpacing=tracking+'em'
+   const parts=[]
+   for(const token of value.match(/\S+|\s+/gu)||[]){
+    if(/^\s/u.test(token)){box.append(token);continue}
+    const cjk=/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(token)
+    let chars=null
+    if(letters||token.length>16||cjk){
+     chars=/^[!-~]+$/.test(token)?token:Array.from(textSegments.segment(token),s=>s.segment)
+    }
+    // Break long URLs and unspaced scripts at grapheme boundaries.
+    const wrap=chars?.length>16||cjk
+    const run=wrap?box:box.appendChild(document.createElement('span'))
+    if(wrap||letters){
+     for(const ch of chars){
+      const span=run.appendChild(document.createElement('span'))
+      span.textContent=ch
+      parts.push(span)
+     }
+    }else{
+     run.textContent=token
+     parts.push(run)
+    }
+   }
+   return {box,parts}
+  })
+  host.replaceChildren(...sheets.map(sheet=>sheet.box))
+  const step=size/256,hint=sizeHints.get(host)
+  let low=0,high=257
+  function probe(index){
+   if(index<=low||index>=high)return
+   host.style.fontSize=index*step+'px'
+   if(sheets.every(({box})=>box.scrollWidth<=box.clientWidth+1&&box.scrollHeight<=height+1)){
+    low=index
+    return true
+   }
+   high=index
+   return false
+  }
+  if(hint?.size===size&&hint.low>0&&hint.low<256){
+   // Local edits usually keep the previous size or move just a few steps.
+   // Test the upper neighbour first so a hit ends on the measured size.
+   if(probe(hint.low+1))probe(Math.min(256,low+3))
+   else if(!probe(hint.low))probe(high-3)
+  }else probe(256)
+  while(high-low>1)probe((low+high)>>1)
+  sizeHints.set(host,{size,low})
+  size=low*step
+  host.style.fontSize=size+'px'
+  const layouts=sheets.map(({box,parts})=>{
+   const r=box.getBoundingClientRect()
+   const x0=(width-r.width)/2-r.left,y0=(height-r.height)/2-r.top
+   const units=parts.map(el=>{
+    const b=el.getBoundingClientRect()
+    return {text:el.textContent,x:b.left+x0,y:b.top+y0,w:b.width,h:b.height,...(tracking!=null?{tracking}:{})}
+   })
+   if(centerBlock&&units.length){
+    const min=Math.min(...units.map(u=>u.x)),max=Math.max(...units.map(u=>u.x+u.w))
+    const shift=(width-min-max)/2
+    for(const u of units)u.x+=shift
+   }
+   return {units,size,rtl:getComputedStyle(box).direction==='rtl'}
+  })
+  host.replaceChildren()
+  return layouts
+ }
+ function glyph(host,unit){
+  const el=document.createElement('span')
+  el.className='unit'
+  el.textContent=unit.text
+  el.style.width=unit.w+'px'
+  if(unit.tracking!=null)el.style.letterSpacing=unit.tracking+'em'
+  el.style.transform=atPoint(unit.x,unit.y)
+  host.append(el)
+  return el
+ }
+ function atPoint(x,y){return 'translate3d('+x+'px,'+y+'px,0)'}
+ function ramp(t){return Math.min(1,Math.max(0,t))}
+ function smooth(t){const p=ramp(t);return p*p*(3-2*p)}
+
+ // Host geometry and a single interruptible animation clock.
+ function textStage(host,options,build,initial,cyclic=false){
+  const signature=()=>JSON.stringify([options.text,options.replacement])
+  const previousSize=host.style.fontSize
+  let position=initial,draw,width=0,height=0,last=signature(),destroyed=false
+  function render([value],w,h){
+   if(!draw||width!==w||height!==h){
+    width=w;height=h
+    host.replaceChildren()
+    draw=build(w,h)
+   }
+   position=value
+   draw(value)
+   options.onProgress?.(value)
+  }
+  let goal=initial
+  const driver=layoutDriver(host,[initial],render,options,{damped:true,followRate:26})
+  function to(value,mode){
+   if(destroyed||!Number.isFinite(value))return
+   goal=cyclic?value:Math.max(0,Math.min(1,value))
+   driver.move([goal],mode)
+  }
+  function refresh(force=false){
+   if(destroyed)return
+   const key=signature()
+   if(force||last!==key){
+    last=key
+    draw=null
+    driver.stop()
+   }else if(!options.enabled)driver.stop()
+  }
+  // Recheck after a web font arrives, even if the host stayed the same size.
+  function ready(){if(!destroyed)refresh(true)}
+  document.fonts.addEventListener('loadingdone',ready)
+  return {to,refresh,get goal(){return goal},get position(){return position},destroy(){
+   if(destroyed)return
+   destroyed=true
+   document.fonts.removeEventListener('loadingdone',ready)
+   driver.destroy()
+   host.style.fontSize=previousSize
+   host.replaceChildren()
+  }}
+ }
+
+ // Tween a small set of layout coordinates together. Interruptions start
+ // from the last painted values, including a reversal during a release.
+ function layoutDriver(host,initial,paint,options,{damped=false,reference,followRate=12,independent=false}={}){
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+  // Each tween has fixed dimensions. Reuse the buffers, including on reversal.
+  const current=initial.slice(),origin=initial.slice(),guide=initial.slice()
+  // A second checkbox, loader, or reaction has its own start time.
+  const since=independent?initial.map(()=>0):null
+  const spans=independent?initial.map(()=>0):null
+  let target=initial,frame=0,start=0,length=0,ease,easing,following=false,last=0
+  let width=0,height=0,itemWidth=0,itemHeight=0
+  function draw(){if(width&&height)paint(current,width,height,itemWidth,itemHeight)}
+  function measure(){
+   // Read untransformed geometry together, only when the layout changes.
+   const w=host.clientWidth,h=host.clientHeight
+   // A hidden category has no box. Retain the last useful measurement.
+   if(!w||!h){if(frame)stop();return}
+   const iw=reference?.offsetWidth||0,ih=reference?.offsetHeight||0
+   if(width===w&&height===h&&itemWidth===iw&&itemHeight===ih)return
+   width=w;height=h;itemWidth=iw;itemHeight=ih
+   draw()
+  }
+  function curve(value){
+   if(value==='linear')return t=>t
+   const [a,b,c,d]=value.slice(13,-1).split(',').map(Number)
+   const cubic=(t,x,y)=>3*t*(1-t)*((1-t)*x+t*y)+t*t*t
+   return x=>{
+    let low=0,high=1
+    for(let i=0;i<14;i++){
+     const t=(low+high)/2
+     if(cubic(t,a,c)<x)low=t
+     else high=t
+    }
+    return cubic((low+high)/2,b,d)
+   }
+  }
+  function stop(){
+   cancelAnimationFrame(frame)
+   frame=0
+   for(let i=0;i<current.length;i++)current[i]=target[i]
+   draw()
+  }
+  // Follow with critical damping. Cap the lead on long sweeps so a single
+  // frame cannot flash through the entire strip. Keep velocity on retarget.
+  function follow(dt){
+   const step=damped?Math.min(dt,48)*followRate*options.speed/options.duration:dt/32
+   const decay=Math.exp(-step)
+   let settled=true
+   for(let i=0;i<current.length;i++){
+    const end=target[i]
+    if(damped){
+     const goal=guide[i]+Math.max(-.8,Math.min(.8,end-guide[i]))
+     const distance=guide[i]-goal
+     guide[i]=goal+distance*decay
+     current[i]=goal+(current[i]-goal+distance*step)*decay
+    }else current[i]=end+(current[i]-end)*decay
+    if(Math.abs(end-current[i])>=.0005||(damped&&Math.abs(end-guide[i])>=.0005))settled=false
+   }
+   return settled
+  }
+  function tick(time){
+   if(reduce.matches||!options.enabled)return stop()
+   if(following){
+    const settled=follow(Math.max(1,time-last))
+    last=time
+    if(settled)return stop()
+   }else if(independent){
+    let settled=true
+    for(let i=0;i<current.length;i++){
+     if(current[i]===target[i])continue
+     const k=spans[i]>0?(time-since[i])/spans[i]:1
+     if(k>=1){current[i]=target[i];continue}
+     current[i]=origin[i]+(target[i]-origin[i])*ease(Math.max(0,k))
+     settled=false
+    }
+    if(settled)return stop()
+   }else{
+    const progress=Math.max(0,(time-start)/length)
+    if(progress>=1)return stop()
+    const p=ease(progress)
+    for(let i=0;i<current.length;i++)current[i]=origin[i]+(target[i]-origin[i])*p
+   }
+   draw()
+   frame=requestAnimationFrame(tick)
+  }
+  function move(next,mode='move'){
+   const instant=mode==='instant'||reduce.matches||!options.enabled
+   if((!instant||!frame)&&next.every((n,i)=>n===target[i]))return
+   if(instant){target=next;stop();return}
+   if(independent){
+    const now=performance.now()
+    for(let i=0;i<current.length;i++){
+     if(target[i]===next[i])continue
+     origin[i]=current[i]
+     since[i]=now
+     spans[i]=options.duration/options.speed*Math.max(.25,Math.sqrt(Math.abs(next[i]-current[i])))
+    }
+   }
+   target=next
+   if(mode==='track'&&(!following||!frame)){
+    last=performance.now()-(damped?0:12)
+    if(damped)for(let i=0;i<current.length;i++)guide[i]=current[i]
+   }
+   following=mode==='track'
+   if(!following){
+    if(!independent)for(let i=0;i<current.length;i++)origin[i]=current[i]
+    length=options.duration/options.speed
+    if(easing!==options.easing){
+     easing=options.easing
+     ease=curve(easing)
+    }
+    start=performance.now()
+   }
+   if(!frame)frame=requestAnimationFrame(tick)
+  }
+  const observer=new ResizeObserver(measure)
+  observer.observe(host)
+  if(reference)observer.observe(reference,{box:'border-box'})
+  reduce.addEventListener('change',stop)
+  measure()
+  return {move,stop,measure,get running(){return !!frame},destroy(){
+   cancelAnimationFrame(frame)
+   observer.disconnect()
+   reduce.removeEventListener('change',stop)
+  }}
+ }
+
+ return textStage(host,options,(w,h)=>{
+  const [line]=typeset(host,[[options.text]],Math.min(.39*w,.74*h),{letters:true})
+  const letters=line.units.map((unit,i)=>({
+   el:glyph(host,unit),offset:line.units.length===1 ? .5 :.16+.68*i/(line.units.length-1),last:-1
+  }))
+  return p=>{
+   for(const letter of letters){
+    // Wrap the wave outside the line, retaining each glyph's own advance.
+    const distance=Math.abs(p-letter.offset-Math.round(p-letter.offset))
+    const force=smooth(1-distance/.268)
+    // Reuse variable-font instances across letters instead of shaping a
+    // new font for every fractional pointer position (max error 5/1000).
+    const weight=215+Math.round(Math.round(force*70)*9.5)
+    if(letter.last===weight)continue
+    letter.last=weight
+    letter.el.style.fontWeight=weight
+    letter.el.style.color='rgb('+Math.round(23+13*force)+' '+Math.round(30+65*force)+' '+Math.round(44+201*force)+')'
+   }
+  }
+ },.52,true)
+}
+
+weightWave.defaults = {
+  "enabled": true,
+  "duration": 1050,
+  "speed": 1,
+  "easing": "cubic-bezier(.38,.04,.22,1)",
+  "text": "Rhythm"
+}
+</script>
+<script>const scene=document.querySelector('.demo')
+const surface=scene.querySelector('.surface')
+const host=scene.querySelector('.words')
+const settings=weightWave.defaults
+
+function ramp(t){return Math.min(1,Math.max(0,t))}
+// These hooks are optional. A standalone example waits for user input.
+// The offline example also respects the motion switch for CSS feedback.
+if(!settings.enabled)scene.setAttribute('data-motion-off','')
+let cue, seen, dequeue, touched=false
+function stopCue(){
+  if(touched)return
+  touched=true
+  dequeue?.()
+  clearTimeout(cue)
+  seen?.disconnect()
+}
+function startLayoutPreview(delay,schedule){
+  if(touched||!settings.enabled||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+  function play(){
+    if(touched||document.hidden||!settings.enabled||matchMedia('(prefers-reduced-motion: reduce)').matches)return 0
+    // Leave an informative resting frame while the page is scrolling or
+    // other demos have priority. Prepare only the demo about to play.
+    if(typeof preparePreview==='function')preparePreview()
+    stopCue()
+    demonstrate()
+    const stagger=(settings.delay||0)*Math.max(0,scene.querySelectorAll('.piece').length-1)
+    return (settings.duration+stagger)/settings.speed
+  }
+  seen=new IntersectionObserver(([entry])=>{
+    clearTimeout(cue)
+    dequeue?.()
+    if(entry.intersectionRatio<.48 || touched)return
+    cue=setTimeout(()=>{
+      if(schedule)dequeue=schedule(play)
+      else play()
+    },delay)
+  },{threshold:.48})
+  seen.observe(scene)
+}
+// The catalog calls this as a card leaves view or goes behind the dialog.
+function previewSnapshot(){return touched?layoutState():null}
+function settlePreview(){
+ if(!touched)return
+ restoreScene(layoutState())
+}
+function replayLayout(){stopCue();demonstrate()}
+function restoreLayout(state){
+  stopCue()
+  if(state!=null) restoreScene(state)
+}
+scene.addEventListener('pointerdown',stopCue)
+scene.addEventListener('focusin',stopCue)
+// A catalog frame can restore a selection as soon as the example is
+// mounted. Waiting for the last image risks a flash of the default view.
+if(window.frameElement?.hasAttribute('data-motion')){
+ queueMicrotask(()=>window.frameElement?.dispatchEvent(new Event('sl-motion-ready')))
+}
+
+// Listen on the stable hit area, never on individual moving letters.
+// Touch, pen and keyboard activation stay native to the button.
+function bindTextHover(element,activate,enter,leave){
+ let hovering=false,lastPointer=''
+ element.addEventListener('pointerdown',e=>{lastPointer=e.pointerType})
+ element.addEventListener('click',e=>{
+  if(!e.detail||(e.pointerType||lastPointer)!=='mouse')activate()
+ })
+ if(!enter)return
+ // An automatic catalog cue must not compete with a hover.
+ stopCue()
+ function begin(e){
+  if(e.pointerType!=='mouse'||e.buttons||hovering)return
+  hovering=true
+  enter()
+ }
+ function end(e){
+  if(!hovering||(e.pointerType&&e.pointerType!=='mouse'))return
+  hovering=false
+  leave?.()
+ }
+ element.addEventListener('pointerenter',begin)
+ element.addEventListener('pointermove',begin)
+ element.addEventListener('pointerleave',end)
+ element.addEventListener('pointercancel',end)
+ window.addEventListener('blur',end)
+}
+
+const wave=weightWave(host)
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+let bounds
+new ResizeObserver(()=>{bounds=null}).observe(host)
+function setTarget(){
+ surface.ariaLabel='Play weight wave. '+settings.text
+ wave.refresh()
+}
+function follow(e){
+ if(e.pointerType==='touch'&&!e.buttons)return
+ stopCue()
+ bounds??=host.getBoundingClientRect()
+ const x=ramp((e.clientX-bounds.left)/bounds.width)
+ wave.to(Math.floor(wave.position)+.16+.68*x,'track')
+}
+surface.onpointerenter=()=>{bounds=null}
+surface.onpointermove=follow
+surface.onpointerleave=()=>{bounds=null}
+function demonstrate(){
+ if(!settings.enabled||reduced.matches)wave.to(wave.goal%1>.5 ? .29 : .71,'instant')
+ else wave.to(wave.goal%1+(wave.goal<1?1:0))
+}
+function layoutState(){return wave.goal%1}
+function restoreScene(value){wave.to(value,'instant')}
+bindTextHover(surface,demonstrate)
+setTarget()
+</script></body>
+</html>

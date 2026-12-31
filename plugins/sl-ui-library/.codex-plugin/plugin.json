@@ -1,7 +1,7 @@
 {
   "name": "sl-ui-library",
-  "version": "1.3.1",
-  "description": "Find SL UI components with HTML, CSS, JavaScript, React and Next.js exports. Adapt their palette and preserve source behavior.",
+  "version": "1.4.0",
+  "description": "529 UI components in HTML, CSS, JavaScript, React and Next.js, plus 133 reusable Motion animations with offline source.",
   "author": {
     "name": "SL"
   },
@@ -9,8 +9,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "SL UI Library",
-    "shortDescription": "UI components for HTML, CSS, JavaScript, React and Next.js.",
-    "longDescription": "Choose from 529 interactive components, including 90 Glass components, across ten categories, with HTML, CSS, JavaScript, React and Next.js exports. Read real source, adapt its palette and integrate a complete package. React and Next.js adapters preserve the original controllers as isolated client widgets; meaningful widget SSR is not provided. Catalog and source files work offline. Optional catalog updates require a published channel and explicit opt-in. Browse the catalog at https://sltowl.com/.",
+    "shortDescription": "HTML, CSS, JavaScript, React and Next.js components and Motion",
+    "longDescription": "Browse 529 interactive components and 133 animations. Get HTML, CSS, JavaScript, React and Next.js sources. React and Next.js exports mount as isolated client widgets. Apply Motion to your own elements with JavaScript. All examples work offline.",
     "developerName": "SL",
     "websiteURL": "https://sltowl.com/",
     "category": "Productivity",
@@ -21,7 +21,7 @@
     "defaultPrompt": [
       "Add a topic picker using my app's palette.",
       "Build a compact project dialog for my app.",
-      "Choose suitable navigation for my dashboard."
+      "Animate my existing layout and keep keyboard navigation working."
     ],
     "brandColor": "#222222",
     "screenshots": [

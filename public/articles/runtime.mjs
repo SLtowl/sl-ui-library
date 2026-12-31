@@ -1,13 +1,23 @@
-import './entry.js';
+import {initialEntry} from '/kit/cde9d5f96f5c608158b5/visit.mjs'
+import {mountGuideMenu} from '/kit/cde9d5f96f5c608158b5/reading.mjs';
 import {mountLanguageSwitcher} from './language.mjs';
-import {mountHeader} from '../site-shell/shell.mjs';
-import {mountDots} from '../site-shell/dots.mjs';
+import {mountReviewHeader} from '../site-shell/review-header.mjs';
 import {mountLibraryComponents} from './library-components.mjs';
+export async function mount(visit){
+
+
+
+
+
+
 let ru=document.documentElement.lang==='ru';
-document.addEventListener('sl-languagechange',()=>{ru=document.documentElement.lang==='ru';});
-if(!document.querySelector('#site-header'))mountHeader('Docs');
-if(!document.body.hasAttribute('data-enhance-docs'))mountDots(document.getElementById('field'));
-const library=await mountLibraryComponents();
+visit.on(document,'sl-languagechange',()=>{ru=document.documentElement.lang==='ru';});
+if(!document.querySelector('#site-header'))mountReviewHeader({current:'Docs'});
+mountGuideMenu();
+const hosts=[...document.querySelectorAll('[data-glass-component]')]
+        const finish=hosts.length?import('/kit/cde9d5f96f5c608158b5/finish.mjs'):null
+        const library=await mountLibraryComponents(visit.signal);if(visit.signal.aborted)return;
+        if(finish){const mod=await finish;if(visit.signal.aborted)return;mod.finishGuideExamples(hosts)}
 const say=text=>{document.getElementById('announcement').textContent=text;};
 const reduced=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 function tabGroup(container,attribute,activate){
@@ -28,7 +38,7 @@ for(const button of document.querySelectorAll('[data-docs-copy]')){
   try{
    const text=button.hasAttribute('data-copy')?button.closest('.code-example').querySelector('code').textContent:button.closest('.prompt-demo').querySelector('blockquote').textContent;
    await navigator.clipboard.writeText(text);button.dataset.state='done';label.textContent=ru?'Скопировано':'Copied';say(label.textContent);
-  }catch{label.textContent=ru?'Не удалось':'Failed';say(ru?'Не удалось скопировать. Выделите код и скопируйте вручную.':'Copy failed. Select the code and copy it manually.');}
+  }catch{button.dataset.state='fail';label.textContent=ru?'Не удалось':'Failed';say(ru?'Не удалось скопировать. Выделите код и скопируйте вручную.':'Copy failed. Select the code and copy it manually.');}
   finally{button.removeAttribute('aria-busy');}
   copyTimers.set(button,setTimeout(()=>{delete button.dataset.state;label.textContent=ru?'Копировать':'Copy';},1800));
  });
@@ -53,11 +63,16 @@ if(demo){
 }
 const toc=[...document.querySelectorAll('.toc a[href^="#"]')];
 const sections=toc.map(a=>document.getElementById(a.hash.slice(1))).filter(Boolean);
-let scheduled=false;
-function mark(){scheduled=false;let current=sections[0];for(const section of sections)if(section.getBoundingClientRect().top<innerHeight*.35)current=section;for(const a of toc)if(a.hash==='#'+current?.id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');}
-addEventListener('scroll',()=>{if(!scheduled){scheduled=true;requestAnimationFrame(mark);}},{passive:true});mark();
+let marked,scheduled=false;
+function mark(){scheduled=false;let current=sections[0];for(const section of sections)if(section.getBoundingClientRect().top<innerHeight*.35)current=section;
+        if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)current=sections.at(-1)
+        if(marked===current)return
+        marked=current
+        for(const a of toc)if(a.hash==='#'+current?.id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');}
+visit.on(window,'scroll',()=>{if(!scheduled){scheduled=true;requestAnimationFrame(mark);}},{passive:true});mark();
 
-mountLanguageSwitcher(lang=>{
+visit.on(window,'resize',mark,{passive:true})
+        mountLanguageSwitcher(lang=>{marked=null;
  ru=lang==='ru';
  for(const button of document.querySelectorAll('[data-docs-copy]')){clearTimeout(copyTimers.get(button));delete button.dataset.state;button.querySelector('[data-copy-label]').textContent=ru?'Копировать':'Copy';}
  mark();
@@ -82,6 +97,10 @@ if(purpose){
  let selectedPurpose='signin';
  const updatePurpose=()=>{const input=document.querySelector('[data-example-password]'),ru=document.documentElement.lang==='ru',signup=selectedPurpose==='signup';input.autocomplete=signup?'new-password':'current-password';input.placeholder=signup?(ru?'Создайте пароль':'Create a password'):(ru?'Введите пароль':'Enter your password');for(const button of purpose.querySelectorAll('[data-purpose-option]'))button.setAttribute('aria-pressed',String(button.dataset.purposeOption===selectedPurpose));};
  for(const button of purpose.querySelectorAll('[data-purpose-option]'))button.addEventListener('click',()=>{selectedPurpose=button.dataset.purposeOption;updatePurpose();});
- document.addEventListener('sl-languagechange',updatePurpose);
+ visit.on(document,'sl-languagechange',updatePurpose);
  document.querySelector('[data-reset]')?.addEventListener('click',()=>{selectedPurpose='signin';updatePurpose();});
 }
+
+
+}
+await initialEntry(import.meta.url,mount)

@@ -1,0 +1,111 @@
+/* The landing only covers the catalog while its animation is enabled. */
+.leaving-home{display:none}
+
+@media(prefers-reduced-motion:no-preference){
+ /* Original catalog timing. Keep the surface, the demo and its name on
+    separate beats, with all delays relative to the same card clock. */
+ @keyframes kit-enter {
+  from { opacity:var(--entry-alpha,0); translate:0 var(--rise,60px); scale:var(--entry-scale,.82) }
+  to { opacity:1; translate:0 0; scale:1 }
+ }
+ @keyframes kit-pop { from { opacity:0;scale:.6 } }
+ @keyframes kit-caption { from { opacity:0;translate:-16px 0 } }
+ @keyframes kit-code { from { opacity:0 } }
+ @keyframes kit-bar-in { from { opacity:0;translate:var(--side,0px) var(--offset,-40px);scale:var(--bar-scale,1) } }
+ @keyframes kit-selection { from { translate:var(--from-x,0px) var(--from-y,0px) } }
+ @keyframes kit-cover-switch { from { translate:-58% 0 } }
+ [data-kit-entry] [data-entering] {
+  --lift:cubic-bezier(.3,1.35,.6,1);
+  --pop:kit-pop .6s cubic-bezier(.34,1.6,.64,1) calc(var(--step) + 300ms) backwards;
+  animation:kit-enter .75s var(--lift) var(--step) backwards
+ }
+ /* Direct loads have no departing view to keep the first paint legible. */
+ [data-kit-entry=fresh] [data-entering] {--entry-alpha:.36}
+ [data-kit-entry] .covers button[data-entering]>i,
+ [data-kit-entry] #main .track .card[data-entering]:not([data-swatch])>.stage>:is(sl-preview,sl-glass-input,sl-glass-toggle,sl-glass-extra){
+  animation:var(--pop)
+ }
+ /* The Glass demo and stage share a gradient. Pop only the actual
+    control inside the preview so there is never a second colored box. */
+ [data-kit-entry] #main .card[data-swatch][data-entering]>.stage>*::part(kit-control){
+  animation:var(--pop)
+ }
+ [data-kit-entry] .covers button[data-entering] i>i {
+  animation:kit-cover-switch .5s var(--kit-ease) calc(370ms + var(--step)) backwards
+ }
+ [data-kit-entry] .card[data-entering]>.foot>b{
+  animation:kit-caption .5s var(--kit-ease) calc(var(--step) + 400ms) backwards
+ }
+ [data-kit-entry] .card[data-entering]>.foot>.open{
+  animation:kit-code .4s var(--kit-ease) calc(var(--step) + 400ms) backwards
+ }
+
+ /* The still and a live demo occupy the same fixed box. One light veil
+    reveals the controls and the art together, without ever scaling either.
+    Only the visible area of the tile is composited, even mid-transition. */
+ @keyframes kit-edge {
+  /* Keep every poster legible during the stagger, including when
+     entering from Components or pressing before its delay expires. */
+  from {visibility:visible;opacity:.64}
+  to {visibility:visible;opacity:0}
+ }
+ [data-kit-entry] #motions .card[data-entering]{animation:none}
+ [data-kit-entry] #main #motions .card[data-entering]>.stage::before{
+  content:"";position:absolute;inset:0;z-index:12;pointer-events:none;
+  background:#fff;border:0;box-shadow:none;
+  visibility:hidden;transition:none;
+  animation:kit-edge .49s cubic-bezier(.25,.68,.26,1) var(--step) backwards
+ }
+ /* One slide for the caption and its action. Preserve the same stagger as
+    Components. No extra surfaces on the tiny controls inside every tile. */
+ [data-kit-entry] #motions .card[data-entering]>.foot>:is(b,.open){animation:none}
+ [data-kit-entry] #motions .card[data-entering]>.foot{
+  animation:kit-caption .44s var(--kit-ease) calc(var(--step) + 240ms) backwards
+ }
+
+ /* The old hero drops into the wipe. The header stays horizontally
+    centered while the search arrives from above. */
+ @keyframes kit-erase {
+  from { mask-position:0 100% }
+  to { mask-position:0 0 }
+ }
+ [data-kit-entry=home] .leaving-home {
+  display:block;position:fixed;top:0;height:100%;overflow:clip;z-index:200;
+  pointer-events:none;contain:strict;background:#fff;
+  mask-image:linear-gradient(175deg,transparent 45%,#000 55%);
+  mask-size:100% 260%;mask-repeat:no-repeat;
+  animation:kit-erase .59s cubic-bezier(.3,.18,.42,.96) both
+ }
+ :is([data-kit-entry=fresh],[data-kit-entry=home]) body[data-browser] #dock {
+  --offset:90px;
+  animation:kit-bar-in .8s cubic-bezier(.3,1.3,.6,1) var(--dock-step,.68s) backwards
+ }
+ [data-kit-entry=home] #dock{--dock-step:1.05s}
+ [data-kit-entry=home]{--header-start:110ms}
+ :is([data-kit-entry=fresh],[data-kit-entry=home]) :is(.brand-slot,.finder-slot,.tg-slot,.rail-links) {
+  animation:kit-bar-in .7s cubic-bezier(.34,1.4,.64,1) calc(var(--header-start,0ms) + var(--slot,0ms)) backwards
+ }
+ [data-kit-entry] .brand-slot{--side:-60px;--offset:0px}
+ [data-kit-entry] .finder-slot{--bar-scale:.9;--slot:50ms}
+ [data-kit-entry] .rail-links{--side:-60px;--offset:0px;--slot:80ms}
+ [data-kit-entry] .tg-slot{--side:60px;--offset:0px;--slot:120ms}
+ @media(max-width:800px){
+  [data-kit-entry] .brand-slot{--side:-12px}
+  [data-kit-entry] .tg-slot{--side:12px}
+  [data-kit-entry] .rail-links{--side:0px;--offset:-16px}
+  [data-kit-entry] .finder-slot{--offset:16px}
+ }
+ [data-kit-entry=peer] .rail-selection {
+  animation:kit-selection .48s cubic-bezier(.23,.72,.19,1) backwards
+ }
+ /* A held pointer freezes its target, including a control in shadow DOM.
+    Do not pause the preview's own interaction or a demo in a live frame. */
+ [data-kit-entry] :is([data-entering],.brand-slot,.finder-slot,.tg-slot,.rail-links,#dock):active,
+ [data-kit-priming] :is([data-entering],.brand-slot,.finder-slot,.tg-slot,.rail-links,.rail-selection,#dock,#dock .dock-shell),
+ [data-kit-entry] :is([data-kit-priming] [data-entering],[data-entering]:active) :is(.foot,.foot>b,.foot>.open,.stage>canvas,sl-preview,sl-glass-input,sl-glass-toggle,sl-glass-extra),
+ [data-kit-entry] :is([data-kit-priming] [data-entering],[data-entering]:active)>.stage>*::part(kit-control),
+ [data-kit-entry] #motions :is([data-kit-priming] [data-entering],[data-entering]:active)>.stage::before,
+ [data-kit-entry] .covers :is([data-kit-priming] [data-entering],[data-entering]:active) i{
+  animation-play-state:paused!important
+ }
+}

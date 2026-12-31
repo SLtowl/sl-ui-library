@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Time Flip</title>
+<style>@font-face{font-family:Instrument;src:url(../../assets/instrument-sans-variable.woff2);font-weight:400 800;font-display:swap}
+body{margin:0;display:grid;place-items:center;min-height:100svh;grid-template-columns:minmax(0,1fr)}
+.demo,.demo *{box-sizing:border-box;user-select:none;-webkit-user-select:none}
+.demo{
+ --ease:cubic-bezier(.22,.75,.16,1);
+ --blue:#245ff5;
+ --muted:#626e83;
+ color:#161a24;
+ font:500 15px/1.3 Instrument,Arial,sans-serif;
+ width:min(460px,calc(100% - clamp(26px,10vw,64px)));
+ background:white;border-radius:24px;
+ border:1px solid #dce1ec;
+ padding:18px;
+ box-shadow:0 10px 25px -12px #17284926,0 2px 5px #23315a0a
+}
+.demo :is(h2,p,figure,dl,dd){margin:0}
+.demo h2{font-size:21px;letter-spacing:-.045em;font-weight:630}
+.demo header,.demo footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.demo button{font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;background:none;padding:0;color:inherit;cursor:pointer}
+.demo button:where(:not(.surface)){transition:color .2s,background .2s,box-shadow .25s}
+.demo button:disabled{cursor:default}
+.demo button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.demo button svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
+@media(max-width:600px){.demo{padding:14px;font-size:14px}.demo h2{font-size:18px}}
+@media(max-width:390px),(max-height:405px){.demo{width:min(460px,calc(100% - 16px));padding:12px}}
+@media(max-height:300px){.demo{padding:9px 12px;border-radius:18px}}
+.demo[data-motion-off],.demo[data-motion-off] *,.demo[data-motion-off] *::before,.demo[data-motion-off] *::after{transition:none!important;animation:none!important}
+@media(prefers-reduced-motion:reduce){.demo *,.demo *::before,.demo *::after{transition:none!important;animation:none!important}}
+
+@font-face{font-family:Digits;src:url(inter-latin.woff2);font-weight:100 900;font-display:swap}
+.demo.number-sample{
+ width:min(90vw,145svh,462px);height:min(89vw,calc(100svh - 26px),365px);
+ padding:clamp(9px,2.8vw,14px);border-radius:clamp(17px,5.8vw,25px);
+ display:grid;grid-template:100%/100%
+}
+.number-sample .surface{
+ display:block;position:relative;width:100%;height:100%;border:0;outline:none;
+ border-radius:15px;touch-action:pan-y;cursor:default;-webkit-tap-highlight-color:transparent
+}
+.number-sample .surface:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.number-art{
+ display:grid;place-items:center;position:relative;width:100%;height:100%;container-type:size;
+ font:570 16px/1 Digits,Instrument,Arial,sans-serif;font-variant-numeric:tabular-nums;
+ color:#171e2c;--accent:#245ff5;--pale:#e6eeff;pointer-events:none;
+ white-space:nowrap;direction:ltr
+}
+.number-art *{box-sizing:border-box}
+.number-art .progress-count svg{display:block;width:100%;height:100%;stroke:none;fill:none}
+@media(max-width:360px) and (min-height:335px){.demo.number-sample{height:min(117vw,100svh - 22px)}}
+@media(max-height:285px){.demo.number-sample{height:calc(100svh - 15px);padding:8px;border-radius:17px}}
+
+.flips{display:flex;align-items:center;gap:.063em;font-size:min(24cqw,50cqh);font-weight:600}
+.flap{position:relative;width:.8em;height:1.2em;perspective:6.4em;--paper:#eff3f9}
+.flap.seconds{color:var(--accent);--paper:#e5eeff}
+.colon{width:.19em;display:grid;gap:.206em;justify-items:center}
+.colon::before,.colon::after{content:"";display:block;width:.084em;height:.084em;border-radius:50%;background:#7b90b3}
+.flap .leaf{position:absolute;left:0;width:100%;height:50%;overflow:hidden;background:var(--paper);
+ backface-visibility:hidden}
+.flap .upper{top:0;transform-origin:50% 100%;border-radius:.14em .14em .023em .023em}
+.flap .lower{bottom:0;transform-origin:50% 0;border-radius:.023em .023em .14em .14em}
+.flap .face{display:grid;place-items:center;position:absolute;left:0;width:100%;height:200%}
+.flap .upper .face{top:0}
+.flap .lower .face{bottom:0}
+.flap .shade,.flap::after{content:"";position:absolute;inset:0;background:#20396a;opacity:0}
+.flap::after{top:calc(50% - .5px);height:1px;background:white;opacity:.48;transform:translateZ(.01px)}
+</style>
+
+
+</head>
+<body>
+<div class="demo number-sample">
+  <button class="surface" type="button">
+    <span class="number-art" aria-hidden="true"></span>
+  </button>
+</div>
+<script>// const clock = timeFlip(element)
+// Times are seconds. Each .to(1) / .to(0) changes only the affected digits.
+function timeFlip(host,options=timeFlip.defaults){
+ return numberStage(host,options,()=>{
+  const parts=n=>[Math.floor(n/60),n%60].map(v=>String(v).padStart(2,'0')).join(':')
+  const before=parts(options.from),after=parts(options.to)
+  host.dataset.start=before
+  host.dataset.end=after
+  const row=numberPart(host,'flips')
+  const changing=[]
+  function face(parent,kind,text){
+   const part=numberPart(parent,'leaf '+kind)
+   numberPart(part,'face',text)
+   return part
+  }
+  for(let i=0;i<5;i++){
+   if(i===2){numberPart(row,'colon');continue}
+   const slot=numberPart(row,i>2?'flap seconds':'flap')
+   face(slot,'upper',after[i])
+   face(slot,'lower',before[i])
+   if(before[i]===after[i])continue
+   const top=face(slot,'upper fold',before[i])
+   const bottom=face(slot,'lower fold',after[i])
+   changing.push({top,bottom,front:numberPart(top,'shade'),back:numberPart(bottom,'shade')})
+  }
+  return p=>{
+   changing.forEach((leaf,i)=>{
+    const delay=(changing.length-1-i)*.065
+    const phase=interval(p,delay,1-i*.065)
+    const a=Math.min(1,phase*2),b=Math.min(1,2-2*phase)
+    if(a!==leaf.a){
+     leaf.a=a
+     leaf.top.style.transform='rotateX('+(-90*a)+'deg)'
+     leaf.front.style.opacity=a*.16
+    }
+    if(b!==leaf.b){
+     leaf.b=b
+     leaf.bottom.style.transform='rotateX('+(90*b)+'deg)'
+     leaf.back.style.opacity=b*.16
+    }
+   })
+  }
+ })
+}
+
+// Each animation accepts any sized host. Set a destination with .to(0) or .to(1).
+// After changing the options call .refresh(). Remove observers with .destroy().
+function numberStage(host,options,build,initial=0){
+ host.classList.add('number-art')
+ let goal=initial,position=initial,paint,signature
+ function refresh(){
+  const key=JSON.stringify([options.from,options.to,options.value,options.target])
+  if(key!==signature){
+   signature=key
+   host.replaceChildren()
+   paint=build()
+   paint(position)
+  }
+  if(!options.enabled)driver?.stop()
+ }
+ let driver
+ refresh()
+ driver=layoutDriver(host,[initial],([p])=>{position=p;paint(p)},options,{damped:true,followRate:26})
+ function to(p,mode){
+  if(!Number.isFinite(p))return
+  goal=clamp01(p)
+  driver.move([goal],mode)
+ }
+ return {to,refresh,get goal(){return goal},get position(){return position},
+  destroy(){driver.destroy();host.replaceChildren();host.classList.remove('number-art')}}
+}
+function numberPart(parent,name,text){
+ const part=document.createElement('span')
+ part.className=name
+ if(text!=null)part.textContent=text
+ parent.append(part)
+ return part
+}
+function clamp01(p){return Math.max(0,Math.min(1,p))}
+function interval(p,a,b){return clamp01((p-a)/(b-a))}
+function glide(p){return p*p*(3-2*p)}
+
+// Tween a small set of layout coordinates together. Interruptions start
+// from the last painted values, including a reversal during a release.
+function layoutDriver(host,initial,paint,options,{damped=false,reference,followRate=12,independent=false}={}){
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+ // Each tween has fixed dimensions. Reuse the buffers, including on reversal.
+ const current=initial.slice(),origin=initial.slice(),guide=initial.slice()
+ // A second checkbox, loader, or reaction has its own start time.
+ const since=independent?initial.map(()=>0):null
+ const spans=independent?initial.map(()=>0):null
+ let target=initial,frame=0,start=0,length=0,ease,easing,following=false,last=0
+ let width=0,height=0,itemWidth=0,itemHeight=0
+ function draw(){if(width&&height)paint(current,width,height,itemWidth,itemHeight)}
+ function measure(){
+  // Read untransformed geometry together, only when the layout changes.
+  const w=host.clientWidth,h=host.clientHeight
+  // A hidden category has no box. Retain the last useful measurement.
+  if(!w||!h){if(frame)stop();return}
+  const iw=reference?.offsetWidth||0,ih=reference?.offsetHeight||0
+  if(width===w&&height===h&&itemWidth===iw&&itemHeight===ih)return
+  width=w;height=h;itemWidth=iw;itemHeight=ih
+  draw()
+ }
+ function curve(value){
+  if(value==='linear')return t=>t
+  const [a,b,c,d]=value.slice(13,-1).split(',').map(Number)
+  const cubic=(t,x,y)=>3*t*(1-t)*((1-t)*x+t*y)+t*t*t
+  return x=>{
+   let low=0,high=1
+   for(let i=0;i<14;i++){
+    const t=(low+high)/2
+    if(cubic(t,a,c)<x)low=t
+    else high=t
+   }
+   return cubic((low+high)/2,b,d)
+  }
+ }
+ function stop(){
+  cancelAnimationFrame(frame)
+  frame=0
+  for(let i=0;i<current.length;i++)current[i]=target[i]
+  draw()
+ }
+ // Follow with critical damping. Cap the lead on long sweeps so a single
+ // frame cannot flash through the entire strip. Keep velocity on retarget.
+ function follow(dt){
+  const step=damped?Math.min(dt,48)*followRate*options.speed/options.duration:dt/32
+  const decay=Math.exp(-step)
+  let settled=true
+  for(let i=0;i<current.length;i++){
+   const end=target[i]
+   if(damped){
+    const goal=guide[i]+Math.max(-.8,Math.min(.8,end-guide[i]))
+    const distance=guide[i]-goal
+    guide[i]=goal+distance*decay
+    current[i]=goal+(current[i]-goal+distance*step)*decay
+   }else current[i]=end+(current[i]-end)*decay
+   if(Math.abs(end-current[i])>=.0005||(damped&&Math.abs(end-guide[i])>=.0005))settled=false
+  }
+  return settled
+ }
+ function tick(time){
+  if(reduce.matches||!options.enabled)return stop()
+  if(following){
+   const settled=follow(Math.max(1,time-last))
+   last=time
+   if(settled)return stop()
+  }else if(independent){
+   let settled=true
+   for(let i=0;i<current.length;i++){
+    if(current[i]===target[i])continue
+    const k=spans[i]>0?(time-since[i])/spans[i]:1
+    if(k>=1){current[i]=target[i];continue}
+    current[i]=origin[i]+(target[i]-origin[i])*ease(Math.max(0,k))
+    settled=false
+   }
+   if(settled)return stop()
+  }else{
+   const progress=Math.max(0,(time-start)/length)
+   if(progress>=1)return stop()
+   const p=ease(progress)
+   for(let i=0;i<current.length;i++)current[i]=origin[i]+(target[i]-origin[i])*p
+  }
+  draw()
+  frame=requestAnimationFrame(tick)
+ }
+ function move(next,mode='move'){
+  const instant=mode==='instant'||reduce.matches||!options.enabled
+  if((!instant||!frame)&&next.every((n,i)=>n===target[i]))return
+  if(instant){target=next;stop();return}
+  if(independent){
+   const now=performance.now()
+   for(let i=0;i<current.length;i++){
+    if(target[i]===next[i])continue
+    origin[i]=current[i]
+    since[i]=now
+    spans[i]=options.duration/options.speed*Math.max(.25,Math.sqrt(Math.abs(next[i]-current[i])))
+   }
+  }
+  target=next
+  if(mode==='track'&&(!following||!frame)){
+   last=performance.now()-(damped?0:12)
+   if(damped)for(let i=0;i<current.length;i++)guide[i]=current[i]
+  }
+  following=mode==='track'
+  if(!following){
+   if(!independent)for(let i=0;i<current.length;i++)origin[i]=current[i]
+   length=options.duration/options.speed
+   if(easing!==options.easing){
+    easing=options.easing
+    ease=curve(easing)
+   }
+   start=performance.now()
+  }
+  if(!frame)frame=requestAnimationFrame(tick)
+ }
+ const observer=new ResizeObserver(measure)
+ observer.observe(host)
+ if(reference)observer.observe(reference,{box:'border-box'})
+ reduce.addEventListener('change',stop)
+ measure()
+ return {move,stop,measure,get running(){return !!frame},destroy(){
+  cancelAnimationFrame(frame)
+  observer.disconnect()
+  reduce.removeEventListener('change',stop)
+ }}
+}
+
+timeFlip.defaults = {
+  "enabled": true,
+  "duration": 820,
+  "speed": 1,
+  "easing": "cubic-bezier(.36,.04,.23,1)",
+  "from": 779,
+  "to": 780
+}
+</script>
+<script>const scene=document.querySelector('.demo')
+const surface=scene.querySelector('.surface')
+const host=scene.querySelector('.number-art')
+const settings=timeFlip.defaults
+const motion=timeFlip(host)
+
+// These hooks are optional. A standalone example waits for user input.
+// The offline example also respects the motion switch for CSS feedback.
+if(!settings.enabled)scene.setAttribute('data-motion-off','')
+let cue, seen, dequeue, touched=false
+function stopCue(){
+  if(touched)return
+  touched=true
+  dequeue?.()
+  clearTimeout(cue)
+  seen?.disconnect()
+}
+function startLayoutPreview(delay,schedule){
+  if(touched||!settings.enabled||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+  function play(){
+    if(touched||document.hidden||!settings.enabled||matchMedia('(prefers-reduced-motion: reduce)').matches)return 0
+    // Leave an informative resting frame while the page is scrolling or
+    // other demos have priority. Prepare only the demo about to play.
+    if(typeof preparePreview==='function')preparePreview()
+    stopCue()
+    demonstrate()
+    const stagger=(settings.delay||0)*Math.max(0,scene.querySelectorAll('.piece').length-1)
+    return (settings.duration+stagger)/settings.speed
+  }
+  seen=new IntersectionObserver(([entry])=>{
+    clearTimeout(cue)
+    dequeue?.()
+    if(entry.intersectionRatio<.48 || touched)return
+    cue=setTimeout(()=>{
+      if(schedule)dequeue=schedule(play)
+      else play()
+    },delay)
+  },{threshold:.48})
+  seen.observe(scene)
+}
+// The catalog calls this as a card leaves view or goes behind the dialog.
+function previewSnapshot(){return touched?layoutState():null}
+function settlePreview(){
+ if(!touched)return
+ restoreScene(layoutState())
+}
+function replayLayout(){stopCue();demonstrate()}
+function restoreLayout(state){
+  stopCue()
+  if(state!=null) restoreScene(state)
+}
+scene.addEventListener('pointerdown',stopCue)
+scene.addEventListener('focusin',stopCue)
+// A catalog frame can restore a selection as soon as the example is
+// mounted. Waiting for the last image risks a flash of the default view.
+if(window.frameElement?.hasAttribute('data-motion')){
+ queueMicrotask(()=>window.frameElement?.dispatchEvent(new Event('sl-motion-ready')))
+}
+
+// Listen on the stable hit area, never on individual moving letters.
+// Touch, pen and keyboard activation stay native to the button.
+function bindTextHover(element,activate,enter,leave){
+ let hovering=false,lastPointer=''
+ element.addEventListener('pointerdown',e=>{lastPointer=e.pointerType})
+ element.addEventListener('click',e=>{
+  if(!e.detail||(e.pointerType||lastPointer)!=='mouse')activate()
+ })
+ if(!enter)return
+ // An automatic catalog cue must not compete with a hover.
+ stopCue()
+ function begin(e){
+  if(e.pointerType!=='mouse'||e.buttons||hovering)return
+  hovering=true
+  enter()
+ }
+ function end(e){
+  if(!hovering||(e.pointerType&&e.pointerType!=='mouse'))return
+  hovering=false
+  leave?.()
+ }
+ element.addEventListener('pointerenter',begin)
+ element.addEventListener('pointermove',begin)
+ element.addEventListener('pointerleave',end)
+ element.addEventListener('pointercancel',end)
+ window.addEventListener('blur',end)
+}
+
+let resting=0
+function show(p,mode){
+ motion.to(p,mode)
+ surface.ariaLabel='Switch value. '+host.dataset[p?'end':'start']
+ surface.ariaPressed=String(!!p)
+}
+function setTarget(edited){
+ motion.refresh()
+ if(edited==='from'||edited==='to'||edited==='value')restoreScene(Number(edited==='to'))
+ else surface.ariaLabel='Switch value. '+host.dataset[motion.goal?'end':'start']
+}
+function layoutState(){return resting}
+function restoreScene(p){resting=p;show(p,'instant')}
+function demonstrate(){resting=1-motion.goal;show(resting)}
+bindTextHover(surface,demonstrate,()=>show(1-resting),()=>show(resting))
+restoreScene(0)
+</script></body>
+</html>
