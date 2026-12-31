@@ -1,5 +1,19 @@
 // One lifetime per visible section. The document, location and browser
 // history are shared. Each visit owns its controls, timers and observers.
+// A layout read after appending each card forces a synchronous reflow.
+// Share the layout viewport for the current render, including orientation
+// changes, and leave the visual viewport (pinch zoom) to the browser.
+export const viewport={width:0,height:0}
+if(typeof window!=='undefined'){
+  function measure(){
+    viewport.width=window.innerWidth
+    viewport.height=window.innerHeight
+  }
+  measure()
+  window.addEventListener('resize',measure,{capture:true,passive:true})
+  window.addEventListener('pageshow',event=>{if(event.persisted)measure()})
+}
+
 class Visit {
   constructor(from,restoring){
     this.from=from

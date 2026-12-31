@@ -1,9 +1,9 @@
-import {beginVisit} from './visit.mjs'
+import {beginVisit,viewport} from './visit.mjs'
 
 // A full server document still works at every URL. Inside the library
 // Firefox can keep the current surface, font and JS realm for the whole trip.
 const route=/^\/(?:(?:catalog|motion|(?:ru\/)?docs(?:\/articles(?:\/[a-z0-9-]+)?)?)\/)?(?:index\.html)?$/
-const entry=/^\/(?:catalog-(?:page|fast)|motion\/section|articles\/(?:docs-enhancement|runtime)|kit\/home-[a-f0-9]+)\.mjs$/
+const entry=/^\/(?:catalog-(?:page|fast)|motion\/(?:section|fast)|articles\/(?:docs-enhancement|runtime)|kit\/home-[a-f0-9]+)\.mjs$/
 const key=url=>url.pathname.replace(/\/index\.html$/,'/').replace(/^\/ru\/docs\//,'/docs/')
 const root=document.documentElement
 const cache=new Map()
@@ -79,6 +79,7 @@ async function prepare(url){
   // static module graph here so touch navigation avoids serial round trips.
   if(url.pathname==='/catalog/'||url.pathname==='/motion/'){
     for(const hint of doc.head.querySelectorAll('link[rel="modulepreload"]')){
+      if(hint.media&&!matchMedia(hint.media).matches)continue
       const target=new URL(hint.getAttribute('href'),url)
       if(target.origin!==location.origin||target.href===src.href||hinted.has(target.href))continue
       const link=document.createElement('link')
@@ -110,6 +111,7 @@ async function prepare(url){
 // Estimate only the fetch budget while the incoming page is detached.
 // Each mounted gallery measures the actual first screen before drawing.
 function viewportSlots(){
+  const {width:innerWidth,height:innerHeight}=viewport
   const columns=innerWidth<=680?1:innerWidth<=1150?2:3
   return {
     catalog:columns*Math.max(1,Math.ceil((innerHeight-204)/228)),
@@ -258,6 +260,7 @@ export async function openSection(target,restoring=false,focusRail=false){
     view.fresh=null
     const depart=keepLanding(url,restoring)
     if(!restoring)remember()
+    const atTop=!scrollY&&!scrollX
     document.dispatchEvent(new Event('sl-view-leave'))
     const next=beginVisit(prev,restoring)
     if(!restoring)history.pushState({slY:0},'',url)
@@ -266,7 +269,7 @@ export async function openSection(target,restoring=false,focusRail=false){
     applyDocument(doc,body,group,url)
     depart?.()
     if(restoring)root.dataset.restored=''
-    scrollTo({top:0,left:0,behavior:'instant'})
+    if(!atTop)scrollTo({top:0,left:0,behavior:'instant'})
     next.logo=logo
     const setup=mount(next)
     if(restoring&&Number.isFinite(top))scrollTo({top,behavior:'instant'})
@@ -294,15 +297,16 @@ history.scrollRestoration='manual'
 // Warm only the single primary landing action. Search, secondary
 // destinations and article demos are fetched on explicit interest.
 if(location.pathname==='/'&&!navigator.connection?.saveData){
-  document.addEventListener('DOMContentLoaded',()=>{
-    const warm=()=>{
-      if(document.hidden||preparing||location.pathname!=='/')return
-      const link=document.querySelector('.actions .components-link')
-      if(link)prepared(new URL(link.href)).catch(()=>{})
-    }
-    if(window.requestIdleCallback)requestIdleCallback(warm,{timeout:1400})
-    else setTimeout(warm,500)
-  },{once:true})
+  const warm=()=>{
+    if(document.hidden||preparing||location.pathname!=='/')return
+    const link=document.querySelector('.actions .components-link')
+    if(link)prepared(new URL(link.href)).catch(()=>{})
+  }
+  // On touch there is no pointer hover before the primary action.
+  // A deferred script already has the parsed link at this point.
+  if(matchMedia('(pointer:coarse)').matches&&!/2g|3g/.test(navigator.connection?.effectiveType))warm()
+  else if(window.requestIdleCallback)requestIdleCallback(warm,{timeout:1400})
+  else setTimeout(warm,500)
 }
 // Phones have no hover lead time. Prime the adjacent view once, only
 // after the visible gallery can be used and only on an unrestricted link.
@@ -317,7 +321,7 @@ function adjacent(){
   spare=setTimeout(()=>{
     if(document.hidden||preparing||location.pathname!==here||scrollY>0||cache.has('/motion/'))return
     prepared(new URL('/motion/',location.href)).catch(()=>{})
-  },160)
+  },60)
 }
 addEventListener('load',adjacent,{once:true})
 document.addEventListener('sl-view-ready',adjacent)

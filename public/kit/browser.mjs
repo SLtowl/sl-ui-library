@@ -230,7 +230,9 @@ export function createBrowser(categories,entries,section){
     if(entry)entry.tabIndex=0
     // Finish replacing the grid before reading the rail's new dimensions.
     cancelAnimationFrame(alignment)
-    alignment=requestAnimationFrame(()=>{hint.place();align(slide)})
+    // A newly mounted rail starts at its first icon. The observer will
+    // measure it after layout, without an extra pre-paint forced layout.
+    if(slide||slot>0)alignment=requestAnimationFrame(()=>{hint.place();align(slide)})
   }
   const resize=visit.watch(new ResizeObserver(()=>{align(false);hint.place()}))
   resize.observe(dockScroll)

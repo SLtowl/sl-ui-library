@@ -1,4 +1,4 @@
-import {visit} from './visit.mjs'
+import {visit,viewport} from './visit.mjs'
 // Motion has a still and a live layer in the same slot. Drawing a still,
 // starting a document and responding to a real gesture have different costs.
 // Only speculative documents go through this queue.
@@ -9,8 +9,9 @@ export function createMotionQueue({
   // Layout already has a live Radial scene and the open poses of its
   // neighbours in the HTML. None of these poses has an intro to play.
   // A timer alone merely moves the first-scroll hitch to a later gesture.
-  let firstView=!!document.querySelector('#motions iframe[data-motion]')&&!scrollY
-  let lastY=scrollY,lastScroll=-Infinity,lastSwitch=-Infinity
+  const restored=visit.restoring||document.documentElement.hasAttribute('data-restored')
+  let firstView=!restored&&!!document.querySelector('#motions iframe[data-motion]')
+  let lastY=restored?scrollY:0,lastScroll=-Infinity,lastSwitch=-Infinity
   let frame=0,alarm=0,previous=0,starting,lastCue=-Infinity,hover=0
   let after=performance.now()+740
   const scrolling=period=>performance.now()-lastScroll<period
@@ -57,7 +58,7 @@ export function createMotionQueue({
   function scheduleStills(){
     clearTimeout(stillTimer)
     const net=navigator.connection
-    if(innerWidth>680||document.hidden||net?.saveData||/2g|3g/.test(net?.effectiveType))return
+    if(viewport.width>680||document.hidden||net?.saveData||/2g|3g/.test(net?.effectiveType))return
     stillTimer=setTimeout(()=>{
       const list=document.querySelectorAll('#motions .card:not([hidden]) img.motion-poster[loading="lazy"]')
       let i=0
@@ -194,7 +195,7 @@ export function createMotionQueue({
       ahead.unobserve(target)
       warmCard(target)
     }
-  },{rootMargin:innerWidth<=680?'780px 0px':'1850px 0px'})
+  },{rootMargin:viewport.width<=680?'780px 0px':'1850px 0px'})
   const visiblePart=.5
   const windowed=new IntersectionObserver(entries=>{
     for(const {target:card,isIntersecting,intersectionRatio} of entries){

@@ -1,4 +1,4 @@
-import {initialEntry} from '/kit/cde9d5f96f5c608158b5/visit.mjs'
+import {initialEntry,viewport} from '/kit/cde9d5f96f5c608158b5/visit.mjs'
 import {createBrowser,revealCategory,createMotionMemory} from '/kit/cde9d5f96f5c608158b5/browser.mjs';
 import {showDialog,hideDialog} from '/kit/cde9d5f96f5c608158b5/browser.mjs';
 import {createStudio} from './studio.mjs'
@@ -420,7 +420,7 @@ activeDock=state.cat
  }
  const matches=matchingMotions(state.cat,query)
  const next=new Set(matches),n=matches.length
- const columns=innerWidth>1150?3:innerWidth>680?2:1
+ const columns=viewport.width>1150?3:viewport.width>680?2:1
  // Rescue returning frames BEFORE adding the outgoing category to the
  // bounded cache. Otherwise eviction depends on the order of the sections.
  for(const c of next)if(!displayed.has(c))unpark(cards.get(c.id))

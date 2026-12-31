@@ -178,6 +178,16 @@ if(page&&(page.y>0||location.hash||page.sheet||page.articleCode||page.agent&&pag
     }
     place()
     openSheet()
+    // The lightweight catalog can paint before its optional source viewer
+    // or search index is ready. Restore a deferred tab only on this visit.
+    if(location.pathname==='/catalog/'&&!$('#sheet[open]')&&
+        (page.sheet||!$('#main .card'))){
+      document.addEventListener('sl-catalog-ready',()=>{
+        place()
+        openSheet()
+        if(!page.sheet)document.fonts.ready.then(()=>{place();finish()})
+      },{once:true,signal})
+    }
     timer=setTimeout(finish,2400)
     const main=$('#reading')||$('#main')||$('main')
     if(main){
@@ -191,7 +201,9 @@ if(page&&(page.y>0||location.hash||page.sheet||page.articleCode||page.agent&&pag
       place()
       // End the layout guard promptly. A lazy source load may still be in flight.
       delete root.dataset.resuming
-      if(!page.sheet)document.fonts.ready.then(()=>{place();finish()})
+      if(!page.sheet&&(location.pathname!=='/catalog/'||$('#main .card'))){
+        document.fonts.ready.then(()=>{place();finish()})
+      }
     })
   },{once:true,signal})
   addEventListener('pagehide',finish,{once:true,signal})

@@ -2,7 +2,7 @@ import {mountReviewHeader} from '/site-shell/motion-shell.mjs'
 import {categories,examples,posters} from '/motion/library.mjs'
 import {openPage} from './entry.mjs'
 
-import {initialEntry} from './visit.mjs'
+import {initialEntry,viewport} from './visit.mjs'
 
 export function startMotion(visit){
   if(visit.connectMotion)return visit.connectMotion
@@ -93,7 +93,7 @@ export function fillMotionCard(card,item,eager){
     img.decoding='async'
     if(!eager){
       img.fetchPriority='low'
-      if(innerWidth<=680)img.loading='lazy'
+      if(viewport.width<=680)img.loading='lazy'
     }
     img.src='/motion/'+src
     stage.append(img)

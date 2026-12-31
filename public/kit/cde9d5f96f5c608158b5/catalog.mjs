@@ -1,4 +1,4 @@
-import {visit,visibleCount} from './visit.mjs'
+import {visit,visibleCount,viewport} from './visit.mjs'
 import {createBrowser,revealCategory} from './browser.mjs'
 import {isSample,paintStage,prepareScenes} from './finish.mjs'
 
@@ -34,8 +34,8 @@ export function previewQueue(wakeCard){
   const pending=new Map()
   // A finger can move several rows during a mobile round trip. Start the
   // next screen of controls early, with one speculative mount per frame.
-  const phone=innerWidth<=680
-  const margin=phone&&!navigator.connection?.saveData?Math.min(750,Math.round(innerHeight*.82)):120
+  const phone=viewport.width<=680
+  const margin=phone&&!navigator.connection?.saveData?Math.min(750,Math.round(viewport.height*.82)):120
   let frame=0,settle=0,lastY=0,lastTime=0
   function schedule(){
     if(!frame&&!settle&&pending.size)frame=requestAnimationFrame(drain)
@@ -248,7 +248,9 @@ export function createCatalog({components,categories,sizes,makeCard,previewsInVi
     if(!retained)main.replaceChildren(section)
     const prime=initial&&glass&&!params.size&&!document.documentElement.hasAttribute('data-restored')
     initial=false
-    const eager=prime?visibleCount(track.children):0
+    // The first three Glass buttons form the first phone screen. The
+    // observer picks up the partial row and taller screens after paint.
+    const eager=!prime?0:viewport.width<=680?Math.min(3,Math.ceil(viewport.height/260)):visibleCount(track.children)
     let i=0
     for(const card of track.children){
       previewsInView.observe(card,prime&&i<eager)
