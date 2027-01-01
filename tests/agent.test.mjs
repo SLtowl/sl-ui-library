@@ -24,6 +24,7 @@ test('discovery, reserved categories and invalid input',async()=>{
  assert.deepEqual(list.components.map(c=>c.id).sort(),pluginComponents.map(c=>c.id).sort());
  for(const category of categories)assert.equal((await run(['list',category.id])).components.length,pluginComponents.filter(c=>c.category===category.id).length);
  assert.deepEqual((await run(['search','glass'])).components.filter(c=>c.id.startsWith('glass-')).map(c=>c.id).sort(),glass.map(c=>c.id).sort());
+ assert.ok((await run(['search','PAIR','buttons'])).components.some(c=>c.id==='matte-save-cancel'));
  assert.ok((await run(['search','calendar'])).components.some(c=>c.id==='matte-calendar-display'));
  assert.ok((await run(['search','reconnect'])).components.some(c=>c.id==='matte-connection-feedback'));
  assert.ok((await run(['search','dialog'])).components.some(c=>c.id==='matte-modal-overlay'));
