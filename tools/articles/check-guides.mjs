@@ -41,7 +41,7 @@ for(const width of [1440,360]){
    if(id==='progress-count')assert.equal(await hot.getAttribute('aria-valuenow'),'100')
    else assert.notEqual((await scene.innerHTML())===initial,true,'inert effect')
    await p.locator('[data-tab=code]').click()
-   await p.locator('#code-panel [data-copy]').click()
+   await p.locator('#code-panel [data-copy]:visible').click()
    await p.waitForFunction(()=>window.mockText?.includes('motion.js'))
    assert.ok(await p.locator('#code-panel a[download]').getAttribute('href')==='/motion/'+id+'.zip')
    const res=await p.request.get(base+'/motion/'+id+'.zip')
@@ -56,7 +56,7 @@ for(const width of [1440,360]){
    assert.ok(await p.evaluate(()=>!!window.mockText),'translation reloaded')
    assert.equal(new URL(p.url()).pathname,(ru?'':'/ru')+path)
    await p.evaluate(()=>{window.mockDeny=true})
-   await p.locator('#example [data-copy]').click()
+   await p.locator('#example [data-copy]:visible').click()
    await p.waitForSelector('#example [data-state=fail]')
    console.log('OK',width,id)
   }catch(e){console.log('FAIL',width,id,e.message.slice(0,180));issues.push([width,id,e.message.slice(0,310)])}

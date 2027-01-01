@@ -12,7 +12,7 @@ export function mountLanguageSwitcher(onCommit=()=>{}){
  const key=pageKey(location.href);let request=0,pending,finish=()=>{};
  // The linked range writes its current value into an output text node.
  // Translating that text would reset only the readout to the sample's 42.
- const skipped='[data-lui-slot],.typed,.ghost,.tab-plate,.language-plate,.palette-host,#note,#copyText,sl-preview,[data-glass-component],[data-linked-output]';
+ const skipped='[data-lui-slot],.typed,.ghost,.tab-plate,.language-plate,.palette-host,#note,#copyText,sl-preview,[data-glass-component],[data-linked-output],[data-motion-file]';
  const literal='pre,code,blockquote,#copyText,#note,#download-zip';
  function plan(live,remote,texts,attributes){
   if(live.nodeType!==remote.nodeType)throw Error('Translation structure differs');

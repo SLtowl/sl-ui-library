@@ -1,6 +1,9 @@
 // Extend the checked-in 1.4 release documents. Do not regenerate the older shell.
+import {fileTabs} from './motion-code.mjs'
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
 import {join,dirname} from 'node:path'
+import {extend,unannotated} from './extend-guides.mjs'
+import {collection} from './animation-collection.mjs'
 import {guides} from './motion-guides.mjs'
 import {actions} from './motion-actions.mjs'
 const items=[...guides,...actions]
@@ -61,7 +64,7 @@ for(const lang of ['en','ru']){
  list=replace(list,/<div class="article-list index-list">/,x=>x+items.map(g=>cards.get(g.slug)).join(''))
  save(listFile,list)
  const more='<p data-motion-link>'+(ru?'Хочешь привязать волну к курсору? Разбери <a href="'+url+items[0].slug+'/">эффект волны от точки нажатия</a> и сравни его с другими примерами в <a href="/motion/">Motion</a>.':'To start a wave under the pointer, try the <a href="'+url+items[0].slug+'/">button ripple example</a> and compare it with other effects in <a href="/motion/">Motion</a>.')+'</p>'
- const shell=replace(read(sourceFile).replace(/<p data-motion-link>.*?<\/p>/,''),/<\/section><section id="sources"/,x=>more+x)
+ const shell=replace(unannotated(read(sourceFile)).replace(/<p data-motion-link>.*?<\/p>/,''),/<\/section><section id="sources"/,x=>more+x)
  save(sourceFile,shell)
  const copy=shell.match(/<button class="term-action copy docs-copy"[\s\S]*?<\/button>/)[0]
  const panel=(content,file)=>'<div class="code-example"><div class="code-bar"><span>'+file+'</span>'+copy+'</div><pre tabindex="0"><code>'+esc(content.trim())+'</code></pre></div>'
@@ -75,7 +78,7 @@ for(const lang of ['en','ru']){
   s=replace(s,/(<a href="#demo"[^>]*>[^<]*<\/a>)[\s\S]*?(?=<a class="rail-articles")/,(_,start)=>start+sections.map(([head],i)=>'<a href="#'+ids[i]+'">'+esc(head)+'</a>').join(''))
   const preview='<iframe title="'+name+'" src="/motion/'+g.id+'/index.html" width="640" height="400" style="display:block;border:0;width:100%;height:clamp(295px,102vw,400px)"></iframe><div class="snippet-intro" style="margin:16px 20px 20px"><p>'+esc(hint)+'</p><a href="'+link+'">'+name+'</a></div>'
   const setup=ru?'Распакуй архив и открой index.html рядом с motion.js, example.js, style.css и шрифтом. Ниже — разметка именно этого демо.':'Extract the ZIP and open index.html alongside motion.js, example.js, style.css and the font. This is the markup for the demo above.'
-  const code='<div class="component-code"><div class="snippet-intro"><p>'+setup+'</p><a download href="/motion/'+g.id+'.zip">'+(ru?'Скачать ZIP':'Download ZIP')+'</a></div>'+panel(read('motion/'+g.id+'/index.html'),'index.html')+'</div>'
+  const code='<div class="component-code"><div class="snippet-intro"><p>'+setup+'</p><a download href="/motion/'+g.id+'.zip">'+(ru?'Скачать ZIP':'Download ZIP')+'</a></div>'+fileTabs(g.id,panel(read('motion/'+g.id+'/index.html'),'index.html'),copy,lang)+'</div>'
   const body=sections.map(([head,...lines],i)=>'<section id="'+ids[i]+'"><h2>'+esc(head)+'</h2>'+lines.map(p=>'<p>'+esc(p)+'</p>').join('')+(i===2?panel('<!doctype html>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n'+g.code,'example.html'):'')+'</section>').join('')
   s=replace(s,/(<div id="preview-panel"[^>]*>)[\s\S]*?(<div id="code-panel"[^>]*>)[\s\S]*?(?=<section id="sources")/,(_,a,b)=>a+preview+'</div>'+b+code+'</div></div></section>'+body)
   s=replace(s,/(<section id="sources"[\s\S]*?<ul>)[\s\S]*?<\/ul>/,(_,head)=>head+'<li><a href="https://developer.mozilla.org/en-US/docs/'+g.reference[1]+'"><span class="source-publisher">MDN Web Docs</span><strong>'+esc(g.reference[0])+'</strong></a></li><li><a href="/motion/"><span class="source-publisher">SL UI Library</span><strong>Motion</strong></a></li></ul>')
@@ -83,11 +86,12 @@ for(const lang of ['en','ru']){
   save(base+g.slug+'/index.html',s)
  }
 }
+extend({read,save,esc,meta,replace})
 const mapFile='articles/sitemap.xml'
 let map=read(mapFile)
-for(const page of ['docs/articles/','ru/docs/articles/'])for(const {slug} of items){
+for(const page of ['docs/articles/','ru/docs/articles/'])for(const {slug} of [...items,{slug:collection}]){
  const line='<url><loc>https://sltowl.com/'+page+slug+'/</loc></url>'
  if(!map.includes(line))map=map.replace('</urlset>','  '+line+'\n</urlset>')
 }
 save(mapFile,map)
-console.log('Motion guides: '+items.length*2+' pages')
+console.log('Motion guides: '+(items.length+1)*2+' pages')

@@ -46,12 +46,29 @@ for(const button of document.querySelectorAll('[data-docs-copy]')){
   copyTimers.set(button,setTimeout(()=>{delete button.dataset.state;label.textContent=ru?'Копировать':'Copy';},1800));
  });
 }
-const demo=document.querySelector('[data-demo]');
-if(demo){
+for(const demo of document.querySelectorAll('[data-demo]')){
  const motion=demo.querySelector('[data-calm]');
  const selectTab=tabGroup(demo.querySelector('.demo-tabs'),'data-tab');
  const componentTabs=demo.querySelector('.component-tabs');
- const selectComponent=componentTabs&&tabGroup(componentTabs,'data-component-tab');
+ const selectComponent=componentTabs&&tabGroup(componentTabs,'data-component-tab',async button=>{
+  const panel=document.getElementById(button.getAttribute('aria-controls'));
+  const source=panel.querySelector('[data-motion-file]');
+  if(!source||source.dataset.loaded)return;
+  source.dataset.loaded='pending';
+  source.textContent=ru?'Загрузка…':'Loading…';
+  try{
+   const response=await fetch(source.dataset.motionFile,{signal:visit.signal});
+   if(!response.ok)throw Error('Unavailable');
+   const code=await response.text();
+   if(visit.signal.aborted)return;
+   source.textContent=code;
+   source.dataset.loaded='ready';
+   panel.querySelector('[data-docs-copy]').disabled=false;
+  }catch{
+   delete source.dataset.loaded;
+   source.textContent=ru?'Выбери файл ещё раз или скачай ZIP.':'Select this file again or download the ZIP.';
+  }
+ });
  const reset=()=>{
   selectTab(demo.querySelector('[data-tab=preview]'));
   selectComponent?.(componentTabs.querySelector('[data-component-tab]'));

@@ -36,6 +36,7 @@ for (const name of previewNames) allowed.add(`previews/${name}.js`);
 for (const name of productNames) allowed.add(`previews-product/${name}.js`);
 for(const file of libraryShellFiles)allowed.add('experiments/library-shell/'+file);
 for(const file of ['config.json','analytics-core.mjs','site-analytics.mjs','analytics.css','privacy.html'])allowed.add('analytics/'+file);
+allowed.add('f0c3b00889fd469999ac3e3c59ebf883.txt'); // Public IndexNow verification file
 allowed.add('downloads/sl-ui-library-plugin.zip');
 allowed.add('preview-runtime.js');
 for (const category of categories) allowed.add(`catalog-batches/${category.id}.js`);
@@ -68,7 +69,7 @@ for (const variant of components.flatMap(component => component.variants)) {
   for (const file of ['index.html', 'buttons.css', 'buttons.js', 'example.js', 'Component.jsx', 'NextClient.jsx', 'react-controller.mjs', 'react-font.mjs', 'react-example.jsx', 'next-page.jsx', 'framework-usage.md', 'framework.json', 'preview.js', 'overlays.js', 'genie.js', 'next.js', 'pin.js', 'menu-icons-v1.png', 'instrument-sans-variable.woff2', 'OFL.txt', 'LICENSE']) allowed.add(`packages/${variant}/${file}`);
 }
 for(const file of ['articles.css','docs.css','runtime.mjs','library-components.mjs','docs-enhancement.mjs','entry.js','language.mjs','source-receipts.json','sitemap.xml'])allowed.add('articles/'+file);
-const articleSlugs=['button-ripple-effect','like-button-animation','copy-button-feedback','animated-progress-ring','success-checkmark-animation','typography-sliders','removable-filter-chips','command-palette-search','pagination-controls','archive-confirmation-undo','button-states','animated-buttons','ai-ui-components','customize-ui-components','toggle-checkbox-button','password-inputs','file-upload-feedback','sliders-and-number-inputs','dropdown-menu-keyboard','tabs-and-page-navigation','numeric-input-validation','input-labels-placeholders','dialog-popover-focus','skeleton-empty-states','undo-status-feedback'];
+const articleSlugs=['ui-animation-examples','button-ripple-effect','like-button-animation','copy-button-feedback','animated-progress-ring','success-checkmark-animation','typography-sliders','removable-filter-chips','command-palette-search','pagination-controls','archive-confirmation-undo','button-states','animated-buttons','ai-ui-components','customize-ui-components','toggle-checkbox-button','password-inputs','file-upload-feedback','sliders-and-number-inputs','dropdown-menu-keyboard','tabs-and-page-navigation','numeric-input-validation','input-labels-placeholders','dialog-popover-focus','skeleton-empty-states','undo-status-feedback'];
 const articleDirectories=['docs/articles','ru/docs','ru/docs/articles',...articleSlugs.flatMap(slug=>['docs/articles/'+slug,'ru/docs/articles/'+slug])];
 const directories = new Set(['motion', 'cursors', 'references/cursors', 'catalog', 'docs', 'showcase', 'studio-motion', 'analytics/privacy']);
 for(const directory of articleDirectories)directories.add(directory);

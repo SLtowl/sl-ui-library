@@ -42,3 +42,34 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+
+  notify-indexnow:
+    needs: deploy
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /scripts/notify-indexnow.mjs
+            /public/articles/sitemap.xml
+            /public/docs/
+            /public/ru/docs/
+            /public/catalog/index.html
+            /public/motion/index.html
+            /public/f0c3b00889fd469999ac3e3c59ebf883.txt
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify live documents and notify IndexNow
+        continue-on-error: true
+        env:
+          BASE: ${{ github.event.before }}
+        run: |
+          git fetch --no-tags --depth=1 origin "$BASE"
+          node scripts/notify-indexnow.mjs "$BASE" --submit

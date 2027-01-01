@@ -7,7 +7,7 @@ const event=(type,input)=>eventProperties(type,input,{channel:'website',version:
 const paths=[...read('articles/sitemap.xml').matchAll(/<loc>https:\/\/sltowl\.com\/(.*?)<\/loc>/g)].map(m=>m[1])
 test('Static pages have unique descriptions and reciprocal article routes',()=>{
  const titles=new Set(),descs=new Set()
- assert.equal(new Set(paths).size,57)
+ assert.equal(new Set(paths).size,59)
  for(const path of paths){
   const html=read(path+'index.html')
   const title=html.match(/<title>(.+?)<\/title>/)?.[1]
@@ -21,6 +21,16 @@ test('Static pages have unique descriptions and reciprocal article routes',()=>{
    const target=prefix+'docs/articles/'+m[2]+'/'
    assert.ok(paths.includes(target)&&html.includes('hreflang="'+(prefix?'ru':'en')+'" href="https://sltowl.com/'+target+'"'),path)
    assert.ok(read(prefix+'docs/articles/index.html').includes('href="/'+target+'"'),path)
+  }
+  for(const marker of ['itemtype="https://schema.org/Article"','itemprop="headline"','itemprop="author"','itemprop="dateModified"','itemprop="description"']){
+   assert.equal(html.split(marker).length,2,path+' '+marker)
+  }
+  if(m[2]==='ui-animation-examples'){
+   assert.equal(html.split('<iframe ').length-1,15)
+   assert.equal(html.split('data-motion-file=').length-1,45)
+   assert.ok(html.includes('<table class="guide-choices">'))
+  }else{
+   assert.equal(html.split('<p data-guide-path>').length-1,1)
   }
   const view=event('$pageview',{page:'article',language:m[1]?'ru':'en',slug:m[2]})
   assert.equal(view.$current_url,'https://sltowl.com/'+path)
@@ -44,5 +54,20 @@ test('AI referral categories are fixed and omit conversation paths',()=>{
   const view=event('$pageview',{page:'motion',referrer:'https://'+host+'/private?q=secret'})
   assert.equal(view.traffic_source,source)
   assert.ok(!JSON.stringify(view).includes('private'))
+ }
+})
+
+test('Guide links resolve to a relevant page or a named animation',()=>{
+ for(const [name,count] of [['catalog',38],['motion',15]]){
+  const source=read(name+'/index.html')
+  const rules=[...source.matchAll(/#sheet\[data-id="([^"]+)"\] \.guide-hop\[data-for="([^"]+)"\]/g)]
+  assert.equal(rules.length,count)
+  for(const [,id,key] of rules){
+   const matches=[...source.matchAll(/<a href="\/([^"]+)" data-for="([^"]+)"/g)].filter(m=>m[2]===key)
+   assert.equal(matches.length,1,id)
+   const [target,fragment]=matches[0][1].split('#')
+   assert.ok(paths.includes(target))
+   if(fragment)assert.ok(read(target+'index.html').includes('id="'+fragment+'"'))
+  }
  }
 })

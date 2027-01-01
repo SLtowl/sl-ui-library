@@ -193,3 +193,26 @@ body[data-article-page] .reading-tools{justify-content:flex-end}
 @media(prefers-reduced-motion:reduce){
  .glass-demo-label span,.component-code .component-tabs button,.snippet-intro a{transition:none}
 }
+
+.docs article .guide-credit{display:block;margin:12px 0 18px;color:#53637a;font-size:14px;line-height:1.5}
+.docs article .guide-credit a{color:inherit;text-decoration:none}
+.docs article .guide-credit a:hover{text-decoration:underline}
+.docs article p:is([data-guide-path],[data-motion-link]) a{color:#164cbd;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.docs .study-group h3{font-size:clamp(21px,3vw,25px);line-height:1.25;letter-spacing:-.035em;margin:38px 0 12px;scroll-margin-top:130px}
+.docs .study-group h2+h3{margin-top:22px}
+.docs .study-group .article-demo{margin-top:20px}
+.docs .study-group iframe{display:block;border:0;width:100%;height:clamp(286px,91vw,398px)}
+.docs .study-group iframe+.snippet-intro{margin:8px 16px 16px;gap:8px;flex-direction:row;flex-wrap:wrap;justify-content:space-between}
+.docs .guide-choices{border-collapse:collapse;width:100%;table-layout:fixed;margin-top:18px;font-size:clamp(13px,2.2vw,16px);line-height:1.45}
+.docs .guide-choices :is(td,th){text-align:left;vertical-align:top;padding:14px 8px;border-bottom:1px solid #dfe4ef;overflow-wrap:anywhere}
+.docs .guide-choices th{font-weight:620}
+.docs .guide-choices thead{background:#f4f7ff}
+@media(max-width:425px){.docs .guide-choices :is(td,th){padding:10px 4px}.docs .study-group iframe+.snippet-intro a{font-size:13px;padding-inline:11px}}
+
+.docs .component-code .study-files{display:flex;flex-wrap:wrap;gap:2px;width:fit-content;max-width:100%}
+.docs .component-code .study-files button{font-size:13px;flex:0 0 auto;height:32px;padding-inline:11px}
+.docs .component-code .study-files~[role=tabpanel] pre{max-height:390px;overflow:auto}
+@media(max-width:580px){
+ .docs .component-code .study-files{display:grid;grid-template-columns:1fr 1fr;width:100%;border-radius:18px}
+ .docs .component-code .study-files button{min-width:0;padding-inline:4px}
+}

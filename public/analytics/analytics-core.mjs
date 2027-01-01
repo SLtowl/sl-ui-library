@@ -3,6 +3,7 @@ const allowedHosts = new Set(['https://eu.i.posthog.com','https://us.i.posthog.c
 const websiteEvents = new Set(['$pageview','plugin_zip_clicked','article_action']);
 const guides = new Set(
   [
+  'ui-animation-examples',
   "button-ripple-effect",
   "like-button-animation",
   "copy-button-feedback",
