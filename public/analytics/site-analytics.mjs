@@ -20,7 +20,9 @@ export async function mountAnalytics() {
   if(!production)return;
  }catch{return;}
  const client=createAnalytics({config,consent:true,userAgent:navigator.userAgent,privacySignal:()=>blocked()||previouslyDeclined()});
- let lastPage='',initial=true;
+ const tags=new URLSearchParams(location.search).getAll('utm_source');
+ let referral={referrer:document.referrer,sourceTag:tags.length===1?tags[0]:undefined};
+ let lastPage='';
  function current(){
   const path=location.pathname.replace(/^\/sl-ui-library(?=\/)/,'').replace(/index\.html$/,'');
   const match=/^\/(ru\/)?docs\/(articles\/([a-z0-9-]+\/)?)?$/.exec(path);
@@ -34,13 +36,14 @@ export async function mountAnalytics() {
   if(!view||blocked()||previouslyDeclined())return;
   const key=JSON.stringify(view);
   if(key===lastPage)return;
+  // A new view (including a language switch) starts an internal visit.
+  if(lastPage)referral={referrer:location.origin};
   lastPage=key;
-  void client.capture('$pageview',{...view,referrer:initial?document.referrer:location.origin});
-  initial=false;
+  void client.capture('$pageview',{...view,...referral});
  }
  function action(action){
   const view=current();
-  if(view?.page==='article')void client.capture('article_action',{...view,action});
+  if(view?.page==='article')void client.capture('article_action',{...view,action,...referral});
  }
  document.addEventListener('sl-view-ready',pageview);
  document.addEventListener('sl-languagechange',pageview);

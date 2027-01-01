@@ -63,13 +63,30 @@ export function trafficSource(referrer) {
   } catch { return 'other'; }
 }
 
+// Keep URL parameters local. Never let a tag overwrite a known referring site.
+const aiTags = new Map([
+  ['chatgpt.com','chatgpt'], ['chatgpt','chatgpt'],
+  ['perplexity.ai','perplexity'], ['perplexity','perplexity'],
+  ['claude.ai','claude'], ['claude','claude'],
+  ['gemini.google.com','gemini'], ['gemini','gemini'],
+  ['copilot.microsoft.com','copilot'], ['copilot','copilot']
+]);
+function attribution({referrer,sourceTag}) {
+  const source=trafficSource(referrer);
+  const tag=typeof sourceTag==='string' && aiTags.get(sourceTag.toLowerCase());
+  if (tag && (source==='direct'||source==='other')) {
+    return {traffic_source:tag,source_method:'utm'};
+  }
+  return {traffic_source:source,source_method:source==='direct'?'none':'referrer'};
+}
+
 export function eventProperties(event,input,{channel,componentIds,version,environment}) {
   if (!input || typeof input!=='object' || Array.isArray(input)) return null;
   if (channel==='website' ? !websiteEvents.has(event) : channel!=='plugin' || event!=='plugin_activated') return null;
   const properties = {channel,library_version:version,environment,$process_person_profile:false,$geoip_disable:true};
   if (event==='article_action') {
     if(!guides.has(input.slug)||!locales.has(input.language)||!articleActions.has(input.action))return null;
-    return {...properties,article_slug:input.slug,language:input.language,action:input.action};
+    return {...properties,article_slug:input.slug,language:input.language,action:input.action,...attribution(input)};
   }
   if (event==='$pageview') {
     const {page,language,slug}=input;
@@ -86,7 +103,7 @@ export function eventProperties(event,input,{channel,componentIds,version,enviro
         path+=slug+'/';
       }
     }
-    return {...properties,page,$current_url:canonicalURL+path,traffic_source:trafficSource(input.referrer)};
+    return {...properties,page,$current_url:canonicalURL+path,...attribution(input)};
   }
   if (event==='plugin_activated') {
     if (!['claude','codex','hermes','other'].includes(input.host)) return null;
