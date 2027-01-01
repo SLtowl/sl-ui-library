@@ -17,22 +17,51 @@ export async function mountAnalytics() {
   const response=await fetch(new URL('./config.json',import.meta.url),{credentials:'omit',signal:AbortSignal.timeout(5000)});
   if(!response.ok)return;config=await response.json();if(!configurationReady(config))return;
   const production=location.origin==='https://sltowl.com'||(location.origin==='https://sltowl.github.io'&&location.pathname.startsWith('/sl-ui-library/'));
-  if(!production)config={...config,environment:'qa'};
+  if(!production)return;
  }catch{return;}
  const client=createAnalytics({config,consent:true,userAgent:navigator.userAgent,privacySignal:()=>blocked()||previouslyDeclined()});
- let lastPage='';
- function pageview() {
-  const state=document.body.dataset.journey;
-  const page=state==='catalog'?'catalog':(!state||state==='hero')?'home':null;
-  if(!page||page===lastPage||blocked()||previouslyDeclined())return;
-  lastPage=page;void client.capture('$pageview',{page,referrer:document.referrer});
+ let lastPage='',initial=true;
+ function current(){
+  const path=location.pathname.replace(/^\/sl-ui-library(?=\/)/,'').replace(/index\.html$/,'');
+  const match=/^\/(ru\/)?docs\/(articles\/([a-z0-9-]+\/)?)?$/.exec(path);
+  if(match)return {page:match[3]?'article':match[2]?'articles':'docs',slug:match[3]?.slice(0,-1),language:match[1]?'ru':'en'};
+  if(path==='/motion/')return {page:'motion'};
+  if(path==='/catalog/'||path==='/'&&document.body.dataset.journey==='catalog')return {page:'catalog'};
+  if(path==='/')return {page:'home'};
  }
+ function pageview() {
+  const view=current();
+  if(!view||blocked()||previouslyDeclined())return;
+  const key=JSON.stringify(view);
+  if(key===lastPage)return;
+  lastPage=key;
+  void client.capture('$pageview',{...view,referrer:initial?document.referrer:location.origin});
+  initial=false;
+ }
+ function action(action){
+  const view=current();
+  if(view?.page==='article')void client.capture('article_action',{...view,action});
+ }
+ document.addEventListener('sl-view-ready',pageview);
+ document.addEventListener('sl-languagechange',pageview);
+ document.addEventListener('sl-article-copied',()=>action('copy_success'));
+ document.addEventListener('click',event=>{
+  if(event.target.closest?.('[data-tab="code"][aria-selected="false"]'))action('code_open');
+  const link=event.target.closest?.('a[href]');
+  if(!link||link.origin!==location.origin)return;
+  if(link.pathname==='/catalog/')action('to_catalog');
+  else if(link.pathname==='/motion/')action('to_motion');
+  else if(/^\/motion\/[a-z0-9-]+\.zip$/.test(link.pathname))action('motion_zip_click');
+ },true);
  window.addEventListener('storage',event=>{if(event.key===consentKey&&previouslyDeclined())client.setConsent(false);});
  document.addEventListener('click',event=>{
   const anchor=event.target.closest?.('a[href]');if(!anchor)return;
   try{const url=new URL(anchor.href);if(url.origin===location.origin&&url.pathname.endsWith('/downloads/sl-ui-library-plugin.zip'))void client.capture('plugin_zip_clicked');}catch{}
  });
- new MutationObserver(pageview).observe(document.body,{attributes:true,attributeFilter:['data-journey']});
+ const journey=new MutationObserver(pageview);
+ function observe(){journey.disconnect();journey.observe(document.body,{attributes:true,attributeFilter:['data-journey']});}
+ document.addEventListener('sl-view-ready',observe);
+ observe();
  pageview();
 }
 if(typeof document!=='undefined'&&window.top===window.self)void mountAnalytics().catch(()=>{});

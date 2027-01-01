@@ -23,6 +23,7 @@ const pluginComponents=[...components,...glassComponents];
 if(new Set(pluginComponents.map(component=>component.id)).size!==pluginComponents.length){
  throw new Error('Duplicate component ID in the plugin catalog.');
 }
+await import('./tools/articles/build-motion.mjs');
 await import('./build-previews.mjs');
 await import('./tools/split-previews.mjs');
 const {buildAnalytics}=await import('./build-analytics.mjs');

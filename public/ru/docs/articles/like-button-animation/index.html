@@ -1,0 +1,116 @@
+<!doctype html><html lang="ru"><head><meta name="color-scheme" content="only light"><style>
+html{color-scheme:only light;background:#fff}
+body,body .sheet{-webkit-user-select:none;user-select:none}
+input,textarea,[contenteditable]:not([contenteditable=false]),
+.card .foot b,#sheet-title,#sheet-code,.docs :is(pre,code){
+ -webkit-user-select:text;user-select:text
+}
+.card .foot b,#sheet-title{cursor:text}
+::selection{background:#dce4ed;color:#2e3b49;text-shadow:none}
+@media (hover:hover) and (pointer:fine) and (forced-colors:none){
+ :root{
+  --site-arrow-cursor:url("/kit/pointer-arrow.svg") 2 2,auto;
+  --site-action-cursor:url("/kit/pointer-action.svg") 2 2,pointer;
+  --site-pressed-cursor:url("/kit/pointer-press.svg") 2 2,pointer;
+  cursor:var(--site-arrow-cursor)
+ }
+
+ :root .art{cursor:var(--site-arrow-cursor)}
+ :root :where(a[href],button:not(:disabled),summary,[role=link],[role=button],[role=tab],[role=option],[role=checkbox],[role=switch],[role=radio],label[for],input:is([type=button],[type=submit],[type=checkbox],[type=radio],[type=color],[type=range]),.art .unit,.art .hit,.find .erase){cursor:var(--site-action-cursor)!important}
+ :root :is(textarea,input:is(:not([type]),[type=text],[type=search],[type=email],[type=url],[type=tel],[type=password],[type=number]),[contenteditable]:not([contenteditable=false]),#sheet-code,#sheet-title,.card .foot b,.docs pre,.docs code){cursor:text}
+ :root .art .control .hit{cursor:grab!important}
+ :root .art .control:is([data-dragging],:active) .hit{cursor:grabbing!important}
+ :root :is(:disabled,[aria-disabled=true]){cursor:not-allowed!important}
+ :root :is([aria-busy=true]:is(button,[role=button]),.example-button[aria-disabled=true]){cursor:progress!important}
+ @media (prefers-reduced-motion:no-preference){
+  :is(a[href],button:not(:disabled),summary,[role=link],[role=button],[role=tab],[role=option],[role=checkbox],[role=switch],[role=radio],label[for],input:is([type=button],[type=submit],[type=checkbox],[type=radio],[type=color],[type=range]),.art .unit,.art .hit,.find .erase):active{--site-action-cursor:var(--site-pressed-cursor)}
+ }
+}
+</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Анимация лайка на кнопке с сердцем и aria-pressed · SL UI Library</title><meta name="description" content="Попробуй Heart Sparks и собери кнопку лайка, которая хранит выбор, сразу реагирует на отмену и работает с клавиатуры."><link rel="canonical" href="https://sltowl.com/ru/docs/articles/like-button-animation/"><link rel="alternate" hreflang="en" href="https://sltowl.com/docs/articles/like-button-animation/"><link rel="alternate" hreflang="ru" href="https://sltowl.com/ru/docs/articles/like-button-animation/"><link rel="alternate" hreflang="x-default" href="https://sltowl.com/docs/articles/like-button-animation/"><link rel="icon" href="/favicon.svg?v=20261125" type="image/svg+xml"><meta property="og:type" content="article"><meta property="og:title" content="Анимация лайка на кнопке с сердцем и aria-pressed"><meta property="og:description" content="Попробуй Heart Sparks и собери кнопку лайка, которая хранит выбор, сразу реагирует на отмену и работает с клавиатуры."><meta property="og:url" content="https://sltowl.com/ru/docs/articles/like-button-animation/"><meta property="og:site_name" content="SL UI Library"><link rel="stylesheet" href="/site-shell/site.css"><link rel="stylesheet" href="/site-shell/tokens.css"><link rel="stylesheet" href="/articles/articles.css"><link rel="stylesheet" href="/site-shell/review-header.css" data-review-header><link rel="stylesheet" href="/kit/cde9d5f96f5c608158b5/interface.css"><link rel="stylesheet" href="/kit/cde9d5f96f5c608158b5/lui.css"><link rel="modulepreload" href="/kit/cde9d5f96f5c608158b5/timing.mjs"><link rel="modulepreload" href="/kit/cde9d5f96f5c608158b5/entry.mjs"><link rel="modulepreload" href="/kit/cde9d5f96f5c608158b5/lui.mjs"><link rel="modulepreload" href="/kit/cde9d5f96f5c608158b5/destinations.mjs"><script type="module" blocking="render" src="/kit/cde9d5f96f5c608158b5/position.mjs"></script><script type="module" src="/kit/cde9d5f96f5c608158b5/navigation.mjs"></script><link rel="stylesheet" href="/kit/cde9d5f96f5c608158b5/reading.css"><link rel="modulepreload" href="/kit/cde9d5f96f5c608158b5/header.mjs"><link rel="modulepreload" href="/site-shell/review-header.mjs"><link rel="modulepreload" href="/kit/cde9d5f96f5c608158b5/reading.mjs"><link rel="modulepreload" href="/kit/cde9d5f96f5c608158b5/reading-motion.mjs"><link rel="modulepreload" href="/articles/language.mjs"><link rel="modulepreload" href="/articles/runtime.mjs"><script type="module" blocking="render" data-kit-entrypoint src="/articles/runtime.mjs"></script><link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/instrument-sans-variable.woff2"><style data-kit-font>@font-face{font-family:"Instrument Sans";src:url("/assets/instrument-sans-variable.woff2") format("woff2");font-weight:400 700;font-display:swap}</style><script type="module" src="/kit/cde9d5f96f5c608158b5/pointer.mjs"></script><meta property="og:image" content="https://sltowl.com/assets/social-preview-v1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Анимация лайка на кнопке с сердцем и aria-pressed">
+<meta name="twitter:description" content="Попробуй Heart Sparks и собери кнопку лайка, которая хранит выбор, сразу реагирует на отмену и работает с клавиатуры.">
+<meta name="twitter:image" content="https://sltowl.com/assets/social-preview-v1.jpg">
+</head><body data-article-page><a class="skip-link" href="#reading">К содержимому</a><div class="docs" data-guide="article"><aside class="guide-rail"><button type="button" class="guide-menu" aria-controls="guide-outline" aria-expanded="false"><svg class="guide-icon icon-list" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></svg>На этой странице<svg class="guide-icon icon-down" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><nav class="toc" id="guide-outline" aria-label="На этой странице"><a class="rail-back" href="/ru/docs/"><svg class="guide-icon icon-back" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m6-6-6 6 6 6"/></svg>Документация</a><b>На этой странице</b><a href="#demo" aria-current="true">Попробуйте взаимодействие</a><a href="#meaning">Что останется после вспышки?</a><a href="#timing">Что делать со вторым нажатием?</a><a href="#example">Собери одну кнопку лайка</a><a href="#test">Если лайк нужно сохранить</a><a class="rail-articles" href="/ru/docs/articles/"><svg class="guide-icon icon-articles" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11q2 0 2 2v12a2 2 0 0 0 4 0V9h-4M5 4q-2 0-2 2v11a3 3 0 0 0 3 3h14M7 8h7m-7 4h7m-7 4h4"/></svg>Все статьи</a></nav><div class="guide-language"><button type="button" class="language-button" popovertarget="guide-languages" aria-controls="guide-languages" aria-expanded="false"><svg class="guide-icon icon-globe" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 0 1 19 0ZM2.5 12h19M12 2.5c-5.6 5.5-5.6 13.5 0 19 5.6-5.5 5.6-13.5 0-19Z"/></svg>Язык<svg class="guide-icon icon-down" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><nav class="language" id="guide-languages" popover="auto" aria-label="Язык статьи"><a href="/docs/articles/like-button-animation/" lang="en" hreflang="en" data-language="en" aria-label="Read in English">English<svg class="guide-icon icon-tick" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 10 18 20 6.5"/></svg></a><a href="/ru/docs/articles/like-button-animation/" lang="ru" hreflang="ru" data-language="ru" aria-label="Читать по-русски" aria-current="page">Русский<svg class="guide-icon icon-tick" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 10 18 20 6.5"/></svg></a></nav></div></aside><main id="reading" tabindex="-1"><article><a class="back-to-list" href="/ru/docs/articles/"><svg class="guide-icon icon-back" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m6-6-6 6 6 6"/></svg>Все статьи</a><h1>Как анимировать лайк</h1><p class="lead">Нажми на сердце, дождись, пока пропадут искры, и на секунду отведи взгляд. Видно, какую реакцию ты оставил? Выбор должна выдавать сама форма сердца. Искры нужны только в момент нажатия.</p><section class="first-demo" id="demo" aria-label="Попробуйте взаимодействие"><div class="article-demo" data-demo="motion"><div class="demo-bar"><span class="window-dots" aria-hidden="true">● ● ●</span><div class="demo-tabs" role="tablist" aria-label="Режим примера"><button type="button" role="tab" id="preview-tab" aria-controls="preview-panel" aria-selected="true" tabindex="0" data-tab="preview">Пример</button><button type="button" role="tab" id="code-tab" aria-controls="code-panel" aria-selected="false" tabindex="-1" data-tab="code">Код</button></div><button type="button" class="reset-action" data-reset>Сбросить</button></div><div id="preview-panel" role="tabpanel" aria-labelledby="preview-tab"><iframe title="Heart Sparks" src="/motion/heart-sparks/index.html" width="640" height="400" style="display:block;border:0;width:100%;height:clamp(295px,102vw,400px)"></iframe><div class="snippet-intro" style="margin:16px 20px 20px"><p>Выбери две реакции и снова нажми на первую. Посмотри, какая останется выбранной.</p><a href="/motion/?cat=feedback&amp;q=Heart%20Sparks">Heart Sparks</a></div></div><div id="code-panel" role="tabpanel" aria-labelledby="code-tab" hidden><div class="component-code"><div class="snippet-intro"><p>Распакуй архив и открой index.html рядом с motion.js, example.js, style.css и шрифтом. Ниже — разметка именно этого демо.</p><a download href="/motion/heart-sparks.zip">Скачать ZIP</a></div><div class="code-example"><div class="code-bar"><span>index.html</span><button class="term-action copy docs-copy" type="button" data-copy data-docs-copy><svg class="copy-mark" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path class="page-back" d="M15 5.5v-.6A2.4 2.4 0 0 0 12.6 2.5H5A2.5 2.5 0 0 0 2.5 5v7.6A2.4 2.4 0 0 0 4.9 15h.6"/><rect class="page-front" x="8.5" y="8.5" width="13" height="13" rx="2.7"/><path class="copy-tick" pathLength="1" stroke-width="2.4" d="m4.5 12.1 5.1 5.1L20 6.8"/></svg><span class="copy-words"><span aria-hidden="true">Копировать</span><span aria-hidden="true">Скопировано</span><span data-copy-label>Копировать</span></span></button></div><pre tabindex="0"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;Heart Sparks&lt;/title&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;script defer src=&quot;motion.js&quot;&gt;&lt;/script&gt;
+&lt;script defer src=&quot;example.js&quot;&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;demo study&quot;&gt;
+  &lt;div class=&quot;surface&quot; data-map data-action=&quot;pick&quot; data-axis=&quot;x&quot; role=&quot;group&quot; aria-label=&quot;Heart Sparks&quot;&gt;
+    &lt;span class=&quot;motion-root&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></div></div></div></section><section id="meaning"><h2>Что останется после вспышки?</h2><p>Контур превращается в закрашенное сердце. Короткий импульс привлекает внимание к смене формы и затихает. Если после вспышки снова показать пустой контур, захочется нажать ещё раз.</p><p>Оставь одно доступное имя кнопки, например «Нравится». При aria-pressed со значением true экранная читалка сможет сообщить о выборе. Если одновременно переименовать кнопку в «Убрать лайк», станет сложнее понять, что именно сейчас выбрано.</p></section><section id="timing"><h2>Что делать со вторым нажатием?</h2><p>Сними реакцию, пока сердце ещё увеличивается. Заливка должна исчезнуть сразу. Останови импульс у этого сердца, а соседнюю реакцию оставь в покое.</p><p>С одним таймером на все реакции легко ошибиться. Нажми на второй значок, и таймер от первого может сбросить последний выбор. Храни анимацию отдельно у каждой кнопки.</p></section><section id="example"><h2>Собери одну кнопку лайка</h2><p>В демо можно выбрать несколько реакций. В примере ниже атрибут нажатия задаёт форму одного сердца, а анимация меняет только масштаб. Перейди на кнопку клавишей Tab и дважды нажми пробел.</p><div class="code-example"><div class="code-bar"><span>example.html</span><button class="term-action copy docs-copy" type="button" data-copy data-docs-copy><svg class="copy-mark" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path class="page-back" d="M15 5.5v-.6A2.4 2.4 0 0 0 12.6 2.5H5A2.5 2.5 0 0 0 2.5 5v7.6A2.4 2.4 0 0 0 4.9 15h.6"/><rect class="page-front" x="8.5" y="8.5" width="13" height="13" rx="2.7"/><path class="copy-tick" pathLength="1" stroke-width="2.4" d="m4.5 12.1 5.1 5.1L20 6.8"/></svg><span class="copy-words"><span aria-hidden="true">Копировать</span><span aria-hidden="true">Скопировано</span><span data-copy-label>Копировать</span></span></button></div><pre tabindex="0"><code>&lt;!doctype html&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;button type=&quot;button&quot; aria-label=&quot;Like&quot; aria-pressed=&quot;false&quot;&gt;
+  &lt;span aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+&lt;/button&gt;
+&lt;style&gt;
+button { width:64px; height:64px; border:1px solid #ccd3dd;
+  background:white; border-radius:50%; font:34px system-ui }
+span { display:inline-block }
+span::before { content:&quot;♡&quot; }
+[aria-pressed=true] span::before { content:&quot;♥&quot;; color:#be1549 }
+&lt;/style&gt;
+&lt;script&gt;
+const like = document.querySelector('button')
+let pulse
+like.onclick = () =&gt; {
+  const on = like.getAttribute('aria-pressed') !== 'true'
+  like.setAttribute('aria-pressed', String(on))
+  pulse?.cancel()
+  if (!on || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  pulse = like.querySelector('span').animate(
+    {transform:['scale(.8)','scale(1.25)','scale(1)']},
+    {duration:280, easing:'ease-out'}
+  )
+}
+&lt;/script&gt;</code></pre></div></section><section id="test"><h2>Если лайк нужно сохранить</h2><p>Обнови страницу примера, и сердце снова станет пустым. Чтобы сохранить лайк между посещениями, сначала загрузи предыдущий выбор. При быстрых нажатиях отправляй желаемое состояние вместе с идентификатором записи и запоминай последний запрос.</p><p>Поставь лайк и сними его до ответа сервера. Запоздавшее подтверждение первого запроса не должно заново закрасить сердце. Если последний запрос завершится ошибкой, верни подтверждённый выбор и предложи повторить действие.</p></section><section id="sources" class="sources"><h2>Документация к примерам</h2><p class="sources-note">Здесь можно проверить технические детали. Для работы с примерами переходить по ссылкам необязательно.</p><ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-pressed"><span class="source-publisher">MDN Web Docs</span><strong>aria-pressed</strong></a></li><li><a href="/motion/"><span class="source-publisher">SL UI Library</span><strong>Motion</strong></a></li></ul></section><section class="article-list"><h2>Другие практические разборы</h2><a href="/ru/docs/articles/toggle-checkbox-button/"><i aria-hidden="true"><svg class="guide-icon icon-toggle-checkbox-button" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5h8a6.5 6.5 0 0 1 0 13H8a6.5 6.5 0 1 1 0-13Z M19 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg></i><div><strong>Переключатель, чекбокс или кнопка: что выбрать?</strong><span>Как выбрать switch, чекбокс, кнопку с выбранным состоянием или обычную кнопку по задаче и ожидаемому поведению.</span></div><svg class="guide-icon icon-next" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a href="/ru/docs/articles/button-ripple-effect/"><i aria-hidden="true"><svg class="guide-icon icon-button-ripple-effect" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4M12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20"/></svg></i><div><strong>Как сделать эффект волны от точки нажатия на кнопку</strong><span>Запусти волну от курсора, рассчитай радиус до дальнего угла и проверь клавиатуру. Внутри — Press Wave и код для одной кнопки.</span></div><svg class="guide-icon icon-next" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></section></article></main></div><div class="sr-only" id="announcement" role="status" aria-live="polite"></div><template id="lui-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 90" fill="none" role="img">
+  <title>Lui, the SL UI Library mascot</title>
+  <defs>
+    <radialGradient id="sl-peek-suit" cx=".35" cy=".12" r=".84">
+      <stop stop-color="#4689ff"/><stop offset=".48" stop-color="#184aff"/><stop offset=".88" stop-color="#112fd8"/><stop offset="1" stop-color="#091b9d"/>
+    </radialGradient>
+    <radialGradient id="sl-peek-mitt" cx=".4" cy=".16" r=".88">
+      <stop stop-color="#72aaff"/><stop offset=".5" stop-color="#356bff"/><stop offset="1" stop-color="#1339db"/>
+    </radialGradient>
+    <clipPath id="sl-peek-hideaway"><path d="M-10 -30H110V70H67Q50 83 33 70H-10Z"/></clipPath>
+    <g id="sl-peek-finger">
+      <path d="M-10 1C-10 -6 -5 -10 0 -10S10 -6 10 1V4C10 7.6 7.2 9.7 3.5 8.2Q0 10.8 -3.5 8.2C-7.2 9.7 -10 7.6 -10 4Z" fill="url(#sl-peek-mitt)" stroke="none"/>
+      <path d="M-3.5 8Q-3.8 6 -3.4 4M3.5 8Q3.8 6 3.4 4" stroke="#0b2399" stroke-width="1.3" stroke-linecap="round" opacity=".56"/>
+    </g>
+  </defs>
+  <g class="peek" data-mascot="Lui">
+    <g clip-path="url(#sl-peek-hideaway)">
+      <g class="head">
+        <path d="M15 65C15 38 26 22 50 22S85 38 85 65V94H15Z" fill="url(#sl-peek-suit)"/>
+        <path d="M23 42C28 30 39 25 51 25" stroke="#b3ddff" stroke-width="2" opacity=".5" stroke-linecap="round"/>
+        <g class="look">
+          <g transform="translate(36 47)">
+            <g class="lid"><ellipse rx="11.6" ry="13.85" fill="white"/>
+              <g class="pupil"><ellipse rx="6.4" ry="8.7" fill="#101833"/><circle cx="1.9" cy="-3.6" r="2.45" fill="white"/></g>
+            </g>
+          </g>
+          <g transform="translate(64 47)">
+            <g class="lid"><ellipse rx="11.6" ry="13.85" fill="white"/>
+              <g class="pupil"><ellipse rx="6.4" ry="8.7" fill="#101833"/><circle cx="1.9" cy="-3.6" r="2.45" fill="white"/></g>
+            </g>
+          </g>
+          <path class="laugh" d="M29 49Q36 38 43 49 M57 49Q64 38 71 49" stroke="white" fill="none" stroke-linecap="round" stroke-width="4.7" opacity="0"/>
+        </g>
+      </g>
+    </g>
+    <use href="#sl-peek-finger" transform="translate(26.5 69) rotate(-10) scale(.94)"/>
+    <use href="#sl-peek-finger" transform="translate(73.5 69) rotate(10) scale(.94)"/>
+  </g>
+</svg>
+</template></body></html>

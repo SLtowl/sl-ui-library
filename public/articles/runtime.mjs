@@ -1,3 +1,4 @@
+import '/analytics/site-analytics.mjs';
 import {initialEntry} from '/kit/cde9d5f96f5c608158b5/visit.mjs'
 import {mountGuideMenu} from '/kit/cde9d5f96f5c608158b5/reading.mjs';
 import {mountLanguageSwitcher} from './language.mjs';
@@ -37,7 +38,9 @@ for(const button of document.querySelectorAll('[data-docs-copy]')){
   clearTimeout(copyTimers.get(button));delete button.dataset.state;button.setAttribute('aria-busy','true');
   try{
    const text=button.hasAttribute('data-copy')?button.closest('.code-example').querySelector('code').textContent:button.closest('.prompt-demo').querySelector('blockquote').textContent;
-   await navigator.clipboard.writeText(text);button.dataset.state='done';label.textContent=ru?'Скопировано':'Copied';say(label.textContent);
+   await navigator.clipboard.writeText(text);
+   if(button.isConnected)document.dispatchEvent(new Event('sl-article-copied'));
+   button.dataset.state='done';label.textContent=ru?'Скопировано':'Copied';say(label.textContent);
   }catch{button.dataset.state='fail';label.textContent=ru?'Не удалось':'Failed';say(ru?'Не удалось скопировать. Выделите код и скопируйте вручную.':'Copy failed. Select the code and copy it manually.');}
   finally{button.removeAttribute('aria-busy');}
   copyTimers.set(button,setTimeout(()=>{delete button.dataset.state;label.textContent=ru?'Копировать':'Copy';},1800));
@@ -53,6 +56,8 @@ if(demo){
   selectTab(demo.querySelector('[data-tab=preview]'));
   selectComponent?.(componentTabs.querySelector('[data-component-tab]'));
   library.resetDemo();
+  const frame=demo.querySelector('iframe[src^="/motion/"]');
+  if(frame)frame.src=frame.getAttribute('src');
   if(motion){motion.checked=false;library.setCalm(false);}
   const sw=demo.querySelector('[role=switch]');if(sw)sw.setAttribute('aria-checked','false');
   const option=demo.querySelector('[data-option]');if(option)option.checked=false;

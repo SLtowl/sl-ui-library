@@ -1,0 +1,130 @@
+<!doctype html><html lang="ru"><head><meta name="color-scheme" content="only light"><style>
+html{color-scheme:only light;background:#fff}
+body,body .sheet{-webkit-user-select:none;user-select:none}
+input,textarea,[contenteditable]:not([contenteditable=false]),
+.card .foot b,#sheet-title,#sheet-code,.docs :is(pre,code){
+ -webkit-user-select:text;user-select:text
+}
+.card .foot b,#sheet-title{cursor:text}
+::selection{background:#dce4ed;color:#2e3b49;text-shadow:none}
+@media (hover:hover) and (pointer:fine) and (forced-colors:none){
+ :root{
+  --site-arrow-cursor:url("/kit/pointer-arrow.svg") 2 2,auto;
+  --site-action-cursor:url("/kit/pointer-action.svg") 2 2,pointer;
+  --site-pressed-cursor:url("/kit/pointer-press.svg") 2 2,pointer;
+  cursor:var(--site-arrow-cursor)
+ }
+
+ :root .art{cursor:var(--site-arrow-cursor)}
+ :root :where(a[href],button:not(:disabled),summary,[role=link],[role=button],[role=tab],[role=option],[role=checkbox],[role=switch],[role=radio],label[for],input:is([type=button],[type=submit],[type=checkbox],[type=radio],[type=color],[type=range]),.art .unit,.art .hit,.find .erase){cursor:var(--site-action-cursor)!important}
+ :root :is(textarea,input:is(:not([type]),[type=text],[type=search],[type=email],[type=url],[type=tel],[type=password],[type=number]),[contenteditable]:not([contenteditable=false]),#sheet-code,#sheet-title,.card .foot b,.docs pre,.docs code){cursor:text}
+ :root .art .control .hit{cursor:grab!important}
+ :root .art .control:is([data-dragging],:active) .hit{cursor:grabbing!important}
+ :root :is(:disabled,[aria-disabled=true]){cursor:not-allowed!important}
+ :root :is([aria-busy=true]:is(button,[role=button]),.example-button[aria-disabled=true]){cursor:progress!important}
+ @media (prefers-reduced-motion:no-preference){
+  :is(a[href],button:not(:disabled),summary,[role=link],[role=button],[role=tab],[role=option],[role=checkbox],[role=switch],[role=radio],label[for],input:is([type=button],[type=submit],[type=checkbox],[type=radio],[type=color],[type=range]),.art .unit,.art .hit,.find .erase):active{--site-action-cursor:var(--site-pressed-cursor)}
+ }
+}
+</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Анимация кнопки копирования с проверкой Clipboard API · SL UI Library</title><meta name="description" content="Посмотри Copy Echo и собери кнопку, которая проверяет запись в буфер обмена, обрабатывает отказ браузера и оставляет текст доступным."><link rel="canonical" href="https://sltowl.com/ru/docs/articles/copy-button-feedback/"><link rel="alternate" hreflang="en" href="https://sltowl.com/docs/articles/copy-button-feedback/"><link rel="alternate" hreflang="ru" href="https://sltowl.com/ru/docs/articles/copy-button-feedback/"><link rel="alternate" hreflang="x-default" href="https://sltowl.com/docs/articles/copy-button-feedback/"><link rel="icon" href="/favicon.svg?v=20261125" type="image/svg+xml"><meta property="og:type" content="article"><meta property="og:title" content="Анимация кнопки копирования с проверкой Clipboard API"><meta property="og:description" content="Посмотри Copy Echo и собери кнопку, которая проверяет запись в буфер обмена, обрабатывает отказ браузера и оставляет текст доступным."><meta property="og:url" content="https://sltowl.com/ru/docs/articles/copy-button-feedback/"><meta property="og:site_name" content="SL UI Library"><link rel="stylesheet" href="/site-shell/site.css"><link rel="stylesheet" href="/site-shell/tokens.css"><link rel="stylesheet" href="/articles/articles.css"><link rel="stylesheet" href="/site-shell/review-header.css" data-review-header><link rel="stylesheet" href="/kit/cde9d5f96f5c608158b5/interface.css"><link rel="stylesheet" href="/kit/cde9d5f96f5c608158b5/lui.css"><link rel="modulepreload" href="/kit/cde9d5f96f5c608158b5/timing.mjs"><link rel="modulepreload" href="/kit/cde9d5f96f5c608158b5/entry.mjs"><link rel="modulepreload" href="/kit/cde9d5f96f5c608158b5/lui.mjs"><link rel="modulepreload" href="/kit/cde9d5f96f5c608158b5/destinations.mjs"><script type="module" blocking="render" src="/kit/cde9d5f96f5c608158b5/position.mjs"></script><script type="module" src="/kit/cde9d5f96f5c608158b5/navigation.mjs"></script><link rel="stylesheet" href="/kit/cde9d5f96f5c608158b5/reading.css"><link rel="modulepreload" href="/kit/cde9d5f96f5c608158b5/header.mjs"><link rel="modulepreload" href="/site-shell/review-header.mjs"><link rel="modulepreload" href="/kit/cde9d5f96f5c608158b5/reading.mjs"><link rel="modulepreload" href="/kit/cde9d5f96f5c608158b5/reading-motion.mjs"><link rel="modulepreload" href="/articles/language.mjs"><link rel="modulepreload" href="/articles/runtime.mjs"><script type="module" blocking="render" data-kit-entrypoint src="/articles/runtime.mjs"></script><link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/instrument-sans-variable.woff2"><style data-kit-font>@font-face{font-family:"Instrument Sans";src:url("/assets/instrument-sans-variable.woff2") format("woff2");font-weight:400 700;font-display:swap}</style><script type="module" src="/kit/cde9d5f96f5c608158b5/pointer.mjs"></script><meta property="og:image" content="https://sltowl.com/assets/social-preview-v1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Анимация кнопки копирования с проверкой Clipboard API">
+<meta name="twitter:description" content="Посмотри Copy Echo и собери кнопку, которая проверяет запись в буфер обмена, обрабатывает отказ браузера и оставляет текст доступным.">
+<meta name="twitter:image" content="https://sltowl.com/assets/social-preview-v1.jpg">
+</head><body data-article-page><a class="skip-link" href="#reading">К содержимому</a><div class="docs" data-guide="article"><aside class="guide-rail"><button type="button" class="guide-menu" aria-controls="guide-outline" aria-expanded="false"><svg class="guide-icon icon-list" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></svg>На этой странице<svg class="guide-icon icon-down" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><nav class="toc" id="guide-outline" aria-label="На этой странице"><a class="rail-back" href="/ru/docs/"><svg class="guide-icon icon-back" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m6-6-6 6 6 6"/></svg>Документация</a><b>На этой странице</b><a href="#demo" aria-current="true">Попробуйте взаимодействие</a><a href="#meaning">Что здесь анимировать?</a><a href="#timing">Где нужна задержка?</a><a href="#example">Проверь запись в буфер</a><a href="#test">Что делать при отказе?</a><a class="rail-articles" href="/ru/docs/articles/"><svg class="guide-icon icon-articles" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11q2 0 2 2v12a2 2 0 0 0 4 0V9h-4M5 4q-2 0-2 2v11a3 3 0 0 0 3 3h14M7 8h7m-7 4h7m-7 4h4"/></svg>Все статьи</a></nav><div class="guide-language"><button type="button" class="language-button" popovertarget="guide-languages" aria-controls="guide-languages" aria-expanded="false"><svg class="guide-icon icon-globe" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 0 1 19 0ZM2.5 12h19M12 2.5c-5.6 5.5-5.6 13.5 0 19 5.6-5.5 5.6-13.5 0-19Z"/></svg>Язык<svg class="guide-icon icon-down" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><nav class="language" id="guide-languages" popover="auto" aria-label="Язык статьи"><a href="/docs/articles/copy-button-feedback/" lang="en" hreflang="en" data-language="en" aria-label="Read in English">English<svg class="guide-icon icon-tick" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 10 18 20 6.5"/></svg></a><a href="/ru/docs/articles/copy-button-feedback/" lang="ru" hreflang="ru" data-language="ru" aria-label="Читать по-русски" aria-current="page">Русский<svg class="guide-icon icon-tick" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 10 18 20 6.5"/></svg></a></nav></div></aside><main id="reading" tabindex="-1"><article><a class="back-to-list" href="/ru/docs/articles/"><svg class="guide-icon icon-back" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m6-6-6 6 6 6"/></svg>Все статьи</a><h1>Когда показывать «Скопировано»?</h1><p class="lead">Нажимаешь Copy, видишь галочку, а в редактор вставляется вчерашняя ссылка. Чтобы этого не случилось, покажи «Скопировано» только после успешной записи в буфер обмена. Нажатие запускает запрос. Ответ определяет подпись.</p><section class="first-demo" id="demo" aria-label="Попробуйте взаимодействие"><div class="article-demo" data-demo="motion"><div class="demo-bar"><span class="window-dots" aria-hidden="true">● ● ●</span><div class="demo-tabs" role="tablist" aria-label="Режим примера"><button type="button" role="tab" id="preview-tab" aria-controls="preview-panel" aria-selected="true" tabindex="0" data-tab="preview">Пример</button><button type="button" role="tab" id="code-tab" aria-controls="code-panel" aria-selected="false" tabindex="-1" data-tab="code">Код</button></div><button type="button" class="reset-action" data-reset>Сбросить</button></div><div id="preview-panel" role="tabpanel" aria-labelledby="preview-tab"><iframe title="Copy Echo" src="/motion/copy-echo/index.html" width="640" height="400" style="display:block;border:0;width:100%;height:clamp(295px,102vw,400px)"></iframe><div class="snippet-intro" style="margin:16px 20px 20px"><p>Выбери лист и проследи за копией. Это визуальный пример Copy Echo. Содержимое буфера останется прежним.</p><a href="/motion/?cat=feedback&amp;q=Copy%20Echo">Copy Echo</a></div></div><div id="code-panel" role="tabpanel" aria-labelledby="code-tab" hidden><div class="component-code"><div class="snippet-intro"><p>Распакуй архив и открой index.html рядом с motion.js, example.js, style.css и шрифтом. Ниже — разметка именно этого демо.</p><a download href="/motion/copy-echo.zip">Скачать ZIP</a></div><div class="code-example"><div class="code-bar"><span>index.html</span><button class="term-action copy docs-copy" type="button" data-copy data-docs-copy><svg class="copy-mark" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path class="page-back" d="M15 5.5v-.6A2.4 2.4 0 0 0 12.6 2.5H5A2.5 2.5 0 0 0 2.5 5v7.6A2.4 2.4 0 0 0 4.9 15h.6"/><rect class="page-front" x="8.5" y="8.5" width="13" height="13" rx="2.7"/><path class="copy-tick" pathLength="1" stroke-width="2.4" d="m4.5 12.1 5.1 5.1L20 6.8"/></svg><span class="copy-words"><span aria-hidden="true">Копировать</span><span aria-hidden="true">Скопировано</span><span data-copy-label>Копировать</span></span></button></div><pre tabindex="0"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;Copy Echo&lt;/title&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;script defer src=&quot;motion.js&quot;&gt;&lt;/script&gt;
+&lt;script defer src=&quot;example.js&quot;&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;demo study&quot;&gt;
+  &lt;div class=&quot;surface&quot; data-map data-action=&quot;pick&quot; data-axis=&quot;x&quot; role=&quot;group&quot; aria-label=&quot;Copy Echo&quot;&gt;
+    &lt;span class=&quot;motion-root&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></div></div></div></section><section id="meaning"><h2>Что здесь анимировать?</h2><p>Посмотри, как лист попадает в рамку. Движение показывает, куда отправилась копия. В конце появляется галочка. В блоке кода достаточно заменить значок двух листов на галочку.</p><p>Оставь исходный текст на экране и разреши его выделять. Если браузер запретит доступ к буферу, читатель всё равно сможет забрать команду.</p></section><section id="timing"><h2>Где нужна задержка?</h2><p>Вызови writeText прямо в обработчике клика на HTTPS или localhost. Если сначала дождаться конца анимации, браузер может потерять связь между нажатием и запросом к буферу.</p><p>Пока ждёшь ответа, отсей повторные клики. После записи дай человеку прочитать подтверждение. При следующем нажатии отмени старый таймер возврата.</p></section><section id="example"><h2>Проверь запись в буфер</h2><p>Сохрани код в index.html и открой через локальный сервер. Кнопка скопирует команду с экрана. Вставь её в пустой редактор, затем запрети доступ к буферу и попробуй ещё раз.</p><div class="code-example"><div class="code-bar"><span>example.html</span><button class="term-action copy docs-copy" type="button" data-copy data-docs-copy><svg class="copy-mark" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path class="page-back" d="M15 5.5v-.6A2.4 2.4 0 0 0 12.6 2.5H5A2.5 2.5 0 0 0 2.5 5v7.6A2.4 2.4 0 0 0 4.9 15h.6"/><rect class="page-front" x="8.5" y="8.5" width="13" height="13" rx="2.7"/><path class="copy-tick" pathLength="1" stroke-width="2.4" d="m4.5 12.1 5.1 5.1L20 6.8"/></svg><span class="copy-words"><span aria-hidden="true">Копировать</span><span aria-hidden="true">Скопировано</span><span data-copy-label>Копировать</span></span></button></div><pre tabindex="0"><code>&lt;!doctype html&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;pre&gt;&lt;code&gt;npm run build&lt;/code&gt;&lt;/pre&gt;
+&lt;button type=&quot;button&quot;&gt;Copy&lt;/button&gt;
+&lt;span role=&quot;status&quot;&gt;&lt;/span&gt;
+&lt;style&gt;
+button { min-width:8em; padding:10px; border-radius:24px;
+  border:0; background:#2455cb; color:white }
+button.done { background:#176944 }
+@media (prefers-reduced-motion: no-preference) {
+  button { transition:background-color .18s }
+}
+&lt;/style&gt;
+&lt;script&gt;
+const copy = document.querySelector('button')
+const notice = document.querySelector('[role=status]')
+let busy = false, timer
+copy.onclick = async () =&gt; {
+  if (busy) return
+  busy = true
+  clearTimeout(timer)
+  copy.classList.remove('done')
+  copy.textContent = 'Copying…'
+  notice.textContent = ''
+  try {
+    await navigator.clipboard.writeText(document.querySelector('code').textContent)
+    copy.classList.add('done')
+    copy.textContent = '✓ Copied'
+    notice.textContent = 'Command copied.'
+    timer = setTimeout(() =&gt; {
+      copy.classList.remove('done')
+      copy.textContent = 'Copy'
+      notice.textContent = ''
+    }, 1800)
+  } catch {
+    copy.textContent = 'Try again'
+    notice.textContent = 'Select the command above and copy it manually.'
+  } finally { busy = false }
+}
+&lt;/script&gt;</code></pre></div></section><section id="test"><h2>Что делать при отказе?</h2><p>Сохрани фокус на кнопке. В сообщении об ошибке подскажи, где находится текст и как его выделить. Возможность закончить действие должна остаться и при отключённых анимациях.</p><p>Скопируй два фрагмента подряд. Второй заменит первый в буфере. Если на странице несколько кнопок Copy, убирай предыдущее подтверждение после успешной записи из другого блока.</p></section><section id="sources" class="sources"><h2>Документация к примерам</h2><p class="sources-note">Здесь можно проверить технические детали. Для работы с примерами переходить по ссылкам необязательно.</p><ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText"><span class="source-publisher">MDN Web Docs</span><strong>Clipboard.writeText()</strong></a></li><li><a href="/motion/"><span class="source-publisher">SL UI Library</span><strong>Motion</strong></a></li></ul></section><section class="article-list"><h2>Другие практические разборы</h2><a href="/ru/docs/articles/button-states/"><i aria-hidden="true"><svg class="guide-icon icon-button-states" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 10l4.5 11 1.6-4.9L21 14.5ZM10 2v3M4 4l2 2m-4 4h3m1 4-2 2M14 6l2-2"/></svg></i><div><strong>Состояния кнопки: наведение, фокус, загрузка, успех и ошибка</strong><span>Как продумать состояния кнопки: интерактивный пример, клавиатурный фокус, ожидание ответа и понятная обратная связь.</span></div><svg class="guide-icon icon-next" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a href="/ru/docs/articles/success-checkmark-animation/"><i aria-hidden="true"><svg class="guide-icon icon-success-checkmark-animation" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9M8 11l4 4 9-10"/></svg></i><div><strong>Как анимировать галочку SVG после успешного действия</strong><span>Попробуй Check Seal и нарисуй галочку на SVG после записи черновика. Проверь ошибку, повторное сохранение и режим уменьшенного движения.</span></div><svg class="guide-icon icon-next" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></section></article></main></div><div class="sr-only" id="announcement" role="status" aria-live="polite"></div><template id="lui-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 90" fill="none" role="img">
+  <title>Lui, the SL UI Library mascot</title>
+  <defs>
+    <radialGradient id="sl-peek-suit" cx=".35" cy=".12" r=".84">
+      <stop stop-color="#4689ff"/><stop offset=".48" stop-color="#184aff"/><stop offset=".88" stop-color="#112fd8"/><stop offset="1" stop-color="#091b9d"/>
+    </radialGradient>
+    <radialGradient id="sl-peek-mitt" cx=".4" cy=".16" r=".88">
+      <stop stop-color="#72aaff"/><stop offset=".5" stop-color="#356bff"/><stop offset="1" stop-color="#1339db"/>
+    </radialGradient>
+    <clipPath id="sl-peek-hideaway"><path d="M-10 -30H110V70H67Q50 83 33 70H-10Z"/></clipPath>
+    <g id="sl-peek-finger">
+      <path d="M-10 1C-10 -6 -5 -10 0 -10S10 -6 10 1V4C10 7.6 7.2 9.7 3.5 8.2Q0 10.8 -3.5 8.2C-7.2 9.7 -10 7.6 -10 4Z" fill="url(#sl-peek-mitt)" stroke="none"/>
+      <path d="M-3.5 8Q-3.8 6 -3.4 4M3.5 8Q3.8 6 3.4 4" stroke="#0b2399" stroke-width="1.3" stroke-linecap="round" opacity=".56"/>
+    </g>
+  </defs>
+  <g class="peek" data-mascot="Lui">
+    <g clip-path="url(#sl-peek-hideaway)">
+      <g class="head">
+        <path d="M15 65C15 38 26 22 50 22S85 38 85 65V94H15Z" fill="url(#sl-peek-suit)"/>
+        <path d="M23 42C28 30 39 25 51 25" stroke="#b3ddff" stroke-width="2" opacity=".5" stroke-linecap="round"/>
+        <g class="look">
+          <g transform="translate(36 47)">
+            <g class="lid"><ellipse rx="11.6" ry="13.85" fill="white"/>
+              <g class="pupil"><ellipse rx="6.4" ry="8.7" fill="#101833"/><circle cx="1.9" cy="-3.6" r="2.45" fill="white"/></g>
+            </g>
+          </g>
+          <g transform="translate(64 47)">
+            <g class="lid"><ellipse rx="11.6" ry="13.85" fill="white"/>
+              <g class="pupil"><ellipse rx="6.4" ry="8.7" fill="#101833"/><circle cx="1.9" cy="-3.6" r="2.45" fill="white"/></g>
+            </g>
+          </g>
+          <path class="laugh" d="M29 49Q36 38 43 49 M57 49Q64 38 71 49" stroke="white" fill="none" stroke-linecap="round" stroke-width="4.7" opacity="0"/>
+        </g>
+      </g>
+    </g>
+    <use href="#sl-peek-finger" transform="translate(26.5 69) rotate(-10) scale(.94)"/>
+    <use href="#sl-peek-finger" transform="translate(73.5 69) rotate(10) scale(.94)"/>
+  </g>
+</svg>
+</template></body></html>

@@ -28,7 +28,7 @@ export function mountLanguageSwitcher(onCommit=()=>{}){
 
  function metadata(remote){
   document.title=remote.title;
-  for(const selector of ['meta[name=description]','meta[property="og:type"]','meta[property="og:title"]','meta[property="og:description"]','meta[property="og:url"]','link[rel=canonical]','link[rel=alternate][hreflang=en]','link[rel=alternate][hreflang=ru]','link[rel=alternate][hreflang=x-default]']){
+  for(const selector of ['meta[name=description]','meta[property="og:type"]','meta[property="og:title"]','meta[property="og:description"]','meta[property="og:url"]','meta[name="twitter:title"]','meta[name="twitter:description"]','link[rel=canonical]','link[rel=alternate][hreflang=en]','link[rel=alternate][hreflang=ru]','link[rel=alternate][hreflang=x-default]']){
    const live=document.querySelector(selector),next=remote.querySelector(selector);
    if(live&&next){const name=live.tagName==='META'?'content':'href';live.setAttribute(name,next.getAttribute(name));}
   }
